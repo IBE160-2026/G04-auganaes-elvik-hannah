@@ -80,6 +80,8 @@ Forutsetter en nyseedet database, siden stegene endrer oppgavene. Med Story 2.4 
 6. Logg inn som Jonas, åpne **Medlemmer og invitasjon** og trykk **Forlat hjemmet**. Hos Mari står det nå «Fullført i dag av tidligere medlem»; avkrysningen blir stående.
 7. Anders (leietaker) kan også krysse av oppgaver i «Storgata 12». Bildebevis kommer i Epic 4.
 
+**Sist gjort (Story 2.7):** Logg inn som Jonas rett etter seed, og åpne **Støvsug og vask gulvene** i husstandshjemmet. Oppgaven er forfalt, og detaljsiden viser **Sist gjort** med dato og «av» Mari. Logger du inn som Mari, står bare datoen. Så lenge avkryssingsnotatet vises (neste frist er «senere»), står det bare under **Status**.
+
 ## Prøv å legge til og fjerne oppgaver (Story 2.6)
 
 Forutsetter en nyseedet database, siden stegene endrer oppgavene.

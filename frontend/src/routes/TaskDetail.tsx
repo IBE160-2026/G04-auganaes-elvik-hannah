@@ -22,6 +22,7 @@ import {
   FREQUENCY_LABELS,
   PENDING_COMPLETION_TEXT,
   TASK_MESSAGES,
+  completionDetails,
   completionText,
   dueText,
   type Classification,
@@ -87,6 +88,8 @@ function TaskLoader({ home, taskId }: { home: Home; taskId: string | undefined }
 function Detail({ home, task }: { home: Home; task: TaskView }) {
   const titleRef = useFocusOnMount<HTMLHeadingElement>();
   const note = task.pending ? PENDING_COMPLETION_TEXT : task.completion && completionText(task.completion);
+  // Story 2.7: only while no completion note is shown; the task is not done then.
+  const lastDone = !note && task.last_completion ? completionDetails(task.last_completion) : null;
   return (
     <div className="task-detail">
       <h1 ref={titleRef} tabIndex={-1} className="task-detail__title">
@@ -101,6 +104,12 @@ function Detail({ home, task }: { home: Home; task: TaskView }) {
           <dt>Frist</dt>
           <dd className={`task-detail__due task-detail__due--${task.due_status}`}>{dueText(task)}</dd>
         </div>
+        {lastDone && (
+          <div>
+            <dt>Sist gjort</dt>
+            <dd>{lastDone}</dd>
+          </div>
+        )}
         {note && (
           <div>
             <dt>Status</dt>

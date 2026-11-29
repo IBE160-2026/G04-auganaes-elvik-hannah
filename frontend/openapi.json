@@ -3330,6 +3330,16 @@
               }
             ]
           },
+          "last_completion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CompletionOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "requires_photo_evidence": {
             "type": "boolean",
             "title": "Requires Photo Evidence"
@@ -3351,6 +3361,7 @@
           "due_status",
           "days_until_due",
           "completion",
+          "last_completion",
           "requires_photo_evidence",
           "may_require_photo_evidence"
         ],

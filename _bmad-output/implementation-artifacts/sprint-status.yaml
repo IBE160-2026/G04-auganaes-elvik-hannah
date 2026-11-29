@@ -57,14 +57,14 @@ development_status:
   1-11-share-an-invite-link: done
   epic-1-retrospective: done
 
-  epic-2: in-progress
+  epic-2: done
   2-1-task-setup-at-home-creation: done
   2-2-must-first-task-overview: done
   2-3-adjust-task-classification-frequency: done
   2-4-self-checkoff-completion-with-shared-status-attribution: done
   2-5-auto-reschedule-on-completion: done
   2-6-add-and-remove-tasks: done
-  2-7-always-show-when-a-task-was-last-done: ready-for-dev
+  2-7-always-show-when-a-task-was-last-done: done
   epic-2-retrospective: done
 
   epic-3: in-progress

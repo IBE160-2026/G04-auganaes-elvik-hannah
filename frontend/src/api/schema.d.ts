@@ -1067,6 +1067,7 @@ export interface components {
             /** Days Until Due */
             days_until_due: number;
             completion: components["schemas"]["CompletionOut"] | null;
+            last_completion: components["schemas"]["CompletionOut"] | null;
             /** Requires Photo Evidence */
             requires_photo_evidence: boolean;
             /** May Require Photo Evidence */

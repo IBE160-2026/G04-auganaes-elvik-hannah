@@ -126,6 +126,9 @@ class TaskOut(BaseModel):
     days_until_due: int
     # The latest completion while the open instance is due «later», else null (decision 1).
     completion: CompletionOut | None
+    # Story 2.7 (FR-7): the latest completion whatever the due state, else null. For Task detail
+    # only: it never means the open instance is done (that is `completion`).
+    last_completion: CompletionOut | None
     # Story 4.1 (FR-18): the Landlord requires a photo, and whether this Task may require one
     # (a Must Task of an eligible catalog type, AD-6). The frontend reads both, never the rule.
     requires_photo_evidence: bool
@@ -159,9 +162,9 @@ def completion_out(
 
 def task_out(row: tasks.TaskWithDue, today: date, viewer_id: uuid.UUID) -> TaskOut:
     status_ = tasks.due_status(row.due_on, today)
-    completion = None
-    if row.last_completion is not None and status_ == "later":
-        completion = completion_out(row.last_completion, today, viewer_id)
+    last = None
+    if row.last_completion is not None:
+        last = completion_out(row.last_completion, today, viewer_id)
     return TaskOut(
         id=row.task.id,
         instance_id=row.instance_id,
@@ -172,7 +175,8 @@ def task_out(row: tasks.TaskWithDue, today: date, viewer_id: uuid.UUID) -> TaskO
         due_on=row.due_on,
         due_status=status_,
         days_until_due=(row.due_on - today).days,
-        completion=completion,
+        completion=last if status_ == "later" else None,
+        last_completion=last,
         requires_photo_evidence=row.task.requires_photo_evidence,
         may_require_photo_evidence=photo_evidence.may_require(row.task),
     )
