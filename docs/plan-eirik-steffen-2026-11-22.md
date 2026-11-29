@@ -25,7 +25,7 @@ uv run fastapi dev                      # backend på http://localhost:8000
 
 ```bash
 cd frontend
-nvm use                                 # Node 24 (vitest 5.0.5 henger på Node 26.7, se README)
+nvm use                                 # Node 24, som i CI
 npm install && npm run dev              # http://localhost:5173
 ```
 

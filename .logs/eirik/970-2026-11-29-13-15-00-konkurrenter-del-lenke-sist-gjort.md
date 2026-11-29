@@ -41,3 +41,16 @@ Merge PR-ene og flytte prosjektet ut av iCloud-mappen.
 - Rett Node 26.7-påstanden i README og `CLAUDE.md`, og før den feilaktige diagnosen i `korrigeringer.md`.
 - Slett den gamle mappen senere.
 
+## 2026-11-29 kl. 13:40 — Eirik
+
+### Oppgave
+Rette den feilaktige påstanden om at vitest henger på Node 26.7.
+
+### Plan
+- Rette README, `CLAUDE.md` og planen for 22.11, og føre feilen i `korrigeringer.md`.
+
+### Resultat
+- Rettet på grenen `docs/node-26-diagnose`. README sier nå at Node 24 anbefales, og feilsøkingsraden peker på skysynkroniserte mapper. Retrospektivet for Epic 3 er ikke endret.
+
+### Åpne punkter
+- Ingen nye.
