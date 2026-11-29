@@ -1,9 +1,9 @@
 # KI-økt 2026-11-29 – Steffen Elvik
 
 - **Økt-ID:** `a73feebe-974f-4466-bdaa-42213d3b2287`
-- **Tidsrom:** 2026-11-29 14:32 – 2026-11-29 14:59
+- **Tidsrom:** 2026-11-29 14:32 – 2026-11-29 15:02
 - **Verktøy:** Claude Code
-- **Antall prompts:** 7
+- **Antall prompts:** 8
 
 Generert automatisk av `scripts/ki-logg/eksporter_okter.py`. Promptene er gjengitt ordrett;
 personlige stier og e-postadresser er fjernet. Sammendrag av økta står i `docs/ki-logg/README.md`.
@@ -18,6 +18,9 @@ personlige stier og e-postadresser er fjernet. Sammendrag av økta står i `docs
 - `257e993` 2026-11-29 14:58 (Steffen Elvik) Story 7.3 del A: husikon, meny i toppen på PC og skjemakort (FR-21, #124)
 - `847b01d` 2026-11-29 14:59 (Steffen Elvik) Logg: story-7-3-uttrykk-og-meny
 - `251d67c` 2026-11-29 14:59 (Steffen Elvik) KI-logg: oppdatert eksport av økten 29.11
+- `3643cc5` 2026-11-29 15:02 (Steffen Elvik) KI-logg: eksport av økten 29.11
+- `5bd5a95` 2026-11-29 15:02 (Steffen Elvik) Logg: story-7-3-uttrykk-og-meny
+- `106e22c` 2026-11-29 15:03 (Steffen Elvik) Logg: story-7-3-uttrykk-og-meny
 
 ## Logg
 
@@ -77,4 +80,8 @@ personlige stier og e-postadresser er fjernet. Sammendrag av økta står i `docs
 ### 9. Prompt · 2026-11-29 14:59
 
 > push og lag PR, men ikke merge
+
+### 10. Prompt · 2026-11-29 15:02
+
+> Da er jeg ferdig for i dag, Eirik skal gjøre ferdig sin del en annen dag.
 
