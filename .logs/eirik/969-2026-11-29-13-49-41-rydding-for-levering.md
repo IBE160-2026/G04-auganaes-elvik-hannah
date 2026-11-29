@@ -10,7 +10,7 @@ Ta de seks ryddepunktene fra gjennomgangen av hva som står igjen: lukke ferdige
 - Lukke bare punkter med belegg. Ikke røre Neon eller Vercel.
 
 ### Resultat
-- Lukket issue #82, #84 og #103 (`4c6df4d` og de andre commitene ligger i grenen).
+- Lukket issue #82, #84 og #103 med henvisning til PR #83, #85 og #105.
 - `docs/sensorveiledning.md`: lenker til testene (`6b3a6a2`).
 - `epics.md`: Story 1.10 sto inne i Epic List; flyttet til Epic 1, overskriften for Epic 2 i lista rettet, FR-25 lagt til (`4c6df4d`). 30 stories.
 - `CLAUDE.md`: status kortet ned, fil fra ca. 25 KB til ca. 8 KB; regler og fallgruver som punktlister (`db62856`).
