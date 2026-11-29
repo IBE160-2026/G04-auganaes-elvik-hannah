@@ -54,3 +54,22 @@ Rette den feilaktige påstanden om at vitest henger på Node 26.7.
 
 ### Åpne punkter
 - Ingen nye.
+
+## 2026-11-29 kl. 13:40 — Eirik
+
+### Oppgave
+Komme i gang i den nye mappen (`~/Prosjekter/G04-auganaes-elvik-hannah`) og prøve «Sist gjort», «Gjenta passord» og «Del lenke».
+
+### Plan
+- Merge PR #117 hvis CI er grønn, flytte lokal kjøring til den nye mappen, og gå gjennom de tre funksjonene.
+
+### Resultat
+- PR #117 merget (`d3829d6`), alle sjekker grønne. Production-bygget fra merge-en var Ready, og `g04husly.vercel.app` pekte på det.
+- Stoppet databasen fra den gamle mappen (`docker compose down`, uten `-v`), og backend og Vite derfra som fortsatt holdt port 8000 og 5173. Ingenting slettet.
+- Ny, tom database i den nye mappen: migrert og seedet. Backend og frontend startet i bakgrunnen.
+- **«Sist gjort» (2.7), Claude i Chrome lokalt, OK:** forfalt «Støvsug og vask gulvene» viste «7. november av Mari Nordmann» uten «Status»-linje; nylig fullført «Avkalk vannkokeren» viste bare «Status»; aldri gjort «Rens sluket» viste ingen linje. Egen fullføring og «tidligere medlem» ble ikke prøvd i nettleser.
+- **«Gjenta passord», Claude i Chrome lokalt, OK:** ulike passord ga «Passordene er ikke like.»; like passord opprettet kontoen. Testbrukeren `test.passord@example.com` ligger i den lokale databasen.
+- **«Del lenke» (1.11), Eirik på iPhone, OK:** virket i Chrome og Safari (Eiriks melding; enkelttilfellene som lukket delingsark er ikke rapportert hver for seg).
+
+### Åpne punkter
+- Den gamle mappen i `~/Desktop` og volumene `prosjektoppgave_husly-db*` er beholdt; Eirik avgjør senere om de skal slettes.
