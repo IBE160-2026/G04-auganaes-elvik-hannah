@@ -7,4 +7,5 @@
 - [x] 2026-11-29 [story-7-3-uttrykk-og-meny](998-2026-11-29-14-58-27-story-7-3-uttrykk-og-meny.md) — Del A: push og PR, merge etter Steffens ja; varsle Eirik om mulig konflikt med 7.2 (løst 2026-11-29: PR #125 laget; merge følges opp i eget punkt)
 - [ ] 2026-11-29 [story-7-3-uttrykk-og-meny](998-2026-11-29-14-58-27-story-7-3-uttrykk-og-meny.md) — Resten av 7.3 etter 7.2: filter «Alle / Må / Bør» og like kort, overskrifter, luft og tomtilstander
 - [ ] 2026-11-29 [story-7-3-uttrykk-og-meny](998-2026-11-29-14-58-27-story-7-3-uttrykk-og-meny.md) — Se over del A i ekte nettleser: aktiv side i menyen (også tvungne farger), telefonmenyen og chatsiden
-- [ ] 2026-11-29 [story-7-3-uttrykk-og-meny](998-2026-11-29-14-58-27-story-7-3-uttrykk-og-meny.md) — PR #125: se over i nettleser, varsle Eirik, merge etter Steffens ja
+- [x] 2026-11-29 [story-7-3-uttrykk-og-meny](998-2026-11-29-14-58-27-story-7-3-uttrykk-og-meny.md) — PR #125: se over i nettleser, varsle Eirik, merge etter Steffens ja (erstattet 2026-11-29 av punktet under)
+- [ ] 2026-11-29 [story-7-3-uttrykk-og-meny](998-2026-11-29-14-58-27-story-7-3-uttrykk-og-meny.md) — PR #125: sjekk backend (Windows) i CI, se over i nettleser, varsle Eirik, merge etter Steffens ja
