@@ -2,7 +2,7 @@
 title: "PRD: AI-Driven Household Task App"
 status: final
 created: 2026-09-29
-updated: 2026-11-12
+updated: 2026-11-29
 ---
 
 ## Revision log
@@ -37,6 +37,7 @@ Each change after the first final version, with the proposal that explains it. R
 | 2026-11-21 | Photo robustness (deferred work from Stories 4.2 and 4.3): FR-19 says a cut-off JPEG is refused and that a failed completion puts the previous photo back | `deferred-work.md`, `fix/foto-robusthet` |
 | 2026-11-21 | Small fixes from deferred work: FR-12 says the confirmation is marked as a demo when no real push was sent; FR-18 says a change to Should tells the editor the photo requirement was removed; FR-24 says a Tenant sees a neutral text when every Task is archived; FR-1 says the database keeps e-mail addresses lowercase | `deferred-work.md`, `fix/smaating` |
 | 2026-11-29 | Competitor note (Tildel, Kollektivet); FR-2 adds sharing an invite link from the device; FR-7 adds that Task detail always shows the last completion; §6 gets a list of possible later work | `sprint-change-proposal-2026-11-29.md` |
+| 2026-11-29 | FR-26 (welcome page with sign-in) and FR-27 (home screen) added, FR-21 places the main menu at the top on desktop; Must-first ordering (FR-6) is unchanged | `sprint-change-proposal-2026-11-29-uttrykk.md` |
 
 # PRD: AI-Driven Household Task App
 
@@ -413,8 +414,30 @@ The web application renders a usable, complete layout on phone, tablet, and desk
 
 **Consequences (testable):**
 - Core flows (view tasks, complete a task, receive/act on a notification, use the AI assistant, upload Photo Evidence) are fully operable at common phone, tablet, and desktop breakpoints.
+- The main menu is at the top of the page on desktop and at the bottom below that (added 2026-11-29).
 
 **Notes:** Exact breakpoint values (px) are intentionally left to the UX pass (`bmad-ux`) rather than fixed here — this PRD sets the requirement, UX sets the pixels.
+
+### 4.10 Welcome and Home Screen
+
+Added 2026-11-29, after Trinn 2.
+
+#### FR-26: Welcome page with sign-in
+A signed-out visitor sees what Husly is and can sign in or go to registration on the same page. Realizes UJ-1, UJ-2.
+
+**Consequences (testable):**
+- The sign-in page shows the heading «Velkommen til Husly», a short explanation, three points about the app and the sign-in form.
+- Sign-in, error messages, focus order and invite links behave as before.
+
+#### FR-27: Home screen
+A signed-in Member lands on an overview of what needs attention. Realizes UJ-1, UJ-2, UJ-4.
+
+**Consequences (testable):**
+- The start page shows the home screen of the most recently used Home; a user without a Home is sent to Create Home.
+- Household Members and Tenants see the number of open Tasks that are overdue, the number due soon, the completions in the last 7 days (today and the six days before, UTC, counted by the server, for Tasks that are not archived), the number of Tasks and the number of current Members.
+- «Neste opp» lists at most two Tasks that are overdue or due soon, in Task Overview order (Must first), and they can be completed there under the same rules, including Photo Evidence.
+- A Landlord sees every Landlord Home with its status and number of current Tenants. The status follows the Portfolio rule (FR-20), also with only one Home.
+- A user with no access to a Home gets nothing about it.
 
 ### 4.9 Local Runnability
 
@@ -469,6 +492,12 @@ The cut line was decided on 2026-11-12 (Open Question 1).
 - AI assistant: full chat escalation — FR-15 (cut last, since Trinn 1 already has the FR-14 quick answer)
 
 `[NOTE FOR PM]` — The journey work surfaced four features beyond the brief's original scope (portfolio dashboard, Photo Evidence, targeted notifications, AI onboarding guide); all are in Trinn 2, ordered as above.
+
+### After Trinn 2 — added 2026-11-29
+
+- Welcome page with sign-in — FR-26
+- Home screen after sign-in — FR-27
+- A tidier visual expression and a top menu on desktop — FR-21 (cut first if time runs out)
 
 ### Possible later (not planned)
 

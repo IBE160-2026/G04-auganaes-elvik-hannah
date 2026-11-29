@@ -37,7 +37,7 @@ Gruppa jobber på både Mac (Eirik, Hannah) og Windows (Steffen, med Git Bash).
 
 ## Status
 
-Alle 30 stories i `epics.md` (Epic 1–6) er ferdige, og det er skrevet retrospektiv for hver epic. Rekkefølge og tiltak står i `_bmad-output/implementation-artifacts/sprint-status.yaml`, utsatt arbeid i `deferred-work.md` i samme mappe, og åpne punkter i `.logs/<bruker>/issues.md`. Historikken ligger i PR-ene, spec-ene, `.logs/` og [`docs/ki-logg/`](docs/ki-logg/README.md). Planendringer står i `_bmad-output/planning-artifacts/sprint-change-proposal-*.md`.
+Epic 1–6 (30 stories) i `epics.md` er ferdige, med retrospektiv for hver epic. **Neste:** Epic 7 (`sprint-change-proposal-2026-11-29-uttrykk.md`): 7.1 velkomstside, 7.2 hjemskjerm, 7.3 uttrykk og meny på PC (kuttes først). Ca. to uker til levering fra 29.11; Må før Bør (FR-6) er beholdt. Rekkefølge og tiltak står i `_bmad-output/implementation-artifacts/sprint-status.yaml`, utsatt arbeid i `deferred-work.md` i samme mappe, og åpne punkter i `.logs/<bruker>/issues.md`. Historikken ligger i PR-ene, spec-ene, `.logs/` og [`docs/ki-logg/`](docs/ki-logg/README.md). Planendringer står i `_bmad-output/planning-artifacts/sprint-change-proposal-*.md`.
 
 Hostet demo: <https://g04husly.vercel.app> (ett Vercel-prosjekt `g04husly`, eid av Eirik, med Vercel Services, Neon og privat Vercel Blob). Lokal kjøring med Docker (FR-22, AD-15) er hovedveien.
 
