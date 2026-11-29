@@ -17,6 +17,7 @@ import { useRegister } from '../api/queries';
 import { useSession } from '../api/session';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { TextField } from '../components/TextField';
+import { WelcomeIntro } from '../components/WelcomeIntro';
 import { focusFirstInvalid } from './formFocus';
 import './AuthForm.css';
 
@@ -73,51 +74,54 @@ export function Register() {
   }
 
   return (
-    <div className="auth-page">
-      <h1 className="auth-page__title">Opprett konto</h1>
-      <form ref={formRef} className="auth-form" onSubmit={handleSubmit} noValidate>
-        <TextField
-          label="E-post"
-          name="email"
-          type="email"
-          autoComplete="email"
-          error={errors.email}
-          errorAction={emailTaken ? <Link to={signInPath}>Logg inn i stedet</Link> : undefined}
-        />
-        <TextField
-          label="Navn"
-          name="name"
-          autoComplete="name"
-          hint="Slik ser de andre i hjemmet deg, for eksempel «Mari»."
-          error={errors.name}
-        />
-        <TextField
-          label="Passord"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          hint={`Minst ${PASSWORD_MIN} tegn.`}
-          error={errors.password}
-        />
-        <TextField
-          label="Gjenta passord"
-          name="passwordConfirm"
-          type="password"
-          autoComplete="new-password"
-          error={errors.passwordConfirm}
-        />
-        {formError && (
-          <p className="auth-form__error" role="alert">
-            {formError}
-          </p>
-        )}
-        <PrimaryButton type="submit" pending={register.isPending}>
-          Opprett konto
-        </PrimaryButton>
-      </form>
-      <p className="auth-page__switch">
-        Har du allerede en konto? <Link to={signInPath}>Logg inn</Link>
-      </p>
+    <div className="auth-welcome">
+      <WelcomeIntro variant="short" />
+      <div className="auth-page">
+        <h1 className="auth-page__title">Opprett konto</h1>
+        <form ref={formRef} className="auth-form" onSubmit={handleSubmit} noValidate>
+          <TextField
+            label="E-post"
+            name="email"
+            type="email"
+            autoComplete="email"
+            error={errors.email}
+            errorAction={emailTaken ? <Link to={signInPath}>Logg inn i stedet</Link> : undefined}
+          />
+          <TextField
+            label="Navn"
+            name="name"
+            autoComplete="name"
+            hint="Slik ser de andre i hjemmet deg, for eksempel «Mari»."
+            error={errors.name}
+          />
+          <TextField
+            label="Passord"
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            hint={`Minst ${PASSWORD_MIN} tegn.`}
+            error={errors.password}
+          />
+          <TextField
+            label="Gjenta passord"
+            name="passwordConfirm"
+            type="password"
+            autoComplete="new-password"
+            error={errors.passwordConfirm}
+          />
+          {formError && (
+            <p className="auth-form__error" role="alert">
+              {formError}
+            </p>
+          )}
+          <PrimaryButton type="submit" pending={register.isPending}>
+            Opprett konto
+          </PrimaryButton>
+        </form>
+        <p className="auth-page__switch">
+          Har du allerede en konto? <Link to={signInPath}>Logg inn</Link>
+        </p>
+      </div>
     </div>
   );
 }

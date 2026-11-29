@@ -1,0 +1,56 @@
+/* Story 7.1 (FR-26): the one large colour surface besides the home screen's status card
+   (DESIGN.md). All text is --color-on-primary; styles/contrast.test.ts guards the gradient. */
+.welcome-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--color-primary), var(--color-welcome-end));
+  color: var(--color-on-primary);
+}
+
+.welcome-intro__title {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-display);
+}
+
+.welcome-intro__lead {
+  font-size: var(--font-size-title);
+}
+
+.welcome-intro__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.welcome-intro__point {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.welcome-intro__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--space-7);
+  height: var(--space-7);
+  border-radius: var(--radius-md);
+  background: var(--overlay-on-primary);
+}
+
+.welcome-intro__icon svg {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.welcome-intro__point-title {
+  display: block;
+  font-weight: var(--font-weight-bold);
+}

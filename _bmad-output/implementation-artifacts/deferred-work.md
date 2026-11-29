@@ -246,3 +246,7 @@ Every entry above was read against the code on 2026-11-21 and the ones that were
   summary: No throttle on wrong passwords at `POST /api/auth/delete-account` (nor at sign-in), so a stolen access token could try passwords there without a limit.
   evidence: Blind Hunter and Edge Case Hunter on Story 1.10. Accepted as a known limit at course scale: FR-25 says attempts are not limited, as for sign-in. Add a per-user or per-IP throttle for both routes if the demo gets real users.
   outcome: Accepted 2026-11-21 (Story 1.10): stated in FR-25.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-7-1-welcome-page-with-sign-in.md`
+  summary: The Portfolio widens `main` but not the header, so «Husly» is out of line there, and the 1.6 width factor now lives in two stylesheets.
+  evidence: Blind Hunter on Story 7.1; also seen in the browser check of 2026-11-22 (header at x=424, content at x=232). Story 7.3 changes the header and is the place to settle it.

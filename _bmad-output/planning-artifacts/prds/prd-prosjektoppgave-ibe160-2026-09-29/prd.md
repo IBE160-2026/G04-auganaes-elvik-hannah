@@ -38,6 +38,7 @@ Each change after the first final version, with the proposal that explains it. R
 | 2026-11-21 | Small fixes from deferred work: FR-12 says the confirmation is marked as a demo when no real push was sent; FR-18 says a change to Should tells the editor the photo requirement was removed; FR-24 says a Tenant sees a neutral text when every Task is archived; FR-1 says the database keeps e-mail addresses lowercase | `deferred-work.md`, `fix/smaating` |
 | 2026-11-29 | Competitor note (Tildel, Kollektivet); FR-2 adds sharing an invite link from the device; FR-7 adds that Task detail always shows the last completion; §6 gets a list of possible later work | `sprint-change-proposal-2026-11-29.md` |
 | 2026-11-29 | FR-26 (welcome page with sign-in) and FR-27 (home screen) added, FR-21 places the main menu at the top on desktop; Must-first ordering (FR-6) is unchanged | `sprint-change-proposal-2026-11-29-uttrykk.md` |
+| 2026-11-29 | Story 7.1 built: FR-26 says registration shows the heading text and explanation without the three points | `spec-7-1-welcome-page-with-sign-in.md` |
 
 # PRD: AI-Driven Household Task App
 
@@ -427,6 +428,7 @@ A signed-out visitor sees what Husly is and can sign in or go to registration on
 
 **Consequences (testable):**
 - The sign-in page shows the heading «Velkommen til Husly», a short explanation, three points about the app and the sign-in form.
+- Registration shows the same heading text and explanation, without the three points.
 - Sign-in, error messages, focus order and invite links behave as before.
 
 #### FR-27: Home screen

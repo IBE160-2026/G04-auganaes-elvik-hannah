@@ -1683,7 +1683,7 @@ I want to see what Husly is before I sign in,
 So that I know what I am signing up for.
 
 - Given a signed-out visitor, when `/logg-inn` opens, then «Velkommen til Husly», a short explanation, three points and the sign-in form show on one page.
-- Given «Opprett konto», then registration has the same expression.
+- Given «Opprett konto», then registration has the same expression, with the heading text and explanation but without the three points.
 - Given a phone, then everything is one column; from 1024 px the explanation is left and the form right.
 - Given 320 px or 400 % zoom, then there is no horizontal scrolling.
 - Sign-in, error messages, focus order, keyboard order and invite links work as before.
