@@ -17,7 +17,7 @@ Stegene forutsetter en nyseedet database (`uv run python -m app.seed` fra `backe
 ## Prøv invitasjon (Story 1.4)
 
 
-1. Logg inn som Mari og velg **Medlemmer og invitasjon** øverst på oppgaveoversikten. Under **Medlemmer** ser hun seg selv («(deg)») og Jonas som husstandsmedlemmer. Trykk **Lag invitasjonslenke**. Lenken kan brukes én gang og gjelder i 7 dager. På en telefon (og i nettlesere som støtter deling) finnes også **Del lenke**, som åpner delingsmenyen (Story 1.11); ellers bruker du **Kopier lenke**. **Lag ny lenke** lager en til, og de gamle virker fortsatt.
+1. Logg inn som Mari og trykk **Medlemmer** på hjemskjermen. Under **Medlemmer** ser hun seg selv («(deg)») og Jonas som husstandsmedlemmer. Trykk **Lag invitasjonslenke**. Lenken kan brukes én gang og gjelder i 7 dager. På en telefon (og i nettlesere som støtter deling) finnes også **Del lenke**, som åpner delingsmenyen (Story 1.11); ellers bruker du **Kopier lenke**. **Lag ny lenke** lager en til, og de gamle virker fortsatt.
 2. Åpne lenken i et privat vindu. Du ser hjemmet og rollen. Velg **Opprett konto og bli med** og lag en ny bruker. Du er da med i «Mari og Jonas sitt hjem» som husstandsmedlem.
 3. Logg ut (private vinduer i samme nettleser deler innlogging), eller bruk en annen nettleser, og åpne den samme lenken igjen. Nå står det at lenken ikke lenger er gyldig.
 4. Logg inn som Anders (leietaker) og åpne **Medlemmer og invitasjon** for «Storgata 12». Under **Medlemmer** ser han Kari Hansen (Utleier) og seg selv (Leietaker, «(deg)»), men ingen knapp for å invitere (Story 1.5). Serveren nekter også, hvis han prøver direkte i <http://localhost:8000/docs>:
@@ -31,7 +31,7 @@ Stegene forutsetter en nyseedet database (`uv run python -m app.seed` fra `backe
 ## Prøv å forlate et hjem (Story 1.8)
 
 
-1. Logg inn som Jonas og åpne **Medlemmer og invitasjon**. Trykk **Forlat hjemmet**. Teksten forklarer hva som skjer; ingenting er sendt ennå, og **Avbryt** tar deg tilbake. Trykk **Ja, forlat hjemmet**. Du havner på **Opprett hjemmet ditt** med beskjeden «Du har forlatt «Mari og Jonas sitt hjem».», og kan opprette et eget hjem eller bli med via en ny invitasjon.
+1. Logg inn som Jonas, trykk **Medlemmer** på hjemskjermen og så **Forlat hjemmet**. Teksten forklarer hva som skjer; ingenting er sendt ennå, og **Avbryt** tar deg tilbake. Trykk **Ja, forlat hjemmet**. Du havner på **Opprett hjemmet ditt** med beskjeden «Du har forlatt «Mari og Jonas sitt hjem».», og kan opprette et eget hjem eller bli med via en ny invitasjon.
 2. Logg inn som Mari og åpne **Medlemmer og invitasjon**. Under **Medlemmer** står bare hun. Hun har ingen **Fjern**-knapp: et husstandsmedlem kan bare forlate selv.
 3. Logg inn som Anders i én nettleser og åpne **Medlemmer og invitasjon** for «Storgata 12». Logg inn som Kari i en annen nettleser (eller et privat vindu), åpne samme side og trykk **Fjern** ved Anders og så **Ja, fjern Anders Johnsen**. Kari ser «Anders Johnsen er fjernet.». Bytt så til en annen fane i Anders sin nettleser (eller minimer vinduet) og tilbake, uten å laste siden på nytt: han blir sendt til **Opprett hjemmet ditt**, uten feilside. Det holder ikke å klikke mellom to vinduer som står side om side; appen henter data på nytt når fanen blir synlig igjen, ikke når vinduet får fokus. Kari har ingen **Forlat hjemmet**-knapp: en utleier kan ikke forlate sin egen utleiebolig.
 4. Angre ved å kjøre `uv run python -m app.seed` fra `backend/` igjen. Den legger Jonas tilbake i «Mari og Jonas sitt hjem» og Anders tilbake i «Storgata 12» (med en ny invitasjonslenke), og sletter ingenting. Har Jonas eller Anders laget eller blitt med i et annet hjem i mellomtiden, hopper seed-en over dem.
@@ -68,7 +68,7 @@ Steg 3 og 4 forutsetter en nyseedet database, siden de lager et nytt hjem.
 
 Forutsetter en nyseedet database, siden stegene endrer oppgavene.
 
-1. Logg inn som Mari, trykk på «Rens sluket» og velg **Bør**. Ingenting lagres før du trykker **Lagre endringer**; da står det «Lagret». Trykker du uten å ha endret noe, står det «Ingen endringer å lagre.», og ingenting blir sendt.
+1. Logg inn som Mari, trykk **Oppgaver**, så på «Rens sluket», og velg **Bør**. Ingenting lagres før du trykker **Lagre endringer**; da står det «Lagret». Trykker du uten å ha endret noe, står det «Ingen endringer å lagre.», og ingenting blir sendt.
 2. Logg inn som Jonas i en annen nettleser (eller et privat vindu) og trykk **Oppdater** på oppgaveoversikten: «Rens sluket» står nå blant Bør-oppgavene.
 3. Velg en ny verdi under **Hvor ofte** og lagre. Fristen flytter seg fra samme startpunkt: «Hver måned» → «Hver 2. måned» gir 30 dager senere frist. Velger du et kortere intervall, kan oppgaven bli forfalt med en gang. Endrer du bare Må/Bør, står fristen stille.
 4. Logg inn som Anders (leietaker) og åpne en oppgave i «Storgata 12». **Viktighet** og **Hvor ofte** vises låst med «Satt av utleier», og kan nås med Tab, men ikke endres. Serveren svarer også 403 for ham, uansett innhold, hvis han prøver direkte i <http://localhost:8000/docs>:
@@ -82,7 +82,7 @@ Forutsetter en nyseedet database, siden stegene endrer oppgavene.
 
 Forutsetter en nyseedet database, siden stegene endrer oppgavene. Med Story 2.4 er også Story 2.5 (ny frist etter avkrysning) bygget.
 
-1. Logg inn som Mari. «Avkalk vannkokeren» er allerede krysset av, med «Fullført … av Jonas» i grønt og overstreket navn: seed-en lar Jonas krysse den av to dager før seed-en ble kjørt.
+1. Logg inn som Mari og trykk **Oppgaver**. «Avkalk vannkokeren» er allerede krysset av, med «Fullført … av Jonas» i grønt og overstreket navn: seed-en lar Jonas krysse den av to dager før seed-en ble kjørt.
 2. Logg inn som Jonas i en annen nettleser (eller et privat vindu) og kryss av «Støvsug og vask gulvene». Boksen blir krysset av med en gang, uten bekreftelse, og kortet viser «Fullført i dag». Ditt eget navn står aldri der. Neste frist regnes fra dagen du krysset av (UTC) pluss hyppigheten, også når oppgaven var forfalt: «Hver 2. uke» gir frist om 14 dager. Også «i dag» og «i går» i notatet regnes i UTC-døgn, så en avkrysning like etter midnatt norsk tid kan stå som «Fullført i går».
 3. Trykk **Oppdater** hos Mari: kortet viser «Fullført i dag av Jonas». Kortet står som fullført så lenge neste frist er mer enn 3 dager unna; når den nærmer seg, kommer fristen og en tom boks tilbake.
 4. En avkrysset boks kan ikke angres. Den forblir krysset av, og et nytt trykk sender ingenting. Med Tab kommer du først til boksen («Merk «X» som fullført») og så til oppgaven.
@@ -96,7 +96,7 @@ Forutsetter en nyseedet database, siden stegene endrer oppgavene. Med Story 2.4 
 
 Forutsetter en nyseedet database, siden stegene endrer oppgavene.
 
-1. Logg inn som Mari og trykk **Legg til oppgave** øverst på oppgaveoversikten. Lista viser katalogoppgavene hjemmet mangler, og **Egen oppgave** nederst. Ingenting er valgt på forhånd; trykker du **Legg til** uten å velge, står det «Velg en oppgave.».
+1. Logg inn som Mari og trykk **Ny oppgave** på hjemskjermen. Lista viser katalogoppgavene hjemmet mangler, og **Egen oppgave** nederst. Ingenting er valgt på forhånd; trykker du **Legg til** uten å velge, står det «Velg en oppgave.».
 2. Velg en katalogoppgave: anbefalt **Må**/**Bør** og **Hvor ofte** står ferdig valgt, og du kan endre dem. Lagre: oversikten viser «La til «X».» (leses opp av skjermleseren, vises bare én gang), og oppgaven står i lista med første frist i dag pluss hyppigheten.
 3. Velg **Egen oppgave**: fokus går til navnefeltet. Navnet trimmes og må være 1–100 tegn. Et navn som en aktiv oppgave allerede har (også med andre store og små bokstaver, og også katalogoppgavenes navn), avvises med en melding ved feltet. Egne oppgaver kan aldri kreve bildebevis (Epic 4).
 4. Åpne en oppgave og trykk **Fjern oppgaven**. Bekreftelsen kommer inline: «Oppgaven forsvinner fra lista for alle i hjemmet. Det som er gjort, blir stående.» Trykk **Ja, fjern oppgaven**: du kommer til oversikten med «Fjernet «X».», og oppgaven er borte for alle (trykk **Oppdater** hos Jonas). **Avbryt** sender ingenting. Oppgaven slettes ikke; den arkiveres, og det som er gjort, blir stående i databasen.
@@ -116,7 +116,7 @@ Forutsetter en nyseedet database, siden stegene lager et nytt hjem. Seed-dataene
 
 Forutsetter en nyseedet database, siden stegene sletter en bruker.
 
-1. Logg inn som Jonas og kryss av en oppgave, for eksempel «Vask badet grundig» (seed-dataene har ingen avkrysninger fra ham, så uten dette er det ingenting som kan bli «Tidligere medlem»). Gå så til **Innstillinger** og bla ned til **Slett konto**. Trykk den: teksten sier at det ikke kan angres, og at det du har gjort i andres hjem blir stående som «Tidligere medlem». Trykk **Ja, slett kontoen** uten passord: «Skriv inn passordet ditt for å bekrefte.» Med feil passord: «Passordet stemmer ikke.»
+1. Logg inn som Jonas, trykk **Oppgaver** og kryss av en oppgave, for eksempel «Vask badet grundig» (seed-dataene har ingen avkrysninger fra ham, så uten dette er det ingenting som kan bli «Tidligere medlem»). Gå så til **Innstillinger** og bla ned til **Slett konto**. Trykk den: teksten sier at det ikke kan angres, og at det du har gjort i andres hjem blir stående som «Tidligere medlem». Trykk **Ja, slett kontoen** uten passord: «Skriv inn passordet ditt for å bekrefte.» Med feil passord: «Passordet stemmer ikke.»
 2. Skriv `husly-demo` og trykk **Ja, slett kontoen**. Du blir sendt til innloggingen, og `jonas@example.com` kan ikke logge inn igjen. Logg inn som Mari: i «Mari og Jonas sitt hjem» står oppgaven Jonas krysset av nå med «Fullført i dag av tidligere medlem».
 3. Logg inn som Kari (utleier, med «Storgata 12» som eneste utleiehjem) og prøv **Slett konto**: serveren svarer 409 «Du må fjerne leietakerne før du kan slette kontoen. Gjelder: Storgata 12.», så lenge Anders er leietaker. Fjern Anders under **Medlemmer og invitasjon**, og slett kontoen: «Storgata 12» slettes med oppgavene og bildene sine.
 4. Reglene står i `backend/app/domain/account_deletion.py` og testene i `backend/tests/test_account_deletion.py`. Brukerraden slettes aldri: den anonymiseres (`users.deleted_at`), så historikken henger sammen. Seed lager bare eksempelbrukerne på nytt der de mangler (en slettet bruker blir en ny Jonas som blir med i hjemmet igjen), ikke de slettede hjemmene eller historikken; kjør seed på en tom database for å få alt tilbake.

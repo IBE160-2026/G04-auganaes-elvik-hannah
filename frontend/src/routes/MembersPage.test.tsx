@@ -466,7 +466,7 @@ describe('Leave and remove', () => {
 
     expect(await screen.findByText('Du har forlatt «Kollektivet».')).toBeInTheDocument();
     expect(window.location.pathname).toBe('/');
-    expect(screen.getByRole('link', { name: 'Sett opp oppgaver' })).toHaveAttribute('href', `/hjem/${rental.id}/oppgaveoppsett`);
+    expect(screen.getByRole('link', { name: 'Sett opp oppgaver for Storgata 12' })).toHaveAttribute('href', `/hjem/${rental.id}/oppgaveoppsett`);
   });
 
   it('shows a failed leave inline with «Prøv igjen», keeps focus, and retries', async () => {

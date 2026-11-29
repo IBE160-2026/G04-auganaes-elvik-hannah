@@ -233,6 +233,10 @@ export function guideServer(home: Pick<Home, 'id' | 'name'>, first: Partial<Guid
 }
 
 // Story 2.1: tasks as GET /api/homes/<id>/tasks returns them, and the catalog.
+export const tasksPath = (home: Pick<Home, 'id'>) => `/api/homes/${home.id}/tasks`;
+export const setupPath = (home: Pick<Home, 'id'>) => `/api/homes/${home.id}/tasks/setup`;
+
+// Story 7.2: the counts on the home screen.
 export const summaryPath = (home: Pick<Home, 'id'>) => `/api/homes/${home.id}/summary`;
 export function summaryFor(changes: Partial<HomeSummary> = {}): HomeSummary {
   return {
@@ -246,9 +250,6 @@ export function summaryFor(changes: Partial<HomeSummary> = {}): HomeSummary {
     ...changes,
   };
 }
-export const tasksPath = (home: Pick<Home, 'id'>) => `/api/homes/${home.id}/tasks`;
-export const setupPath = (home: Pick<Home, 'id'>) => `/api/homes/${home.id}/tasks/setup`;
-
 export const OLAS_TASKS: Task[] = [
   {
     id: '00000000-0000-4000-8000-0000000000c1',

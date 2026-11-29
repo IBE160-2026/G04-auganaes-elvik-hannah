@@ -19,6 +19,8 @@ export const SUMMARY_MESSAGES = {
   landlordHomes: 'Utleiehjemmene dine',
   shortcutsFor: (home: string) => `Snarveier for ${home}`,
   setUp: 'Sett opp oppgaver',
+  setUpFor: (home: string) => `Sett opp oppgaver for ${home}`,
+  loading: 'Henter …',
 } as const;
 
 /** The first word of the display name, for the greeting. */

@@ -20,7 +20,7 @@ type Props = {
   home: Home;
   task: TaskView;
   /** Story 7.2: told when the user ticks, so «Neste opp» can keep the card in place. */
-  onTick?: (taskId: string) => void;
+  onTick?: () => void;
 };
 
 /** Story 2.4: the message for a refused tick, or null when another part of the app handles it. */
@@ -48,7 +48,7 @@ export function TaskCard({ home, task, onTick }: Props) {
   function tick() {
     if (done || sending.current) return;
     sending.current = true;
-    onTick?.(task.id);
+    onTick?.();
     complete.mutate(task, {
       onSettled: () => {
         sending.current = false;

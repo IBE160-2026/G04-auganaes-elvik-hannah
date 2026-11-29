@@ -1,5 +1,5 @@
 // Story 5.3 (FR-16, UX-DR onboarding card): the guide for a new Tenant. As a card it sits at the
-// top of the Task Overview with «Skjul»; as a page (Settings → Velkomstguide) it has no button.
+// top of the home screen (Story 7.2) with «Skjul»; as a page (Settings → Velkomstguide) it has no button.
 // It names the Home, shows the introduction, lists the Home's current Must tasks with their
 // frequencies in words, and carries the AI disclaimer when an AI wrote the introduction.
 import type { Ref } from 'react';

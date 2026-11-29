@@ -64,8 +64,12 @@ export function createQueryClient(): QueryClient {
    */
   function onForbidden(error: Error, failed?: Query<unknown, unknown, unknown>) {
     if (!(error instanceof ApiError && error.status === 403)) return;
-    const others = (query: Query) => query !== failed;
-    void client.invalidateQueries({ queryKey: ['homes'], predicate: others });
+    // A query that already answered 403 is left out too: two of them (the home screen's tasks and
+    // counts) would otherwise refetch each other for ever.
+    const others = (query: Query) =>
+      query !== failed && !(query.state.error instanceof ApiError && query.state.error.status === 403);
+    // Not cancelled by the next 403, so the Homes answer arrives and the guards can route.
+    void client.invalidateQueries({ queryKey: ['homes'], predicate: others }, { cancelRefetch: false });
     void client.invalidateQueries({ queryKey: ['members'], predicate: others });
     void client.invalidateQueries({ queryKey: ['tasks'], predicate: others });
     void client.invalidateQueries({ queryKey: ['summary'], predicate: others });
@@ -389,12 +393,14 @@ export function useCompleteTask(homeId: string) {
     onSuccess: async (task: Task) => {
       await queryClient.cancelQueries({ queryKey: key });
       queryClient.setQueryData<Task[]>(key, (old) => old?.map((t) => (t.id === task.id ? task : t)));
-      // The home screen's counts changed with it.
+      // The home screen's counts changed with it; a first load still under way would be stale.
+      await queryClient.cancelQueries({ queryKey: summaryKey(homeId, userId) });
       void queryClient.invalidateQueries({ queryKey: summaryKey(homeId, userId) });
     },
     onError: (error) => {
       if (error instanceof ApiError && error.status === 403) return;
       void queryClient.invalidateQueries({ queryKey: key });
+      void queryClient.invalidateQueries({ queryKey: summaryKey(homeId, userId) });
     },
   });
 }

@@ -90,7 +90,29 @@ def test_done_counts_today_and_the_six_days_before(session: Session) -> None:
     )
     add_task(session, home_id, "Fjernet", later, archived=True, completed=[(mari, TODAY, start)])
 
-    assert summary(session, home_id).done_last_7_days == 2
+    result = summary(session, home_id)
+    # The completed instances are history, not Tasks: two active Tasks, none due.
+    assert (result.done_last_7_days, result.task_count, result.overdue_count) == (2, 2, 0)
+
+
+def test_another_home_does_not_change_the_counts(session: Session) -> None:
+    mari, _, home_id = household(session)
+    other = new_user(session, "Kari")
+    elsewhere = homes.create_home(session, other, name="Annet", type="household").home.id
+    add_task(
+        session,
+        elsewhere,
+        "Forfalt",
+        TODAY - timedelta(days=1),
+        completed=[(other, TODAY, time(9))],
+    )
+    add_task(
+        session, home_id, "Senere", TODAY + timedelta(days=30), completed=[(mari, TODAY, time(9))]
+    )
+
+    result = summary(session, home_id)
+
+    assert (result.task_count, result.overdue_count, result.done_last_7_days) == (1, 0, 1)
 
 
 def test_a_former_member_is_not_counted_but_their_completion_is(session: Session) -> None:
@@ -121,6 +143,13 @@ def test_status_follows_the_portfolio_rule(session: Session) -> None:
     result = summary(session, home_id)
     assert (result.status, result.tenant_count, result.member_count) == ("behind", 1, 2)
 
+    # Every Task removed: still set up, so «on track», as in the Portfolio.
+    for task in session.exec(select(Task).where(Task.home_id == home_id)).all():
+        task.archived_at = datetime.combine(TODAY, time.min, UTC)
+    session.commit()
+    result = summary(session, home_id)
+    assert (result.status, result.task_count) == ("on_track", 0)
+
 
 def test_the_route_answers_a_member_and_refuses_everyone_else(
     client: TestClient, session: Session
@@ -136,3 +165,20 @@ def test_the_route_answers_a_member_and_refuses_everyone_else(
     assert (answer.json()["overdue_count"], answer.json()["member_count"]) == (1, 2)
     assert refused.status_code == 403
     assert client.get(f"/api/homes/{home_id}/summary").status_code == 401
+
+
+def test_the_route_is_open_to_tenant_and_landlord_but_not_a_former_member(
+    client: TestClient, session: Session
+) -> None:
+    kari, anders = new_user(session, "Kari"), new_user(session, "Anders")
+    home = homes.create_home(session, kari, name="Storgata 12", type="landlord").home
+    homes.add_member(session, home, anders)
+    url = f"/api/homes/{home.id}/summary"
+    tenant = auth_for(client, anders.email)
+
+    assert client.get(url, headers=auth_for(client, kari.email)).status_code == 200
+    assert client.get(url, headers=tenant).status_code == 200
+
+    row = session.exec(select(Membership).where(Membership.user_id == anders.id)).one()
+    homes.leave(session, row)
+    assert client.get(url, headers=tenant).status_code == 403

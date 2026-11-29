@@ -151,7 +151,7 @@ function StatusCard({ summary }: { summary: ReturnType<typeof useSummary> }) {
   if (!summary.data) {
     if (!summary.isError) return <div className="home-screen__skeleton" data-testid="summary-skeleton" />;
     return (
-      <LoadFailed label="Prøv å hente tallene igjen" onRetry={() => void summary.refetch()}>
+      <LoadFailed label="Prøv igjen å hente tallene" onRetry={() => void summary.refetch()}>
         {SUMMARY_MESSAGES.loadFailed}
       </LoadFailed>
     );
@@ -178,24 +178,25 @@ function StatusCard({ summary }: { summary: ReturnType<typeof useSummary> }) {
 }
 
 /**
- * The first urgent Tasks in the server's order (Må first), at most NEXT_UP. A Task ticked here
- * keeps its place, shown as completed, until the page is left (decision, 2026-11-29).
+ * The first urgent Tasks in the server's order (Må first), at most NEXT_UP. From the first tick
+ * the same cards stay in the same places, the ticked one shown as completed, until the page is
+ * left (decision, 2026-11-29), also when a refetch re-sorts the list.
  */
 function NextUp({ home }: { home: Home }) {
   const { tasks, views } = useTasksWithPending(home.id);
-  const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
+  const [frozen, setFrozen] = useState<readonly string[] | null>(null);
 
   let body: ReactNode;
   if (views) {
-    const urgent = views.filter((task) => !ticked.has(task.id) && task.due_status !== 'later');
-    const kept = views.filter((task) => ticked.has(task.id));
-    const chosen = new Set([...kept, ...urgent.slice(0, Math.max(0, NEXT_UP - kept.length))].map((t) => t.id));
-    const shown = views.filter((task) => chosen.has(task.id));
+    const shown = frozen
+      ? frozen.flatMap((id) => views.filter((task) => task.id === id))
+      : views.filter((task) => task.due_status !== 'later').slice(0, NEXT_UP);
+    const freeze = () => setFrozen((old) => old ?? shown.map((task) => task.id));
     body = shown.length ? (
       <ul className="home-screen__list">
         {shown.map((task) => (
           <li key={task.id}>
-            <TaskCard home={home} task={task} onTick={(id) => setTicked((old) => new Set(old).add(id))} />
+            <TaskCard home={home} task={task} onTick={freeze} />
           </li>
         ))}
       </ul>
@@ -204,7 +205,7 @@ function NextUp({ home }: { home: Home }) {
     );
   } else if (tasks.isError) {
     body = (
-      <LoadFailed label="Prøv å hente oppgavene igjen" onRetry={() => void tasks.refetch()}>
+      <LoadFailed label="Prøv igjen å hente oppgavene" onRetry={() => void tasks.refetch()}>
         {TASK_MESSAGES.loadFailed}
       </LoadFailed>
     );
@@ -243,6 +244,9 @@ function LandlordView({ home, rentals, hasPortfolio }: { home: Home; rentals: Ho
               <li key={rental.id}>
                 <Link to={`/hjem/${rental.id}`} className="home-screen__rental">
                   <span className="home-screen__rental-name">{rental.name}</span>
+                  {!summary && !summaries[index].isError && (
+                    <span className="home-screen__tile-detail">{SUMMARY_MESSAGES.loading}</span>
+                  )}
                   {summary && (
                     <>
                       <span className="home-screen__tile-detail">{tenantCountText(summary.tenant_count)}</span>
@@ -255,13 +259,13 @@ function LandlordView({ home, rentals, hasPortfolio }: { home: Home; rentals: Ho
           })}
         </ul>
         {failed.length > 0 && (
-          <LoadFailed label="Prøv å hente tallene igjen" onRetry={() => failed.forEach((s) => void s.refetch())}>
+          <LoadFailed label="Prøv igjen å hente tallene" onRetry={() => failed.forEach((s) => void s.refetch())}>
             {SUMMARY_MESSAGES.loadFailed}
           </LoadFailed>
         )}
         {!home.has_tasks && home.can_set_up_tasks && (
           <Link to={`/hjem/${home.id}/oppgaveoppsett`} className="home-screen__link">
-            {SUMMARY_MESSAGES.setUp}
+            {SUMMARY_MESSAGES.setUpFor(home.name)}
           </Link>
         )}
       </section>

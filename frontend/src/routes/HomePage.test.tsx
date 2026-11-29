@@ -14,6 +14,7 @@ import {
   OLAS_HOME,
   OLAS_TASKS,
   OLAS_TENANCY,
+  authResponse,
   completionPath,
   fakeApi,
   fakePush,
@@ -146,6 +147,76 @@ describe('Home screen, Household Member and Tenant', () => {
     expect(within(nextUp()).getByText('Fullført i dag')).toBeInTheDocument();
   });
 
+  it('keeps the same two cards in place after a tick, with a third urgent Task waiting', async () => {
+    const third: Task = { ...OVN, id: '00000000-0000-4000-8000-0000000000c9', name: 'Tredje' };
+    const api = taskServer([SLUKET, GULV, OVN, third]);
+    const server = fakeApi({
+      ...signedInWith(),
+      [`GET ${tasksPath(OLAS_HOME)}`]: api.list,
+      [`POST ${completionPath(OLAS_HOME, GULV)}`]: api.complete(GULV),
+    });
+    renderAt('/');
+
+    await userEvent.click(await screen.findByRole('checkbox', { name: `Merk «${GULV.name}» som fullført` }));
+    await waitFor(() => expect(server.calls('GET', summaryPath(OLAS_HOME))).toHaveLength(2));
+
+    expect(within(nextUp()).getAllByRole('checkbox').map((box) => box.getAttribute('aria-label'))).toEqual([
+      `«${GULV.name}» er fullført`,
+      `Merk «${OVN.name}» som fullført`,
+    ]);
+  });
+
+  it('shows placeholders while the counts and tasks load', async () => {
+    const never = () => new Promise<Response>(() => {});
+    fakeApi({ ...signedInWith(), [`GET ${summaryPath(OLAS_HOME)}`]: never, [`GET ${tasksPath(OLAS_HOME)}`]: never });
+    renderAt('/');
+
+    await greeting();
+    expect(screen.getByTestId('summary-skeleton')).toBeInTheDocument();
+    expect(screen.getByTestId('next-skeleton')).toBeInTheDocument();
+  });
+
+  it('shows a failed task load in «Neste opp» with a retry', async () => {
+    let fail = true;
+    fakeApi({ ...signedInWith(), [`GET ${tasksPath(OLAS_HOME)}`]: () => (fail ? json(500, {}) : json(200, { tasks: OLAS_TASKS })) });
+    renderAt('/');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(TASK_MESSAGES.loadFailed);
+    fail = false;
+    await userEvent.click(screen.getByRole('button', { name: 'Prøv igjen å hente oppgavene' }));
+    expect(await screen.findByRole('checkbox', { name: `Merk «${GULV.name}» som fullført` })).toBeInTheDocument();
+  });
+
+  it('greets by the first word of the name', async () => {
+    fakeApi({ ...signedInWith(), 'GET /api/auth/me': () => json(200, { ...OLA, name: 'Ola Nordmann' }), 'POST /api/auth/refresh': () => json(200, authResponse('a1', { ...OLA, name: 'Ola Nordmann' })) });
+    renderAt('/');
+
+    expect(await greeting()).toBeInTheDocument();
+  });
+
+  it('leaves a lost membership: no request loop, and the Homes answer routes away', async () => {
+    let lost = false;
+    const forbidden = () => {
+      lost = true;
+      return json(403, { detail: 'x' });
+    };
+    const server = fakeApi({
+      ...signedInWith(),
+      'GET /api/homes': async () => {
+        if (!lost) return json(200, homesResponse());
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        return json(200, homesResponse([], ['household', 'landlord']));
+      },
+      [`GET ${summaryPath(OLAS_HOME)}`]: forbidden,
+      [`GET ${tasksPath(OLAS_HOME)}`]: forbidden,
+    });
+    renderAt('/');
+
+    expect(await screen.findByRole('heading', { name: 'Opprett hjemmet ditt' })).toBeInTheDocument();
+    expect(server.calls('GET', summaryPath(OLAS_HOME)).length).toBeLessThanOrEqual(2);
+    expect(server.calls('GET', tasksPath(OLAS_HOME)).length).toBeLessThanOrEqual(2);
+  });
+
   it('gives a Tenant a photo link instead of a checkbox on a photo Task', async () => {
     fakeApi({ ...signedInWith([OLAS_TENANCY]), [`GET ${tasksPath(OLAS_TENANCY)}`]: () => json(200, { tasks: [PHOTO] }) });
     renderAt('/');
@@ -190,6 +261,7 @@ describe('Home screen, Household Member and Tenant', () => {
     await greeting();
     expect(screen.getByRole('link', { name: SUMMARY_MESSAGES.setUp })).toHaveAttribute('href', `/hjem/${empty.id}/oppgaveoppsett`);
     expect(screen.queryByRole('region', { name: SUMMARY_MESSAGES.nextUp })).toBeNull();
+    expect(within(shortcuts()).queryByRole('link', { name: 'Ny oppgave' })).toBeNull();
   });
 
   it('tells a Tenant of a Home without Tasks to wait', async () => {
@@ -209,7 +281,7 @@ describe('Home screen, Household Member and Tenant', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(SUMMARY_MESSAGES.loadFailed);
     expect(within(shortcuts()).getByRole('link', { name: 'Oppgaver' })).toBeInTheDocument();
     fail = false;
-    await userEvent.click(screen.getByRole('button', { name: 'Prøv å hente tallene igjen' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Prøv igjen å hente tallene' }));
     expect(await screen.findByRole('region', { name: SUMMARY_MESSAGES.attention })).toBeInTheDocument();
   });
 });
@@ -264,6 +336,37 @@ describe('Home screen, Landlord', () => {
     expect(links(nav)).toEqual([['Medlemmer', `/hjem/${RENTAL_1.id}/medlemmer`]]);
   });
 
+  it('says it is loading, then offers a retry for a failed Home', async () => {
+    let fail = true;
+    fakeApi({
+      ...signedInWith([RENTAL_1], ['landlord']),
+      [`GET ${summaryPath(RENTAL_1)}`]: () => (fail ? json(500, {}) : json(200, summaryFor())),
+    });
+    renderAt('/');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(SUMMARY_MESSAGES.loadFailed);
+    fail = false;
+    await userEvent.click(screen.getByRole('button', { name: 'Prøv igjen å hente tallene' }));
+    expect(await screen.findByText('1 leietaker')).toBeInTheDocument();
+  });
+
+  it('offers setup, naming the Home, when the chosen Home has no Tasks', async () => {
+    const empty = { ...RENTAL_1, has_tasks: false };
+    fakeApi({ ...signedInWith([empty], ['landlord']), [`GET ${summaryPath(empty)}`]: () => new Promise<Response>(() => {}) });
+    renderAt('/');
+
+    expect(await screen.findByRole('link', { name: 'Sett opp oppgaver for Storgata 1' })).toBeInTheDocument();
+    expect(screen.getByText(SUMMARY_MESSAGES.loading)).toBeInTheDocument();
+  });
+
+  it('shows the push note to a Landlord with an urgent Task', async () => {
+    fakePush({ permission: 'denied' });
+    fakeApi(signedInWith([RENTAL_1], ['landlord']));
+    renderAt('/');
+
+    expect(await screen.findByText(PUSH_MESSAGES.deniedNote)).toBeInTheDocument();
+  });
+
   it('puts focus on the message form from «Send melding»', async () => {
     fakeApi(signedInWith([RENTAL_1], ['landlord']));
     renderAt('/');
@@ -289,6 +392,24 @@ describe('Home screen, blocked push note (Story 3.1, moved here in 7.2)', () => 
 
   it.each(['granted', 'default'] as const)('shows no note when permission is %s', async (permission) => {
     fakePush({ permission });
+    fakeApi(signedInWith());
+    renderAt('/');
+
+    await loaded();
+    expect(screen.queryByText(NOTE)).toBeNull();
+  });
+
+  it('shows no note when nothing is urgent, even when push is denied', async () => {
+    fakePush({ permission: 'denied' });
+    const later = OLAS_TASKS.map((task) => ({ ...task, due_status: 'later' as const, days_until_due: 30 }));
+    fakeApi({ ...signedInWith(), [`GET ${tasksPath(OLAS_HOME)}`]: () => json(200, { tasks: later }) });
+    renderAt('/');
+
+    await screen.findByText(SUMMARY_MESSAGES.nothingUrgent);
+    expect(screen.queryByText(NOTE)).toBeNull();
+  });
+
+  it('shows no note where the browser cannot push at all', async () => {
     fakeApi(signedInWith());
     renderAt('/');
 
