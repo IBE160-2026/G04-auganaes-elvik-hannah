@@ -10,6 +10,8 @@ updated: 2026-11-01
 
 # Husly - Epic Breakdown
 
+> **Revision 2026-11-29 (layout):** Story 1.10 had been placed inside the Epic List summary; it now stands with the other Epic 1 stories, after 1.9. The Epic 2 entry in the Epic List is back to the same heading level as the others, and Epic 1 lists FR-25 as covered. No requirement or story text changed.
+>
 > **Revision 2026-11-01:** Vercel is now the course's only supported hosting (see `sprint-change-proposal-2026-11-01.md`). New Story 1.7 (hosted demo on Vercel, built before Story 1.2); Story 1.2 becomes same-origin (no CORS, `SameSite=Lax`); Story 3.2 uses a daily Vercel Cron and a split deep-link rule; Story 3.5 gets whole-day cadence options; Stories 4.2 and 4.3 move to a private Vercel Blob store served only through the backend.
 
 ## Overview
@@ -253,52 +255,10 @@ Stage per FR: Trinn 1 = FR-1 to FR-9, FR-14, FR-17, FR-21 (shell), FR-22, FR-23,
 
 ### Epic 1: Foundation — Accounts, Homes & Roles
 Users can register and log in, create a Home (Household or Landlord), invite others via a scoped link, and have their Role (Household Member, Landlord, Tenant) correctly enforced server-side everywhere. This epic also establishes the responsive, installable app shell (design tokens as CSS custom properties per AD-13, PWA manifest + service worker + install prompt per AD-12, phone/tablet/desktop breakpoints per FR-21/UX-DR44) that every later epic's screens build on, plus the domain-service/permission-dependency layering (AD-1, AD-2, AD-3 scaffold), the same-origin JWT auth split (AD-7) and the optional hosted demo on Vercel (Story 1.7).
-**FRs covered:** FR-1, FR-2, FR-3, FR-22, FR-23 (+ FR-21 at the shell level)
+**FRs covered:** FR-1, FR-2, FR-3, FR-22, FR-23, FR-25 (+ FR-21 at the shell level)
 **Stage:** Trinn 1
 
-#### Story 1.10: Delete an Account
-
-**Stage:** Trinn 1 · **Source:** PRD §5, Sprint Change Proposal 2026-11-21 · **FR:** FR-25, FR-23 · **AD:** AD-16, AD-17
-
-As a user,
-I want to delete my account,
-So that my e-mail address and name leave the system while the history other Members rely on stays.
-
-**Acceptance Criteria:**
-
-**Given** a signed-in user under Settings
-**When** they open «Slett konto», confirm and give their password
-**Then** the account is anonymised (name «Tidligere medlem», e-mail and password removed), they are signed out, and signing in again or a token issued before is refused (FR-25)
-
-**Given** a wrong password
-**When** the user tries to delete the account
-**Then** the server refuses and nothing is changed
-
-**Given** a Landlord whose Landlord Home has a Tenant
-**When** they try to delete the account
-**Then** the server refuses, saying to remove the Tenants first (FR-23), and nothing is changed
-
-**Given** a Landlord whose Landlord Homes have no Tenants, or a Household Member who was the Home's last Member
-**When** the account is deleted
-**Then** those Homes are deleted with their tasks and photos (also in the photo store, after the commit; a store failure is logged and does not undo the deletion), and a Home deleted this way takes its history with it
-
-**Given** a Home that has other Members
-**When** one of them deletes their account
-**Then** their completions and photo evidence stay, shown as «Tidligere medlem», the name in the saved photo description is replaced, and the others' data is untouched
-
-**Given** the user's push devices, claimed notifications, AI counts and unused invite links
-**When** the account is deleted
-**Then** none remain, and the deletion is one transaction: a failure leaves everything as it was
-
-**Given** the tables that point at users or Homes
-**When** the tests run
-**Then** one test lists them from the database metadata and fails for a table the deletion does not handle, so a new table cannot be forgotten
-
-**Given** README and the Settings page
-**When** the story is delivered
-**Then** README says how to try the deletion, and the confirmation says plainly that it cannot be undone
-
-## Epic 2: Task Management Core Loop
+### Epic 2: Task Management Core Loop
 Household Members, Tenants, and Landlords can see a Must-first task list for their Home, (for Household Members/Landlords) adjust a task's Must/Should classification and Frequency inline, self-checkoff a task in one tap, see shared completion status update immediately with per-member attribution, and have the next occurrence auto-scheduled from the actual completion date. Includes the Task Setup step at Home creation (reviewing/accepting the app's recommended task list). Implements the single `complete_task_instance` domain function (AD-3) that Epic 4 (Photo Evidence) will later extend, and add or remove Tasks after setup (Story 2.6).
 **FRs covered:** FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-17, FR-24
 **Stage:** Trinn 1
@@ -703,6 +663,48 @@ So that a Landlord can have a private Household Home and a Household Member or T
 **Given** the Story 1.3 and 1.4 test matrices
 **When** this story is delivered
 **Then** the row «Landlord creates Household» expects 201, a new row covers a Household Member creating a Landlord Home, and the README describes the rule where it explains creating a Home
+
+### Story 1.10: Delete an Account
+
+**Stage:** Trinn 1 · **Source:** PRD §5, Sprint Change Proposal 2026-11-21 · **FR:** FR-25, FR-23 · **AD:** AD-16, AD-17
+
+As a user,
+I want to delete my account,
+So that my e-mail address and name leave the system while the history other Members rely on stays.
+
+**Acceptance Criteria:**
+
+**Given** a signed-in user under Settings
+**When** they open «Slett konto», confirm and give their password
+**Then** the account is anonymised (name «Tidligere medlem», e-mail and password removed), they are signed out, and signing in again or a token issued before is refused (FR-25)
+
+**Given** a wrong password
+**When** the user tries to delete the account
+**Then** the server refuses and nothing is changed
+
+**Given** a Landlord whose Landlord Home has a Tenant
+**When** they try to delete the account
+**Then** the server refuses, saying to remove the Tenants first (FR-23), and nothing is changed
+
+**Given** a Landlord whose Landlord Homes have no Tenants, or a Household Member who was the Home's last Member
+**When** the account is deleted
+**Then** those Homes are deleted with their tasks and photos (also in the photo store, after the commit; a store failure is logged and does not undo the deletion), and a Home deleted this way takes its history with it
+
+**Given** a Home that has other Members
+**When** one of them deletes their account
+**Then** their completions and photo evidence stay, shown as «Tidligere medlem», the name in the saved photo description is replaced, and the others' data is untouched
+
+**Given** the user's push devices, claimed notifications, AI counts and unused invite links
+**When** the account is deleted
+**Then** none remain, and the deletion is one transaction: a failure leaves everything as it was
+
+**Given** the tables that point at users or Homes
+**When** the tests run
+**Then** one test lists them from the database metadata and fails for a table the deletion does not handle, so a new table cannot be forgotten
+
+**Given** README and the Settings page
+**When** the story is delivered
+**Then** README says how to try the deletion, and the confirmation says plainly that it cannot be undone
 
 ### Story 1.11: Share an Invite Link
 

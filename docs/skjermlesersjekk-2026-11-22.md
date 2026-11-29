@@ -1,5 +1,7 @@
 # Skjermlesersjekk (C1), 22.11
 
+> **Ikke gjennomført.** Sjekken ble droppet 22.11 og ført som godtatt kjent grense 29.11. Ingenting her er prøvd med skjermleser. Lista beholdes for en senere runde.
+
 Én runde med skjermleser over det jest-dom ikke kan teste: hva som faktisk leses opp. Dette er punkt 4 i [`plan-eirik-steffen-2026-11-22.md`](plan-eirik-steffen-2026-11-22.md). Kildene til hvert spørsmål står i [`deferred-work.md`](../_bmad-output/implementation-artifacts/deferred-work.md) (Story 5.1, 3.4 og 6.1).
 
 **Deling:** Eirik tar Mac og VoiceOver (del A–C), Steffen tar Windows og NVDA (del D–E). Del F er valgfri for den som har tid igjen.

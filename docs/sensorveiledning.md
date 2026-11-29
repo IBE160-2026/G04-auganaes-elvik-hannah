@@ -38,6 +38,6 @@ Karakter per kriterium regnes om til tall (A = 5 … F = 0) og vektes. Terskler:
 | Kriterium | Hvor sensor finner det |
 |---|---|
 | 1 Prosess | `_bmad-output/planning-artifacts/` (brief → PRD → UX → arkitektur → epics), [`docs/ki-logg/`](ki-logg/README.md), commit-historikk, PR-er |
-| 3 Kvalitetssikring | review-filer i `_bmad-output/`, [`docs/ki-logg/korrigeringer.md`](ki-logg/korrigeringer.md), tester (kommer) |
+| 3 Kvalitetssikring | review-filer i `_bmad-output/`, [`docs/ki-logg/korrigeringer.md`](ki-logg/korrigeringer.md), automatiske tester i [`backend/tests/`](../backend/tests/) (samtidighet mot Postgres i [`backend/tests/postgres/`](../backend/tests/postgres/)) og `*.test.ts(x)` i [`frontend/src/`](../frontend/src/), [CI](../.github/workflows/ci.yml) på Ubuntu og Windows, [kommandoene i README](../README.md#tester-og-lint), manuelle oppskrifter i [`prov-appen.md`](prov-appen.md) |
 | 4 Design | `_bmad-output/planning-artifacts/ux-designs/` (DESIGN.md, EXPERIENCE.md, mockups, tilgjengelighetsreview) |
 | 6 README | [`README.md`](../README.md) |
