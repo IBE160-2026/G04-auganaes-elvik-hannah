@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-11-2026 14:38
-last_updated: 11-29-2026 12:00
+last_updated: 11-29-2026 15:00
 project: Prosjektoppgave IBE160
 project_key: NOKEY
 tracking_system: file-system
@@ -90,6 +90,11 @@ development_status:
   epic-6: done
   6-1-landlord-portfolio-dashboard: done
   epic-6-retrospective: done
+  epic-7: backlog
+  7-1-welcome-page-with-sign-in: backlog
+  7-2-home-screen: backlog
+  7-3-visual-lift-and-top-menu-on-desktop: backlog
+  epic-7-retrospective: optional
 action_items:
   - id: "epic-1-retro-item-1-chore-pr-ci-cancels-only-pr-runs-test-po"
     epic: 1

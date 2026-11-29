@@ -1,7 +1,7 @@
 ---
 title: "Sprint Change Proposal: welcome page, home screen and a visual lift"
 date: 2026-11-29
-status: draft
+status: approved
 trigger: "All planned stories are done and two weeks remain. Eirik wants the app to look better, a welcome page with sign-in, and a home screen after sign-in."
 scope: moderate
 rollback: none needed (additions; no URL or data model changes)

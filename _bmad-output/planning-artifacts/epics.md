@@ -10,6 +10,8 @@ updated: 2026-11-01
 
 # Husly - Epic Breakdown
 
+> **Revision 2026-11-29 (look and home screen):** Epic 7 with Stories 7.1–7.3 added for FR-26, FR-27 and an addition to FR-21; a note in Story 2.2 and changes to UX-DR14 and UX-DR45; see `sprint-change-proposal-2026-11-29-uttrykk.md`.
+>
 > **Revision 2026-11-29 (layout):** Story 1.10 had been placed inside the Epic List summary; it now stands with the other Epic 1 stories, after 1.9. The Epic 2 entry in the Epic List is back to the same heading level as the others, and Epic 1 lists FR-25 as covered. No requirement or story text changed.
 >
 > **Revision 2026-11-01:** Vercel is now the course's only supported hosting (see `sprint-change-proposal-2026-11-01.md`). New Story 1.7 (hosted demo on Vercel, built before Story 1.2); Story 1.2 becomes same-origin (no CORS, `SameSite=Lax`); Story 3.2 uses a daily Vercel Cron and a split deep-link rule; Story 3.5 gets whole-day cadence options; Stories 4.2 and 4.3 move to a private Vercel Blob store served only through the backend.
@@ -111,6 +113,10 @@ FR-23: Leave a Home and remove Members (added 2026-11-08, Sprint Change Proposal
 
 FR-25: Delete an account (added 2026-11-21, Sprint Change Proposal 2026-11-21). A signed-in user can delete their own account after confirming the password: the user is anonymised (name «Tidligere medlem», e-mail and password removed), their devices, claimed notifications, AI counts and unused invite links are deleted, history in other Members' Homes is kept, a Landlord must remove the Tenants first, and Homes left without Members are deleted.
 
+FR-26: Welcome page with sign-in (added 2026-11-29). A signed-out visitor sees what Husly is and can sign in or go to registration on the same page.
+
+FR-27: Home screen (added 2026-11-29). A signed-in Member lands on an overview of what needs attention: counts and the next urgent Tasks for Household Members and Tenants, the Landlord Homes with status for a Landlord.
+
 FR-24: Add and archive Tasks (added 2026-11-09, Sprint Change Proposal 2026-11-09). After Task Setup, a Household Member or Landlord can add a catalog or custom Task and archive a Task; Tenants cannot. Custom Tasks never require Photo Evidence; archiving keeps history.
 
 ### NonFunctional Requirements
@@ -173,7 +179,7 @@ UX-DR12: Broadcast composer — free-form text field with a send action (FR-12);
 UX-DR13: Frequency/Must toggle — two visual/behavioral states: *editable* (Household Member/Landlord — white surface, solid border) and *locked* (Tenant — `surface-base` fill, dashed border, lock glyph + "Satt av utleier" label). The locked state stays focusable, implemented with `aria-readonly="true"` + `aria-describedby` pointing at the "Satt av utleier" text — never the native `disabled` attribute.
 
 **Information architecture / navigation**
-UX-DR14: Implement the 9-surface IA with its stated role access: Sign in/Register (all); Create Home + Task Setup step reviewing/adjusting recommended Must/Should tasks (Household Member, Landlord); Task Overview, Task Detail, AI Chat (Household Member, Tenant, Landlord per-Home); Members & Invite (any Household Member, Landlord only — not Tenants); Landlord Portfolio Dashboard (Landlord, shown only when they own ≥2 Homes); Landlord Home Admin (Landlord — bulk Must/Should, Frequency, Photo Evidence requirement, notification cadence, broadcast composer); Settings/Profile (all).
+UX-DR14: Implement the 9-surface IA with its stated role access: Sign in/Register (all); Create Home + Task Setup step reviewing/adjusting recommended Must/Should tasks (Household Member, Landlord); Task Overview, Task Detail, AI Chat (Household Member, Tenant, Landlord per-Home); Members & Invite (any Household Member, Landlord only — not Tenants); Landlord Portfolio Dashboard (Landlord, shown only when they own ≥2 Homes); Landlord Home Admin (Landlord — bulk Must/Should, Frequency, Photo Evidence requirement, notification cadence, broadcast composer); Settings/Profile (all). *Revised 2026-11-29: Home is a tenth surface and the landing page; the signed-out entry is a welcome page (Epic 7).*
 UX-DR15: On Task Detail, Household Members get the Must/Should classification and Frequency fields directly editable inline (FR-5, FR-8) with no separate admin screen; Tenants see the same fields rendered via the locked Frequency/Must toggle (UX-DR13).
 UX-DR16: A first-time Tenant's Task Overview visit surfaces the AI-generated onboarding guide (FR-16) as a one-time dismissible card at the top of the list — not a separate surface — re-reachable later from Settings if dismissed.
 UX-DR17: No in-app notification inbox (FR-10/FR-11/FR-12 stay push-only). A daily due/overdue notification about one task deep-links to its Task Detail and one about several tasks opens Task Overview; an FR-11 nudge opens its Task Detail; an FR-12 broadcast opens Task Overview. The notification text names the tasks.
@@ -212,7 +218,7 @@ UX-DR43: `prefers-reduced-motion` is honored for every transition and loading sk
 
 **Responsive & platform**
 UX-DR44: Implement the committed breakpoints — phone up to 599px, tablet 600–1023px, desktop 1024px and above — mobile-first.
-UX-DR45: Task Overview and Task Detail remain single-column at every width. The Landlord Portfolio Dashboard is the one surface that gains a second column (Home list + detail split) at the tablet breakpoint and above.
+UX-DR45: Task Overview and Task Detail remain single-column at every width. The Landlord Portfolio Dashboard is the one surface that gains a second column (Home list + detail split) at the tablet breakpoint and above. *Revised 2026-11-29: the home screen and the welcome page also use two columns from 1024px (Epic 7). Task Overview stays single-column.*
 UX-DR46: At 320 CSS px width / 400% browser zoom, every surface — including the two-column Dashboard — collapses to single-column with no horizontal scroll.
 UX-DR47: Ship as an installable PWA from day one (`manifest.json` + registered service worker), with a shared "Add to Home Screen" install-prompt shown once per Member per device.
 
@@ -249,7 +255,11 @@ FR-23: Epic 1 (Story 1.8 - leave a Home, Landlord removes a Tenant; added 2026-1
 FR-24: Epic 2 (Story 2.6 - add and remove Tasks; added 2026-11-09)
 FR-25: Epic 1 (Story 1.10 - delete an account; added 2026-11-21)
 
-Stage per FR: Trinn 1 = FR-1 to FR-9, FR-14, FR-17, FR-21 (shell), FR-22, FR-23, FR-24, FR-25. Trinn 2 = FR-10 to FR-13, FR-15, FR-16, FR-18 to FR-20, FR-21 (dashboard behavior).
+FR-26: Epic 7 (Story 7.1 - welcome page; added 2026-11-29)
+
+FR-27: Epic 7 (Story 7.2 - home screen; added 2026-11-29)
+
+Stage per FR: Trinn 1 = FR-1 to FR-9, FR-14, FR-17, FR-21 (shell), FR-22, FR-23, FR-24, FR-25. Trinn 2 = FR-10 to FR-13, FR-15, FR-16, FR-18 to FR-20, FR-21 (dashboard behavior). After Trinn 2 = FR-26, FR-27.
 
 ## Epic List
 
@@ -282,6 +292,11 @@ Any Member can tap "?" on a task for an immediate, disclaimer-carrying how-to an
 A Landlord who owns more than one Home sees a single aggregated view of on-track/behind status across all their Homes (each unit is its own Home), letting them triage without a site visit — including the dashboard's own tablet-and-up two-column (list + detail) responsive behavior.
 **FRs covered:** FR-20 (+ FR-21 dashboard-specific behavior)
 **Stage:** Trinn 2
+
+### Epic 7: A Clearer First Impression and a Home Screen
+A visitor sees what Husly is before signing in, and a signed-in Member lands on an overview of what needs attention.
+**FRs covered:** FR-26, FR-27 (+ FR-21 menu placement)
+**Stage:** After Trinn 2
 
 ## Epic 1: Foundation — Accounts, Homes & Roles
 
@@ -865,6 +880,8 @@ So that I always know what's non-negotiable before what's optional.
 > **Note 2026-11-10 (team decisions, Story 2.2 spec, `spec-2-2-must-first-task-overview.md`):** The UI is Norwegian-only, so the badges read «Må»/«Bør» rather than "Must"/"Should". «Snart forfall» means due within 3 days (today up to today + 3); with 7, a weekly Task would always be due soon. The due state is computed on the server (`due_status`, `days_until_due`) so list and later push agree. The list always shows every Task, Must first; when nothing is overdue or due soon, the empty-state text shows above the list. The most recently used Home is kept per user on the device (`localStorage`), not on the server. Two ACs above moved: the checkbox/row focus-order AC moves to Story 2.4 (2.2 has no checkbox; the row opens a minimal read-only Task Detail that Story 2.3 extends), and the Portfolio tab moves to Story 6.1, which builds the Portfolio page. Settings/Profile (`/innstillinger`) holds «Dine hjem» and «Logg ut», and Create Home got «Logg ut» for a user without a Home.
 
 > **Note 2026-11-07 (team decision, Story 1.3):** The tab bar was deferred from Stories 1.1 and 1.2 to 1.3, and has now been split out of 1.3 too, since after 1.3 only a placeholder Home page and sign-out exist. It belongs here because Task Overview is its first real content. Until then, Story 1.3 gives Landlords a plain link to create another Home.
+
+> **Note 2026-11-29 (Sprint Change Proposal, Epic 7):** From Story 7.2, `/` shows the home screen of the most recently used Home instead of opening its Task Overview, and the menu gets «Hjem». `/hjem/<id>` is still Task Overview, and the Must-first order is unchanged.
 
 ### Story 2.3: Adjust Task Classification & Frequency
 
@@ -1652,3 +1669,66 @@ So that I can triage without visiting each one individually.
 **Given** the Portfolio Dashboard
 **When** the Landlord pulls down to refresh
 **Then** it refetches aggregated status — pull-to-refresh is supported on this surface (UX-DR36)
+
+## Epic 7: A Clearer First Impression and a Home Screen
+
+A visitor sees what Husly is before signing in, and a signed-in Member lands on an overview of what needs attention.
+
+### Story 7.1: Welcome Page with Sign-In (FR-26)
+
+**Stage:** After Trinn 2 · **Source:** Sprint Change Proposal 2026-11-29 (look and home screen)
+
+As a new visitor,
+I want to see what Husly is before I sign in,
+So that I know what I am signing up for.
+
+- Given a signed-out visitor, when `/logg-inn` opens, then «Velkommen til Husly», a short explanation, three points and the sign-in form show on one page.
+- Given «Opprett konto», then registration has the same expression.
+- Given a phone, then everything is one column; from 1024 px the explanation is left and the form right.
+- Given 320 px or 400 % zoom, then there is no horizontal scrolling.
+- Sign-in, error messages, focus order, keyboard order and invite links work as before.
+- All text on a colour surface has at least 4.5:1 contrast.
+
+### Story 7.2: Home Screen (FR-27, FR-7, FR-17, FR-20)
+
+**Stage:** After Trinn 2 · **Source:** Sprint Change Proposal 2026-11-29 (look and home screen)
+
+As a Member,
+I want to see what needs attention when I open the app,
+So that I know what to do without reading the whole list.
+
+Household Members and Tenants:
+- Given a signed-in user with a Home, when `/` opens, then the home screen greets them by the first word of their display name and names the Home.
+- A status card shows overdue, due soon and «gjort siste 7 dager».
+- «Neste opp» follows FR-27; with nothing urgent it says «Ingen haster akkurat nå».
+- Shortcuts: Oppgaver (with the number of Tasks), Medlemmer (with the number of Members), Innstillinger, and either «Ny oppgave» (when the server says the user may adjust Tasks) or «Velkomstguide» (when the server says the user may view it and may not add Tasks).
+- Given a Home without Tasks and a user who may set them up, then «Sett opp oppgaver» shows.
+
+Landlord:
+- All Landlord Homes show with status («Forsinket», «Alt i orden», «Ikke satt opp») and number of Tenants; choosing one opens its Task Overview.
+- Shortcuts «Send melding», «Medlemmer» and «Administrer» apply to one Home, the most recently used Landlord Home, and its name stands above them. «Portefølje» shows only when the server says the user has one.
+
+Both:
+- Given more Homes than the one shown (other than the Landlord's list), then «Dine andre hjem» lists them.
+- The onboarding guide card (UX-DR16), the push-blocked note (UX-DR31) and the notice after leaving a Home (Story 1.8) move from Task Overview to the home screen.
+- The menu is Hjem, Oppgaver, Portefølje (only with a portfolio) and Innstillinger, usable at 320 px with all four.
+- From 1024 px the home screen has two columns.
+- Loading shows placeholders, a failed load offers a retry, and a lost membership (403) behaves as elsewhere.
+- Notification links are unchanged.
+
+Technical: one home-scoped read route with `require_role` for all Roles; the counting rules in one domain module; shortcuts follow server flags, never a role check repeated in the frontend.
+
+### Story 7.3: Visual Lift and Top Menu on Desktop (FR-21)
+
+**Stage:** After Trinn 2 · **Source:** Sprint Change Proposal 2026-11-29 (look and home screen)
+
+As a Member,
+I want a tidy and consistent look,
+So that the app is pleasant to use.
+
+- The header has a house logo, and the menu has icons with text below.
+- From 1024 px the menu is at the top; below that at the bottom.
+- Task Overview has the filter «Alle / Må / Bør». It only hides Tasks, the order is unchanged, and the choice is not saved.
+- Cards, headings, spacing and empty states are alike on all pages.
+- Focus ring, 44 px tap targets and 320 px without horizontal scrolling hold as before.
+- Icons are inline SVG without new libraries and hidden from screen readers, since text stands beside them.

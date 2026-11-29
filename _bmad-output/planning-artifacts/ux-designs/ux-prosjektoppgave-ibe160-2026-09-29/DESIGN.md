@@ -177,6 +177,12 @@ Rounded, soft corners throughout, per the team's explicit direction ("Sbanken-ak
 - **Broadcast composer** — `{colors.surface-raised}`, `{rounded.md}`, free-form text field with an `{colors.accent}` send action; confirms with recipient count ("Sendt til N leietakere") on success.
 - **Frequency/Must toggle** — two visual states, not one: *editable* (white surface, solid `{colors.ink-secondary}` border — Household Member or Landlord) and *locked* (`{colors.surface-base}` fill, dashed border, a visible lock glyph in `{colors.ink-secondary}` plus the "Satt av utleier" label — Tenant view only). The locked state stays focusable (not `disabled`) so its label is reachable by assistive tech — see EXPERIENCE.md Accessibility Floor for the ARIA technique.
 
+`[ADDED 2026-11-29]` Welcome page and Home (see `sprint-change-proposal-2026-11-29-uttrykk.md`):
+
+- The welcome surface is a gradient from `{colors.primary}` to a darker mauve, `#9A5F7C`, with white text (4.88:1; `{colors.secondary}` would give 3.24:1). The colour becomes a frontmatter token in Story 7.1, together with its CSS variable.
+- The pill shape is also used for the Task filter and for the highlighted entry in the desktop menu.
+- Icons are inline SVG in `currentColor`, always beside a text label.
+
 ## Do's and Don'ts
 
 | Do | Don't |
@@ -185,6 +191,6 @@ Rounded, soft corners throughout, per the team's explicit direction ("Sbanken-ak
 | Keep landlord/portfolio views denser and cooler-toned within the same palette | Introduce a visually separate "professional theme" — one token set, two moods |
 | Use Must/Should badges and the overdue/status-tag state consistently with a text label every time | Rely on color alone to distinguish Must from Should, or due-soon from overdue |
 | Use system font weights (500/700) and `rem` sizing to keep text legible and zoom-honoring | Introduce a custom webfont, a fixed-`px` type scale, or additional weights |
-| Keep chromatic color (mauve, lavender, teal) to accents, badges, and primary actions | Use saturated color as a large background wash |
+| Keep chromatic color (mauve, lavender, teal) to accents, badges, and primary actions | Use saturated color as a large background wash, except the welcome page's introduction surface and the home screen's status card (2026-11-29) |
 | Show the 2px `{colors.focus-ring}` outline on every interactive element, including split targets like the task-card checkbox | Suppress the focus outline for aesthetic reasons |
 | Respect `prefers-reduced-motion` for every transition and loading skeleton | Ship motion as the only cue that a state changed |
