@@ -13,6 +13,9 @@ personlige stier og e-postadresser er fjernet. Sammendrag av økta står i `docs
 - `1cd2c92` 2026-11-29 14:33 (Eirik) KI-logg: oppdatert eksport av økten 29.11
 - `639c219` 2026-11-29 14:36 (EirikAuganaes) Merge pull request #122 from IBE160-2026/story/7-1-velkomstside
 - `e321b05` 2026-11-29 14:44 (Steffen Elvik) Story 7.3 del A: spesifikasjon for husikon, meny i toppen og skjemakort (#124)
+- `661515d` 2026-11-29 14:58 (Steffen Elvik) Logg: story-7-3-uttrykk-og-meny
+- `e9147a6` 2026-11-29 14:58 (Steffen Elvik) KI-logg: Story 7.3 del A, korrigeringer fra review og øktene 22. og 29.11
+- `257e993` 2026-11-29 14:58 (Steffen Elvik) Story 7.3 del A: husikon, meny i toppen på PC og skjemakort (FR-21, #124)
 
 ## Logg
 
