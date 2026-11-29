@@ -72,7 +72,7 @@ Hva de er til, og hva du gjør uten pakkehåndterer:
 
 - **Docker Desktop** kjører databasen. Det må være startet før du kjører kommandoene. Last ned fra <https://www.docker.com/products/docker-desktop/>. På Windows må WSL2 og virtualisering være på; se «Hvis noe feiler» hvis Docker ikke starter.
 - **uv** er Python-pakkehåndtereren. Den henter selv riktig Python (3.12), så du trenger ikke installere Python. Uten winget eller brew: `curl -LsSf https://astral.sh/uv/install.sh | sh` (macOS/Linux) eller `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` (Windows).
-- **Node.js 24 LTS** (22.22.2+, 24.15+ og 26+ godtas av avhengighetene, men `frontend/.nvmrc` og CI bruker 24, og frontend-testene skal kjøres på 24). Uten winget eller brew: last ned LTS-installasjonsfilen fra <https://nodejs.org>. Feil versjon og `npm test` som henger på Node 26.7 står under «Hvis noe feiler».
+- **Node.js 24 LTS** (22.22.2+, 24.15+ og 26+ godtas av avhengighetene, men `frontend/.nvmrc` og CI bruker 24, så 24 anbefales). Uten winget eller brew: last ned LTS-installasjonsfilen fra <https://nodejs.org>. Feil versjon og `npm test` som henger står under «Hvis noe feiler».
 
 ### Rask start
 
@@ -161,7 +161,7 @@ Seed-kommandoen lager disse eksempelbrukerne:
 | `uv: command not found` rett etter installasjonen | Terminalen kjenner ikke uv ennå | Lukk terminalen og åpne en ny (på Windows: åpne Git Bash på nytt). |
 | `&&` eller `npm.ps1` feiler på Windows | Du kjører i PowerShell | Bruk **Git Bash** for alle kommandoer unntatt installasjonen under «Forutsetninger». |
 | `npm ci` viser «EBADENGINE», eller `npm run dev` feiler rett etter oppstart | For gammel Node | Sjekk `node --version` mot kravet under Forutsetninger. Installer Node 24: på macOS `nvm install` og `nvm use` i `frontend/` (`.nvmrc` peker på 24), på Windows `nvm use 24` med nvm-windows, eller installer fra nodejs.org. |
-| `npm test` stopper med «Timeout waiting for worker to respond» | Node 26.7 med vitest 5.0.5 | Bytt til Node 24 og kjør på nytt. |
+| `npm test` stopper med «Timeout waiting for worker to respond», eller `tsc` henger | Prosjektet ligger i en skysynkronisert mappe (for eksempel `Skrivebord` eller `Dokumenter` med iCloud), så filene må lastes ned mens verktøyene leser dem | Klon prosjektet til en mappe utenfor synkroniseringen (for eksempel `~/Prosjekter`), kjør `npm ci` på nytt og prøv igjen. |
 | Innlogging avvises for en av testbrukerne | Seed er ikke kjørt, eller databasen er ny og tom | Kjør `uv run python -m app.seed` i `backend/`. Testbrukerne bruker passordet `husly-demo`. |
 | Siden åpner, men innlogging eller data feiler, og <http://localhost:5173/api/health> svarer ikke `{"status":"ok"}` | Backend kjører ikke på port 8000 | Start `uv run fastapi dev` i `backend/`, og se at porten ikke er brukt av noe annet. |
 | «Slå på varsler» sier at varsler ikke støttes | Service workeren registreres bare i produksjonsbygg, og på iPhone må appen åpnes fra Hjem-skjermen | Kjør `npm run build && npm run preview` i `frontend/` og åpne <http://localhost:4173>. På iPhone legger du appen på Hjem-skjermen og åpner den derfra, ikke fra Safari. |

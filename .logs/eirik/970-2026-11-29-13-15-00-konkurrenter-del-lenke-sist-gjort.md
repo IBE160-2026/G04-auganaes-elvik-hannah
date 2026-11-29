@@ -22,3 +22,35 @@ Analysere de nye appene Tildel og Kollektivet og legge inn det Husly enkelt kan 
 - Flytt prosjektet ut av iCloud-synkronisert mappe, eller slå av «Optimaliser Mac-lagring».
 - Avklar påstanden om Node 26.7 og vitest (se funnet).
 - Mulig senere arbeid står i PRD §6.
+
+## 2026-11-29 kl. 13:30 — Eirik
+
+### Oppgave
+Merge PR-ene og flytte prosjektet ut av iCloud-mappen.
+
+### Plan
+- Merge #111, #114, #115 og #116, sette storyene til `done`, deretter klone til `~/Prosjekter` og kopiere lokale filer.
+
+### Resultat
+- Merget: #111, #114, #115, #116 (#110 fulgte med). Lukket issue #108, #112 og #113. Sprint-status: 1-11, 2-7 og epic 2 `done`.
+- Ny klone: `~/Prosjekter/G04-auganaes-elvik-hannah`, med `.env.local`, `.vercel/`, BMAD-brukerkonfig, Claude-minnet og de gamle lokale grenene som `gammel/*`. Den gamle mappen er ikke slettet.
+- I den nye mappen: 618/618 frontend og `tsc`, 1047 backend (88 hoppet over), på Node 26.7. Det støtter at vitest-hengen skyldtes iCloud, ikke Node-versjonen.
+- Systeminnstillingene (iCloud) er ikke endret.
+
+### Åpne punkter
+- Rett Node 26.7-påstanden i README og `CLAUDE.md`, og før den feilaktige diagnosen i `korrigeringer.md`.
+- Slett den gamle mappen senere.
+
+## 2026-11-29 kl. 13:40 — Eirik
+
+### Oppgave
+Rette den feilaktige påstanden om at vitest henger på Node 26.7.
+
+### Plan
+- Rette README, `CLAUDE.md` og planen for 22.11, og føre feilen i `korrigeringer.md`.
+
+### Resultat
+- Rettet på grenen `docs/node-26-diagnose`. README sier nå at Node 24 anbefales, og feilsøkingsraden peker på skysynkroniserte mapper. Retrospektivet for Epic 3 er ikke endret.
+
+### Åpne punkter
+- Ingen nye.
