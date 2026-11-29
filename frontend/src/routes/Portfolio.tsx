@@ -6,7 +6,7 @@
 // Portfolio is the server's has_portfolio, so a Landlord with one Home is sent to "/". Cold load
 // shows one skeleton row per Landlord Home the Homes list already knows. A 403 is the global
 // handler's, which refetches the Homes, and the guard then routes.
-import { useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import { ApiError } from '../api/errors';
 import type { Home } from '../api/homes';
@@ -19,6 +19,7 @@ import {
 } from '../api/portfolio';
 import { useHomes, usePortfolio } from '../api/queries';
 import { StatusTag } from '../components/StatusTag';
+import { useMediaQuery } from '../components/useMediaQuery';
 import { HomesLoadError } from './HomesLoadError';
 import { useFocusOnMount } from './useFocusOnMount';
 import { usePullToRefresh } from './usePullToRefresh';
@@ -28,16 +29,6 @@ import './Portfolio.css';
 // Tablet and up: the app shell's breakpoint, 37.5 em (600 CSS px), also written in Portfolio.css.
 const TABLET_EM = 37.5;
 const TWO_COLUMNS = `(min-width: ${TABLET_EM}em)`;
-
-function subscribe(onChange: () => void) {
-  const query = window.matchMedia?.(TWO_COLUMNS);
-  query?.addEventListener('change', onChange);
-  return () => query?.removeEventListener('change', onChange);
-}
-
-function useTwoColumns(): boolean {
-  return useSyncExternalStore(subscribe, () => window.matchMedia?.(TWO_COLUMNS).matches ?? false);
-}
 
 function isForbidden(error: Error | null): boolean {
   return error instanceof ApiError && error.status === 403;
@@ -62,7 +53,7 @@ function PortfolioPage({ landlordHomes }: { landlordHomes: readonly Home[] }) {
   const [announcement, setAnnouncement] = useState('');
   const [refreshing, setRefreshing] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const twoColumns = useTwoColumns();
+  const twoColumns = useMediaQuery(TWO_COLUMNS);
 
   async function refresh() {
     if (refreshing) return;

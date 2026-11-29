@@ -38,19 +38,41 @@
   padding-inline: var(--space-4);
 }
 
+/* The menu stands beside «Husly» on desktop, and wraps under it rather than overflow. */
 .app-shell__header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-5);
   padding-block: var(--space-3);
 }
 
 .app-shell__brand {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: var(--tap-min);
   color: var(--color-primary);
   text-decoration: none;
   font-size: var(--font-size-title);
   font-weight: var(--font-weight-title);
   line-height: var(--line-height-title);
+}
+
+/* The house mark: a white house on a rounded square. */
+.app-shell__mark {
+  display: grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.app-shell__mark svg {
+  width: var(--space-5);
+  height: var(--space-5);
 }
 
 .app-shell__main {

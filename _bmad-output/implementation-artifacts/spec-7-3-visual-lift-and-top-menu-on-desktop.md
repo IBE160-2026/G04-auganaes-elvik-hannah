@@ -2,8 +2,9 @@
 title: 'Story 7.3 part A: House logo, menu icons, top menu on desktop and form card (FR-21)'
 type: 'feature'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'done'
 route: 'dispatch'
+baseline_commit: 'e321b0539a25cfb43d492bd98b577fce858e0915'
 review_loop_iteration: 0
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-7-context.md'
@@ -58,14 +59,14 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `frontend/src/components/useMediaQuery.ts`, `routes/Portfolio.tsx` -- shared hook, no behaviour change
-- [ ] `frontend/src/components/AppShell.tsx`, `AppShell.css` -- logo mark, menu placement by the 64em query
-- [ ] `frontend/src/components/TabBar.tsx`, `TabBar.css` -- icons, phone and desktop looks; pill on the current entry (`--color-surface-base` fill)
-- [ ] `frontend/src/styles/tokens.css`, `tokens.test.ts` -- one wide-layout token; allow the pill in `TabBar.css`
-- [ ] `frontend/src/routes/Portfolio.css`, `AuthForm.css` -- header width per the decision; card and full-width button
-- [ ] `frontend/src/components/AppShell.test.tsx` -- matrix rows: placement at both widths, resize, icons hidden, names unchanged
-- [ ] `README.md`, `docs/prov-appen.md` -- «fanelinja» is at the top on a PC
-- [ ] `_bmad-output/implementation-artifacts/deferred-work.md` -- close the header item; record what is left of 7.3
+- [x] `frontend/src/components/useMediaQuery.ts`, `routes/Portfolio.tsx` -- shared hook, no behaviour change
+- [x] `frontend/src/components/AppShell.tsx`, `AppShell.css` -- logo mark, menu placement by the 64em query
+- [x] `frontend/src/components/TabBar.tsx`, `TabBar.css` -- icons, phone and desktop looks; pill on the current entry (`--color-surface-base` fill)
+- [x] `frontend/src/styles/tokens.css`, `tokens.test.ts` -- one wide-layout token; allow the pill in `TabBar.css`
+- [x] `frontend/src/routes/Portfolio.css`, `AuthForm.css` -- header width per the decision; card and full-width button
+- [x] `frontend/src/components/AppShell.test.tsx` -- matrix rows: placement at both widths, resize, icons hidden, names unchanged
+- [x] `README.md`, `docs/prov-appen.md` -- «fanelinja» is at the top on a PC
+- [x] `_bmad-output/implementation-artifacts/deferred-work.md` -- close the header item; record what is left of 7.3
 
 **Acceptance Criteria:**
 - Given 320px, when a signed-in page with the Portfolio entry opens, then all entries fit without horizontal scrolling.
@@ -74,9 +75,44 @@ context:
 
 ## Implementation Notes
 
+- The inline SVG wrapper is `components/Icon.tsx`, used by the logo, the menu and (unchanged output) `WelcomeIntro`.
+- The card and the full-width button are scoped under `.auth-welcome`, since other pages share `.auth-page` and `.auth-form`.
+- The wide token is `--layout-wide-max-width: 64rem`. Phone menu text is meta size; the underline is kept there.
+- Verified 2026-11-29 on Node 24.22.3: 640 tests, lint and build green. Headless Chrome against the dev server with a throwaway fake API at 320, 390, 1024 and 1280px: no horizontal overflow, header and `main` share position and width.
+- Review fix: the desktop entries have a transparent 1px border, primary on the current one. Forced colours draws every border, so the current entry also keeps its underline there (not seen in a browser).
+- Review fix: `--chat-page-chrome` went from 31rem to 32.25rem, since the stacked menu is 62.5px (about 17px more). At 390x756 the input was not covered in the browser even at 31rem with the names tried; the raise keeps the earlier clearance.
+- Known limit: keyboard focus on a menu link is lost when the width crosses 1024px (also by zoom), since the menu is rendered anew in its other place.
+
+What each new test guards:
+
+- `AppShell.test.tsx`, placement at both widths and resize: the `{desktop && <TabBar />}` and `{!desktop && <TabBar />}` lines in `AppShell.tsx`, and the `change` subscription in `useMediaQuery.ts`.
+- `AppShell.test.tsx`, Tab order: `TabBar` standing inside the header before `main` on desktop.
+- `AppShell.test.tsx`, logo only (signed out, Homes loading or failed, no Home): the early `return null` lines in `TabBar.tsx` at the header placement.
+- `AppShell.test.tsx`, icons: one distinct `Icon` per entry and on the logo, `aria-hidden` in `Icon.tsx`, and unchanged link names.
+- `tokens.test.ts`, pill allowed: `TabBar` in `PILL_ALLOWED`.
+- `layout-width.test.ts`, wide pages: the `.app-shell:has(...) .app-shell__header-inner` selector and wide `max-width` in `Portfolio.css` and `AuthForm.css`.
+- `layout-width.test.ts`, card and button: `background`, `box-shadow` and `padding` in `.auth-welcome .auth-page`, and `align-items: stretch` on its button group.
+- `layout-width.test.ts`, menu breakpoint: `DESKTOP_EM` in `AppShell.tsx` equals the `@media` width in `TabBar.css`.
+- `layout-width.test.ts`, forced colours: `text-decoration: underline` in the forced-colours block of `TabBar.css`.
+- After the review fixes (Node 26.7.0): 646 tests, lint and build green.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+| Finding (layer) | Verdict | Evidence / action |
+|---|---|---|
+| Desktop highlight pill nearly invisible, gone in forced colours (Blind, Edge) | medium | True: #FAF8FF on white. Patched with a primary border, and the underline in forced colours. |
+| `--chat-page-chrome` not raised for the taller phone menu (Blind, Edge) | medium | Menu grew about 17px; no overlap measured at 390x756, but the earlier clearance was gone. Raised to 32.25rem. |
+| Desktop chat stream shorter than needed without a bottom menu (Blind) | low, rejected | True, about one line of messages; a second budget per width adds complexity. |
+| Menu focus lost when the width crosses 1024px (Blind, Edge, Verification Gap) | low, rejected | True, but needs focus on a menu link during resize or zoom; restoring it adds state. Recorded as a known limit. |
+| PRD-drift: «icons with text below» (Blind, Edge, Verification Gap) | low | True. Patched epics and added a Revision log row. |
+| PRD-drift: pill reserved for three roles in UX-DR3, Story 1.1, DESIGN.md and tokens.css (Blind, Edge, Verification Gap) | low | True. All patched. |
+| No test guards the card and full-width button (Blind) | low | True. Assertions added. |
+| 64em written twice with nothing tying them (Blind) | low | True. Test added. |
+| «Logo only» tests sleep 20 ms, so failed and no-Home rows may only see loading (Blind) | low, rejected | True of the pattern already used in this file; waiting on a settled state needs a new probe component. |
+| Notes do not say which line each test guards (Blind) | false | The finding's fix is to this spec; the notes were added anyway. |
+| Split of 7.3 only in spec and deferred-work (Blind) | low | True. Dated note added in epics; 7.3 must not be set to done on merge. |
 
 ## Design Notes
 

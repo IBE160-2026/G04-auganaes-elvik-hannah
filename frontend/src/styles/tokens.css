@@ -56,7 +56,8 @@
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
-  /* Pill: only for primary buttons, badges and status tags (DESIGN.md Shapes). */
+  /* Pill: only for primary buttons, badges, status tags and the highlighted desktop menu entry
+     (DESIGN.md Shapes). */
   --radius-full: 9999px;
   --radius-default: 14px;
 
@@ -87,7 +88,10 @@
 
   /* layout */
   --layout-max-width: 40rem;
-  /* chat stream (Story 5.2, D1): the page around it is about 31rem; the stream never gets under 12rem */
-  --chat-page-chrome: 31rem;
+  /* welcome, registration and Portfolio on wide screens; header and main both use it */
+  --layout-wide-max-width: 64rem;
+  /* chat stream (Story 5.2, D1): the page around it, with the phone menu, is about 32.25rem; the
+     stream never gets under 12rem */
+  --chat-page-chrome: 32.25rem;
   --chat-stream-min: 12rem;
 }

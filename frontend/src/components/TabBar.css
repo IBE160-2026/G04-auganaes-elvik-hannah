@@ -1,5 +1,6 @@
-/* Story 2.2: the tab bar. Sticks to the bottom of the viewport at every width, after main in the
-   DOM, so Tab reaches it after the page content. */
+/* Story 2.2 and 7.3: the main menu. Below the desktop width it sticks to the bottom of the
+   viewport, after main in the DOM, with the icon above the text. From 64em AppShell puts it in the
+   header, with the icon left of the text. */
 .tab-bar {
   position: sticky;
   bottom: 0;
@@ -25,14 +26,24 @@
 .tab-bar__tab {
   flex: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--space-1);
   min-height: var(--tap-min);
   min-width: var(--tap-min);
   padding: var(--space-2) var(--space-1);
   color: var(--color-ink-secondary);
+  font-size: var(--font-size-meta);
   font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-meta);
   text-decoration: none;
+}
+
+.tab-bar__tab svg {
+  flex: none;
+  width: var(--space-5);
+  height: var(--space-5);
 }
 
 /* The current tab: colour, weight and an underline, never colour alone. */
@@ -42,4 +53,53 @@
   text-decoration: underline;
   text-decoration-thickness: var(--focus-width);
   text-underline-offset: var(--space-1);
+}
+
+/* Forced colors draws the transparent borders too, so the current entry keeps its underline. */
+@media (min-width: 64em) and (forced-colors: active) {
+  .tab-bar__tab.tab-bar__tab[aria-current='page'] {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 64em) {
+  .tab-bar {
+    position: static;
+    background: none;
+    box-shadow: none;
+    border-top: none;
+  }
+
+  .tab-bar__list {
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    max-width: none;
+    padding: 0;
+  }
+
+  .tab-bar__item {
+    flex: none;
+  }
+
+  .tab-bar__tab {
+    flex-direction: row;
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+  }
+
+  .tab-bar__tab svg {
+    width: var(--space-4);
+    height: var(--space-4);
+  }
+
+  /* The current entry: a pill and bold text, never colour alone. */
+  .tab-bar__tab[aria-current='page'] {
+    border-color: var(--color-primary);
+    background: var(--color-surface-base);
+    text-decoration: none;
+  }
 }

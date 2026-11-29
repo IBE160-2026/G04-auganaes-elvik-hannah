@@ -250,3 +250,8 @@ Every entry above was read against the code on 2026-11-21 and the ones that were
 - source_spec: `_bmad-output/implementation-artifacts/spec-7-1-welcome-page-with-sign-in.md`
   summary: The Portfolio widens `main` but not the header, so «Husly» is out of line there, and the 1.6 width factor now lives in two stylesheets.
   evidence: Blind Hunter on Story 7.1; also seen in the browser check of 2026-11-22 (header at x=424, content at x=232). Story 7.3 changes the header and is the place to settle it.
+  outcome: Settled in Story 7.3 part A (2026-11-29): the header is as wide as `main` on welcome, registration and Portfolio (Steffen's decision), and both stylesheets use the token `--layout-wide-max-width`.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-7-3-visual-lift-and-top-menu-on-desktop.md`
+  summary: The rest of Story 7.3, after Story 7.2 is merged: the Task Overview filter «Alle / Må / Bør», and cards, headings, spacing and empty states alike on all pages.
+  evidence: Part A (2026-11-29) was limited to the house logo, the menu icons, the top menu on desktop and the sign-in and register card, because Story 7.2 was being built in parallel. Story 7.3 is cut first if time runs out.
