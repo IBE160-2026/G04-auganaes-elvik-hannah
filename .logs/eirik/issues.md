@@ -148,3 +148,4 @@
 - [ ] 2026-11-29 [rydding-for-levering](969-2026-11-29-13-49-41-rydding-for-levering.md) — Vurdere en `.mailmap` (valgfritt, fra gjennomgangen 22.11)
 - [x] 2026-11-29 [rydding-for-levering](969-2026-11-29-13-49-41-rydding-for-levering.md) — Refleksjonsrapporten (del 2, 30 %): utkast og leveringsfrist er ikke avklart (videreført 2026-11-29 i punktet om utkastet)
 - [ ] 2026-11-29 [refleksjonsrapport-utkast](968-2026-11-29-13-57-07-refleksjonsrapport-utkast.md) — Refleksjonsrapporten: utkast i `~/Downloads/refleksjonsrapport-G04-utkast.md`; gjenstår merkede avsnitt, 7.4 individuelt, Hannah, frist, innleveringsmåte og regler for KI-bruk i rapporten
+- [ ] 2026-11-29 [correct-course-uttrykk](967-2026-11-29-14-18-12-correct-course-uttrykk-og-hjemskjerm.md) — Epic 7: bygg 7.1 velkomstside, 7.2 hjemskjerm, 7.3 uttrykk og meny (kuttes først), deretter test på telefon og PC, README og refleksjonsrapport; nøyaktig leveringsdato mangler
