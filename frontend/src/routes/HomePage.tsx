@@ -1,12 +1,36 @@
-// Story 1.3: "/" sends a user without a Home to Create Home.
-// Story 2.2 (decision 3): "/" only redirects. It opens the most recently used Home on this
-// device if it is still in the server's list, else the Home the user lives in, else the first.
-// The Task Overview at /hjem/<id> has the guards, the tasks and the Story 1.8 leave notice.
-import { Navigate } from 'react-router';
+// Story 7.2 (FR-27): "/" is the home screen of the Home that pickHome chooses (the most recently
+// used on this device, else the one the user lives in, else the first). Story 1.3: without a Home
+// it still sends the user to Create Home. Opening "/" records nothing; the Task Overview does.
+// A Household Member or Tenant sees the counts, «Neste opp» and shortcuts; a Landlord sees the
+// Landlord Homes with status and shortcuts for the chosen one. The counts come from the server
+// (domain/home_summary), and the shortcuts follow the Home's server flags.
+// Here since Story 7.2: the onboarding card, the push-blocked note and the Story 1.8 leave notice.
+import { useState, type ReactNode } from 'react';
+import { Link, Navigate } from 'react-router';
+import { ROLE_LABELS, type Home, type Homes } from '../api/homes';
 import { pickHome, readLastHome } from '../api/lastHome';
-import { useHomes } from '../api/queries';
+import { useHomes, useMe, useSummaries, useSummary, useTasksWithPending } from '../api/queries';
 import { useSession } from '../api/session';
+import {
+  SUMMARY_MESSAGES,
+  firstName,
+  memberCountText,
+  taskCountText,
+  tenantCountText,
+} from '../api/summary';
+import { TASK_MESSAGES } from '../api/tasks';
+import { DeniedPushNote } from '../components/DeniedPushNote';
+import { GuideCard } from '../components/GuideCard';
+import { PendingNotice } from '../components/PendingNotice';
+import { Shortcut } from '../components/Shortcut';
+import { StatusTag } from '../components/StatusTag';
+import { TaskCard } from '../components/TaskCard';
 import { HomesLoadError } from './HomesLoadError';
+import { useFocusOnMount } from './useFocusOnMount';
+import './AuthForm.css';
+import './HomePage.css';
+
+const NEXT_UP = 2;
 
 export function HomePage() {
   const userId = useSession()?.user.id;
@@ -18,5 +42,240 @@ export function HomePage() {
   const home = pickHome(homes.data, readLastHome(userId));
   // Only a loaded, empty list sends the user to Create Home.
   if (!home) return <Navigate to="/nytt-hjem" replace />;
-  return <Navigate to={`/hjem/${home.id}`} replace />;
+  return <HomeScreen key={home.id} home={home} homes={homes.data} />;
+}
+
+function HomeScreen({ home, homes }: { home: Home; homes: Homes }) {
+  const titleRef = useFocusOnMount<HTMLHeadingElement>();
+  const me = useMe();
+  const landlord = home.role === 'landlord';
+  const rentals = homes.homes.filter((other) => other.role === 'landlord');
+  // Everything the view above does not already show.
+  const shown: readonly Home[] = landlord ? rentals : [home];
+  const others = homes.homes.filter((other) => !shown.includes(other));
+
+  return (
+    <div className="home-screen">
+      <header className="home-screen__header">
+        <PendingNotice className="home-screen__notice" />
+        <h1 ref={titleRef} tabIndex={-1} className="home-screen__title">
+          {SUMMARY_MESSAGES.greeting(firstName(me.data?.name ?? ''))}
+        </h1>
+        <p className="home-screen__meta">{landlord ? ROLE_LABELS.landlord : home.name}</p>
+      </header>
+      {landlord ? (
+        <LandlordView home={home} rentals={rentals} hasPortfolio={homes.has_portfolio} />
+      ) : (
+        <MemberView home={home} />
+      )}
+      {others.length > 0 && (
+        <section className="home-screen__others" aria-labelledby="home-others">
+          <h2 id="home-others" className="home-screen__subtitle">
+            {SUMMARY_MESSAGES.otherHomes}
+          </h2>
+          <ul className="home-screen__list">
+            {others.map((other) => (
+              <li key={other.id}>
+                <Link to={`/hjem/${other.id}`} className="home-screen__link">
+                  {other.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
+/** A Household Member's or Tenant's view of the one Home. */
+function MemberView({ home }: { home: Home }) {
+  const summary = useSummary(home.id);
+  return (
+    <>
+      <div className="home-screen__main">
+        {home.role === 'tenant' && home.can_view_guide && <GuideCard home={home} />}
+        {home.has_tasks ? (
+          <>
+            <StatusCard summary={summary} />
+            <NextUp home={home} />
+          </>
+        ) : home.can_set_up_tasks ? (
+          <Link to={`/hjem/${home.id}/oppgaveoppsett`} className="home-screen__link">
+            {SUMMARY_MESSAGES.setUp}
+          </Link>
+        ) : (
+          <p className="home-screen__meta">{TASK_MESSAGES.tenantWaiting}</p>
+        )}
+      </div>
+      <nav className="home-screen__side" aria-label="Snarveier">
+        <ul className="home-screen__tiles">
+          <Shortcut
+            to={`/hjem/${home.id}`}
+            icon="tasks"
+            label="Oppgaver"
+            detail={summary.data && taskCountText(summary.data.task_count)}
+          />
+          <Shortcut
+            to={`/hjem/${home.id}/medlemmer`}
+            icon="members"
+            label="Medlemmer"
+            detail={summary.data && memberCountText(summary.data.member_count)}
+          />
+          {home.has_tasks && home.can_adjust_tasks ? (
+            <Shortcut to={`/hjem/${home.id}/legg-til-oppgave`} icon="add" label="Ny oppgave" />
+          ) : (
+            home.can_view_guide && <Shortcut to={`/hjem/${home.id}/velkommen`} icon="guide" label="Velkomstguide" />
+          )}
+          <Shortcut to="/innstillinger" icon="settings" label="Innstillinger" />
+        </ul>
+      </nav>
+    </>
+  );
+}
+
+function LoadFailed({ onRetry, label, children }: { onRetry: () => void; label: string; children: ReactNode }) {
+  return (
+    <div className="home-screen__failed">
+      <p className="auth-form__error" role="alert">
+        {children}
+      </p>
+      <button type="button" className="home-screen__retry" aria-label={label} onClick={onRetry}>
+        Prøv igjen
+      </button>
+    </div>
+  );
+}
+
+function StatusCard({ summary }: { summary: ReturnType<typeof useSummary> }) {
+  if (!summary.data) {
+    if (!summary.isError) return <div className="home-screen__skeleton" data-testid="summary-skeleton" />;
+    return (
+      <LoadFailed label="Prøv å hente tallene igjen" onRetry={() => void summary.refetch()}>
+        {SUMMARY_MESSAGES.loadFailed}
+      </LoadFailed>
+    );
+  }
+  const numbers = [
+    [summary.data.overdue_count, SUMMARY_MESSAGES.overdue],
+    [summary.data.due_soon_count, SUMMARY_MESSAGES.dueSoon],
+    [summary.data.done_last_7_days, SUMMARY_MESSAGES.done],
+  ] as const;
+  return (
+    <section className="home-screen__status" aria-labelledby="home-status">
+      <h2 id="home-status" className="home-screen__status-title">
+        {SUMMARY_MESSAGES.attention}
+      </h2>
+      <ul className="home-screen__numbers" role="list">
+        {numbers.map(([count, label]) => (
+          <li key={label}>
+            <strong className="home-screen__number">{count}</strong> {label}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/**
+ * The first urgent Tasks in the server's order (Må first), at most NEXT_UP. A Task ticked here
+ * keeps its place, shown as completed, until the page is left (decision, 2026-11-29).
+ */
+function NextUp({ home }: { home: Home }) {
+  const { tasks, views } = useTasksWithPending(home.id);
+  const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
+
+  let body: ReactNode;
+  if (views) {
+    const urgent = views.filter((task) => !ticked.has(task.id) && task.due_status !== 'later');
+    const kept = views.filter((task) => ticked.has(task.id));
+    const chosen = new Set([...kept, ...urgent.slice(0, Math.max(0, NEXT_UP - kept.length))].map((t) => t.id));
+    const shown = views.filter((task) => chosen.has(task.id));
+    body = shown.length ? (
+      <ul className="home-screen__list">
+        {shown.map((task) => (
+          <li key={task.id}>
+            <TaskCard home={home} task={task} onTick={(id) => setTicked((old) => new Set(old).add(id))} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p className="home-screen__empty">{SUMMARY_MESSAGES.nothingUrgent}</p>
+    );
+  } else if (tasks.isError) {
+    body = (
+      <LoadFailed label="Prøv å hente oppgavene igjen" onRetry={() => void tasks.refetch()}>
+        {TASK_MESSAGES.loadFailed}
+      </LoadFailed>
+    );
+  } else {
+    body = <div className="home-screen__skeleton" data-testid="next-skeleton" />;
+  }
+
+  return (
+    <section className="home-screen__next" aria-labelledby="home-next">
+      <h2 id="home-next" className="home-screen__subtitle">
+        {SUMMARY_MESSAGES.nextUp}
+      </h2>
+      <DeniedPushNote views={views} />
+      {body}
+    </section>
+  );
+}
+
+/** The Landlord's Homes with status, and shortcuts for the chosen one. */
+function LandlordView({ home, rentals, hasPortfolio }: { home: Home; rentals: Home[]; hasPortfolio: boolean }) {
+  const summaries = useSummaries(rentals.map((rental) => rental.id));
+  const { views } = useTasksWithPending(home.id);
+  const failed = summaries.filter((summary) => summary.isError && !summary.data);
+
+  return (
+    <>
+      <section className="home-screen__main" aria-labelledby="home-rentals">
+        <h2 id="home-rentals" className="home-screen__subtitle">
+          {SUMMARY_MESSAGES.landlordHomes}
+        </h2>
+        <DeniedPushNote views={views} />
+        <ul className="home-screen__list">
+          {rentals.map((rental, index) => {
+            const summary = summaries[index].data;
+            return (
+              <li key={rental.id}>
+                <Link to={`/hjem/${rental.id}`} className="home-screen__rental">
+                  <span className="home-screen__rental-name">{rental.name}</span>
+                  {summary && (
+                    <>
+                      <span className="home-screen__tile-detail">{tenantCountText(summary.tenant_count)}</span>
+                      <StatusTag status={summary.status} />
+                    </>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        {failed.length > 0 && (
+          <LoadFailed label="Prøv å hente tallene igjen" onRetry={() => failed.forEach((s) => void s.refetch())}>
+            {SUMMARY_MESSAGES.loadFailed}
+          </LoadFailed>
+        )}
+        {!home.has_tasks && home.can_set_up_tasks && (
+          <Link to={`/hjem/${home.id}/oppgaveoppsett`} className="home-screen__link">
+            {SUMMARY_MESSAGES.setUp}
+          </Link>
+        )}
+      </section>
+      <nav className="home-screen__side" aria-labelledby="home-shortcuts">
+        <h2 id="home-shortcuts" className="home-screen__subtitle">
+          {SUMMARY_MESSAGES.shortcutsFor(home.name)}
+        </h2>
+        <ul className="home-screen__tiles">
+          {home.can_broadcast && <Shortcut to={`/hjem/${home.id}/utleier#melding`} icon="message" label="Send melding" />}
+          <Shortcut to={`/hjem/${home.id}/medlemmer`} icon="members" label="Medlemmer" />
+          {home.can_broadcast && <Shortcut to={`/hjem/${home.id}/utleier`} icon="settings" label="Administrer" />}
+          {hasPortfolio && <Shortcut to="/portefolje" icon="portfolio" label="Portefølje" />}
+        </ul>
+      </nav>
+    </>
+  );
 }

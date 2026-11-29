@@ -160,7 +160,7 @@ describe('Portfolio', () => {
     fakeApi({ ...homes([STORGATA], false), 'GET /api/portfolio': () => json(403, { detail: 'x' }) });
     renderAt('/portefolje');
 
-    await vi.waitFor(() => expect(window.location.pathname).toBe(`/hjem/${STORGATA.id}`));
+    await vi.waitFor(() => expect(window.location.pathname).toBe('/'));
     const nav = await screen.findByRole('navigation', { name: 'Hovedmeny' });
     expect(screen.queryByRole('heading', { name: 'Portefølje' })).not.toBeInTheDocument();
     expect(within(nav).queryByRole('link', { name: 'Portefølje' })).not.toBeInTheDocument();

@@ -56,6 +56,13 @@ def has_portfolio(member_homes: Sequence[MemberHome]) -> bool:
     return len(landlord_homes(member_homes)) >= MIN_HOMES
 
 
+def home_status(*, has_overdue_must: bool, set_up: bool) -> PortfolioStatus:
+    """The one statement of a Home's status, for the Portfolio and the home screen (Story 7.2)."""
+    if has_overdue_must:
+        return "behind"
+    return "on_track" if set_up else "not_set_up"
+
+
 def portfolio_of(session: Session, user: User, today: date) -> list[PortfolioHome]:
     """One row per Landlord Home: behind first, then by name and id. Raises NotInPortfolio.
 
@@ -96,12 +103,7 @@ def portfolio_of(session: Session, user: User, today: date) -> list[PortfolioHom
     result = []
     for home in homes:
         late = overdue.get(home.id, [])
-        if late:
-            state: PortfolioStatus = "behind"
-        elif home.id in set_up:
-            state = "on_track"
-        else:
-            state = "not_set_up"
+        state = home_status(has_overdue_must=bool(late), set_up=home.id in set_up)
         result.append(PortfolioHome(home, state, late, soon.get(home.id, 0)))
     result.sort(key=lambda p: (p.status != "behind", p.home.name.casefold(), str(p.home.id)))
     return result

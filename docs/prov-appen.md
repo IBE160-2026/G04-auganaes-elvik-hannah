@@ -45,14 +45,24 @@ Stegene forutsetter en nyseedet database (`uv run python -m app.seed` fra `backe
 4. Oppsettet kjøres én gang per hjem. Åpner du `/hjem/<id>/oppgaveoppsett` igjen etterpå, blir du sendt til oppgaveoversikten for hjemmet. Lagrer du i to faner, svarer serveren 409 på den andre, og den fanen går også dit.
 5. Logg inn som Anders (leietaker). Han ser oppgavene Kari har satt opp for «Storgata 12», men kan ikke sette opp oppgaver selv; serveren svarer 403 på `POST /api/homes/{home_id}/tasks/setup` (prøv i <http://localhost:8000/docs> som i invitasjonseksempelet). En utleier som oppretter en ny utleiebolig, setter opp oppgavene med en gang, før noen leietaker er med; har et eldre hjem ingen oppgaver, står **Sett opp oppgaver** ved det under **Dine hjem** på **Innstillinger**.
 
+## Prøv hjemskjermen (Story 7.2, FR-27)
+
+Kjør `uv run python -m app.seed` først, så datoene er ferske.
+
+1. Logg inn som Jonas. `/` viser «Hei, Jonas», kortet **Trenger oppmerksomhet** (forfalt, snart og gjort siste 7 dager), **Neste opp** med inntil to hasteoppgaver (Må først) og snarveiene **Oppgaver**, **Medlemmer**, **Ny oppgave** og **Innstillinger**.
+2. Kryss av en oppgave i **Neste opp**. Den blir stående som «Fullført i dag» til du går bort fra siden, og tallene i kortet oppdateres.
+3. Logg inn som Anders (leietaker). Velkomstkortet vises øverst til han trykker **Skjul**, og snarveien **Velkomstguide** står der **Ny oppgave** står for andre.
+4. Logg inn som Kari (utleier). Hun ser utleiehjemmene med status og antall leietakere, og snarveier for ett navngitt hjem: **Send melding** (går rett til meldingsfeltet), **Medlemmer**, **Administrer** og, med to eller flere utleiehjem, **Portefølje**.
+5. Merknaden om blokkerte varsler og beskjeden etter at du har forlatt et hjem vises også her.
+
 ## Prøv oppgaveoversikten (Story 2.2)
 
 Steg 3 og 4 forutsetter en nyseedet database, siden de lager et nytt hjem.
 
-1. Logg inn som Mari. `/` åpner oppgaveoversikten for hjemmet hennes. Alle **Må**-oppgaver står over alle **Bør**-oppgaver, også når en Bør-oppgave er forfalt. Mens seed-dataene er ferske, står «Rens sluket» (Må) med «Snart forfall» i gult og fet skrift, og «Støvsug og vask gulvene» (Bør) med «Forfalt — frist var …» i rødt. Antall dager («i dag», «i morgen», «om N dager») og hvilke oppgaver som er forfalt, flytter seg med datoen, siden oppgavene er satt opp relativt til dagen seed-en ble kjørt. «Snart forfall» betyr innen 3 dager, og det er serveren som avgjør det (`due_status` i `GET /api/homes/{home_id}/tasks`).
+1. Logg inn som Mari og trykk **Oppgaver**. Alle **Må**-oppgaver står over alle **Bør**-oppgaver, også når en Bør-oppgave er forfalt. Mens seed-dataene er ferske, står «Rens sluket» (Må) med «Snart forfall» i gult og fet skrift, og «Støvsug og vask gulvene» (Bør) med «Forfalt — frist var …» i rødt. Antall dager («i dag», «i morgen», «om N dager») og hvilke oppgaver som er forfalt, flytter seg med datoen, siden oppgavene er satt opp relativt til dagen seed-en ble kjørt. «Snart forfall» betyr innen 3 dager, og det er serveren som avgjør det (`due_status` i `GET /api/homes/{home_id}/tasks`).
 2. Trykk på en oppgave for å se detaljene. Der kan du endre **Må**/**Bør** og **Hvor ofte** (se Story 2.3 under). Trykk **Oppdater** øverst (eller dra lista ned på mobil) for å hente oppgavene på nytt; skjermleseren sier «Oppdatert». Bruk Tab: fokus går fra overskriften via **Medlemmer og invitasjon**, **Legg til oppgave** (for husstandsmedlemmer og utleiere, se Story 2.6 under) og **Oppdater** gjennom oppgavene ovenfra og ned (først avkrysningsboksen, så selve oppgaven, se Story 2.4 under), og til slutt fanelinja. **Husly** øverst er en lenke til `/`.
 3. Logg inn som Kari, gå til **Innstillinger**, trykk **Opprett nytt hjem**, velg **Husstand** og sett opp oppgavene. Hun har nå to hjem, og oppgaveoversikten viser **Bytt hjem**.
-4. Trykk **Bytt hjem** og velg «Storgata 12» under **Dine hjem**. Last siden på nytt og gå til `/` (eller trykk **Husly**): appen åpner «Storgata 12», fordi det er sist brukte hjem. Dette huskes i nettleseren (`localStorage`), per bruker og per enhet, ikke på serveren.
+4. Trykk **Bytt hjem** og velg «Storgata 12» under **Dine hjem**. Last siden på nytt og gå til `/` (eller trykk **Husly**): hjemskjermen viser «Storgata 12», fordi det er sist brukte hjem. Dette huskes i nettleseren (`localStorage`), per bruker og per enhet, ikke på serveren.
 
 ## Prøv å justere oppgaver (Story 2.3)
 

@@ -2,7 +2,8 @@
 title: 'Story 7.2: Home screen (FR-27)'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-progress'
+status: 'in-review'
+baseline_commit: '9bed705ca85be0457a599c49bc8778d52037777d'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -64,21 +65,30 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `backend/app/domain/home_summary.py`, `domain/portfolio.py` -- counts and shared status rule
-- [ ] `backend/app/routes/summary.py`, `main.py` -- `GET /api/homes/{home_id}/summary` for any Member
-- [ ] `backend/tests/test_home_summary.py` -- counts matrix, former Member, 403, status
-- [ ] `frontend/src/components/TaskCard.tsx` -- the shared task card
-- [ ] `frontend/src/routes/HomePage.tsx` + `.css`, `api/summary.ts`, `api/queries.ts` -- the two views
-- [ ] `frontend/src/routes/TaskOverview.tsx` -- remove the moved card and note
-- [ ] `frontend/src/routes/HomePage.test.tsx` and affected tests -- both views, shortcuts by flag, moved items, matrix rows
-- [ ] `README.md`, `docs/prov-appen.md` -- what `/` shows now
-- [ ] `frontend/src/components/TabBar.tsx` -- «Hjem», after part A is on main
+- [x] `backend/app/domain/home_summary.py`, `domain/portfolio.py` -- counts and shared status rule
+- [x] `backend/app/routes/summary.py`, `main.py` -- `GET /api/homes/{home_id}/summary` for any Member
+- [x] `backend/tests/test_home_summary.py` -- counts matrix, former Member, 403, status
+- [x] `frontend/src/components/TaskCard.tsx` -- the shared task card
+- [x] `frontend/src/routes/HomePage.tsx` + `.css`, `api/summary.ts`, `api/queries.ts` -- the two views
+- [x] `frontend/src/routes/TaskOverview.tsx` -- remove the moved card and note
+- [x] `frontend/src/routes/HomePage.test.tsx` and affected tests -- both views, shortcuts by flag, moved items, matrix rows
+- [x] `README.md`, `docs/prov-appen.md` -- what `/` shows now
+- [ ] `frontend/src/components/TabBar.tsx` -- «Hjem», after part A is on main (waiting on Steffen, 2026-11-29)
 
 **Acceptance Criteria:**
 - Given a notification link, when opened, then it lands where it does today.
 - Given keyboard use, then each card keeps checkbox and row as two focus stops and focus starts on the heading.
 
 ## Implementation Notes
+
+- Checked in headless Chrome as Jonas, Anders and Kari at 320, 390 and 1280 px: no horizontal scrolling.
+- Tests guard: the counts tests each window edge and filter in `summary_of`; «keeps a ticked Task in place» the `ticked` set and the summary invalidation in `useCompleteTask`; «at most two» the `NEXT_UP` slice and the `later` filter; the flag tests each `can_*` condition on a shortcut.
+
+- Implemented directly (no implementation subagent).
+- `TaskRow` moved to `components/TaskCard.tsx`; the guide card and push note moved to their own components.
+- The Story 1.9 guard (one-home rule stated once) rejected a `!== 'landlord'` filter. «Dine andre hjem» is now the complement of what the view already shows; the guard is unchanged.
+- «Send melding» opens the admin page at `#melding`, which focuses the message form, so it differs from «Administrer».
+- Tests that opened `/` expecting a Task Overview now expect the home screen, or open `/hjem/<id>` where they test the overview. The home screen records no last Home, so two assertions about recording changed.
 
 ## Spec Change Log
 

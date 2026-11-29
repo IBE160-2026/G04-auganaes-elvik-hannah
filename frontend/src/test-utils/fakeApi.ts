@@ -16,6 +16,7 @@
 // Story 2.6: taskServer also answers add (POST …/tasks) and archive (DELETE …/tasks/<id>).
 import type { Home, HomeType, Member } from '../api/homes';
 import type { Guide } from '../api/onboarding';
+import type { HomeSummary } from '../api/summary';
 import { setSession } from '../api/session';
 import type { Completion, NewTask, Task, TaskTypes } from '../api/tasks';
 
@@ -232,6 +233,19 @@ export function guideServer(home: Pick<Home, 'id' | 'name'>, first: Partial<Guid
 }
 
 // Story 2.1: tasks as GET /api/homes/<id>/tasks returns them, and the catalog.
+export const summaryPath = (home: Pick<Home, 'id'>) => `/api/homes/${home.id}/summary`;
+export function summaryFor(changes: Partial<HomeSummary> = {}): HomeSummary {
+  return {
+    overdue_count: 1,
+    due_soon_count: 1,
+    done_last_7_days: 3,
+    task_count: 3,
+    member_count: 2,
+    tenant_count: 1,
+    status: 'on_track',
+    ...changes,
+  };
+}
 export const tasksPath = (home: Pick<Home, 'id'>) => `/api/homes/${home.id}/tasks`;
 export const setupPath = (home: Pick<Home, 'id'>) => `/api/homes/${home.id}/tasks/setup`;
 
@@ -475,6 +489,7 @@ export function signedInWith(
       homes.flatMap((home) => [
         [`GET ${membersPath(home)}`, () => json(200, { members: [olaAs(home.role)] })],
         [`GET ${tasksPath(home)}`, () => json(200, { tasks: home.has_tasks ? OLAS_TASKS : [] })],
+        [`GET ${summaryPath(home)}`, () => json(200, summaryFor())],
       ]),
     ),
     // Story 5.3: a Home that may show the guide has the default one; a test overrides it.

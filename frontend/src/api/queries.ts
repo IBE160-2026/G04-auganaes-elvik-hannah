@@ -5,6 +5,7 @@ import {
   QueryClient,
   useMutation,
   useMutationState,
+  useQueries,
   useQuery,
   useQueryClient,
   type Query,
@@ -26,6 +27,7 @@ import {
 } from './homes';
 import { sendBroadcast } from './broadcast';
 import { fetchPortfolio } from './portfolio';
+import { fetchSummary } from './summary';
 import { saveCadence, type CadenceDays } from './cadence';
 import { dismissGuide, fetchGuide, type Guide } from './onboarding';
 import {
@@ -58,7 +60,7 @@ export function createQueryClient(): QueryClient {
    * left in another tab), or a remove target is already gone. Refetch the Homes and members
    * lists, by prefix since there is no user id here, and let the pages' guards route from the
    * server's answer. The query that failed is left out, so it is never fetched again in a loop.
-   * Story 2.1: the tasks lists too.
+   * Story 2.1: the tasks lists too. Story 7.2: and the home screen's counts.
    */
   function onForbidden(error: Error, failed?: Query<unknown, unknown, unknown>) {
     if (!(error instanceof ApiError && error.status === 403)) return;
@@ -66,6 +68,7 @@ export function createQueryClient(): QueryClient {
     void client.invalidateQueries({ queryKey: ['homes'], predicate: others });
     void client.invalidateQueries({ queryKey: ['members'], predicate: others });
     void client.invalidateQueries({ queryKey: ['tasks'], predicate: others });
+    void client.invalidateQueries({ queryKey: ['summary'], predicate: others });
   }
 
   const client = new QueryClient({
@@ -195,6 +198,29 @@ export function useTaskTypes() {
 // Story 2.1: keyed on the Home and the user, like the members list.
 export function tasksKey(homeId: string, userId: string | undefined) {
   return ['tasks', homeId, userId] as const;
+}
+
+// Story 7.2: the counts on the home screen, keyed like the tasks list.
+export function summaryKey(homeId: string, userId: string | undefined) {
+  return ['summary', homeId, userId] as const;
+}
+
+function summaryQuery(homeId: string, userId: string | undefined) {
+  return {
+    queryKey: summaryKey(homeId, userId),
+    queryFn: () => fetchSummary(homeId),
+    enabled: userId !== undefined,
+  };
+}
+
+export function useSummary(homeId: string) {
+  return useQuery(summaryQuery(homeId, useSession()?.user.id));
+}
+
+/** One summary per Home, in the order given (the Landlord's list). */
+export function useSummaries(homeIds: readonly string[]) {
+  const userId = useSession()?.user.id;
+  return useQueries({ queries: homeIds.map((homeId) => summaryQuery(homeId, userId)) });
 }
 
 /** The tasks query key for the signed-in user and this Home, with that user's id (Epic 2 retro). */
@@ -363,6 +389,8 @@ export function useCompleteTask(homeId: string) {
     onSuccess: async (task: Task) => {
       await queryClient.cancelQueries({ queryKey: key });
       queryClient.setQueryData<Task[]>(key, (old) => old?.map((t) => (t.id === task.id ? task : t)));
+      // The home screen's counts changed with it.
+      void queryClient.invalidateQueries({ queryKey: summaryKey(homeId, userId) });
     },
     onError: (error) => {
       if (error instanceof ApiError && error.status === 403) return;

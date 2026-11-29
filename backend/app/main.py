@@ -20,6 +20,7 @@ from app.routes import (
     photo_evidence,
     portfolio,
     push,
+    summary,
     tasks,
 )
 
@@ -33,6 +34,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(homes.router, prefix="/api")
     app.include_router(broadcast.router, prefix="/api")
     app.include_router(portfolio.router, prefix="/api")
+    app.include_router(summary.router, prefix="/api")
     app.include_router(cadence.router, prefix="/api")
     app.include_router(photo_evidence.router, prefix="/api")
     app.include_router(invites.router, prefix="/api")

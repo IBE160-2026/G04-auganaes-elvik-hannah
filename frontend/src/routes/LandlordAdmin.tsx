@@ -8,8 +8,8 @@
 // Home. A send confirms with a count in an aria-live="polite" region and names nobody. A failed
 // send keeps the text and offers «Prøv igjen». A 403 shows no inline error: the global handler in
 // createQueryClient refetches the Homes and the guard routes.
-import { useState, type FormEvent } from 'react';
-import { Link, Navigate, useParams } from 'react-router';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link, Navigate, useLocation, useParams } from 'react-router';
 import { ApiError, failureText } from '../api/errors';
 import {
   BROADCAST_MAX,
@@ -54,6 +54,12 @@ function Composer({ home }: { home: Home }) {
   const [text, setText] = useState('');
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
+  // Story 7.2: «Send melding» on the home screen lands on this form.
+  const toMessage = useLocation().hash === '#melding';
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (toMessage) headingRef.current?.focus();
+  }, [toMessage]);
 
   // One path for «Send melding» and «Prøv igjen»: both validate, and both confirm the same way.
   function attempt() {
@@ -79,7 +85,9 @@ function Composer({ home }: { home: Home }) {
 
   return (
     <form className="landlord-admin__section" onSubmit={submit} noValidate>
-      <h2 className="landlord-admin__subtitle">Send melding til leietakerne</h2>
+      <h2 ref={headingRef} tabIndex={-1} className="landlord-admin__subtitle">
+        Send melding til leietakerne
+      </h2>
       <label className="landlord-admin__label" htmlFor="broadcast-text">
         Melding
       </label>

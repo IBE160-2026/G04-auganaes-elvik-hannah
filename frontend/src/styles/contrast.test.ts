@@ -26,6 +26,16 @@ function contrast(a: number[], b: number[]): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
+describe('home screen status card contrast (Story 7.2)', () => {
+  it('uses the same checked gradient and text colour as the welcome surface', () => {
+    const card = readFileSync(join(STYLES_DIR, '../routes/HomePage.css'), 'utf8');
+    const block = card.match(/\n\.home-screen__status \{([^}]*)\}/)?.[1] ?? '';
+    expect(block).toMatch(/linear-gradient\(160deg, var\(--color-primary\), var\(--color-welcome-end\)\)/);
+    expect(block).toMatch(/\n {2}color: var\(--color-on-primary\);/);
+    expect(card.match(/\.home-screen__(status|number)[\w-]* \{[^}]*(?<![\w-])(color|opacity):/g)).toHaveLength(1);
+  });
+});
+
 describe('welcome surface contrast', () => {
   it('uses the two gradient tokens and the on-primary text colour that are checked here', () => {
     // Exactly these two stops, and no other text colour or fading anywhere on the surface.

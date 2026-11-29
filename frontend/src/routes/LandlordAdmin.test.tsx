@@ -49,14 +49,16 @@ afterEach(resetApi);
 describe('Landlord Home Admin', () => {
   it('is linked from the Landlord\'s Task Overview and not from a household\'s', async () => {
     fakeApi(signedInWith([LANDLORD]));
-    renderAt('/');
+    const first = renderAt(`/hjem/${LANDLORD.id}`);
     await userEvent.click(await screen.findByRole('link', { name: 'Send melding til leietakerne' }));
     expect(await screen.findByRole('heading', { name: 'Administrer hjemmet' })).toBeInTheDocument();
     expect(window.location.pathname).toBe(`/hjem/${LANDLORD.id}/utleier`);
+    // Unmounted first, so the signed-out first app cannot move the second one's address.
+    first.unmount();
     resetApi();
 
     fakeApi(signedInWith([OLAS_HOME]));
-    renderAt('/');
+    renderAt(`/hjem/${OLAS_HOME.id}`);
     await screen.findByRole('link', { name: 'Medlemmer og invitasjon' });
     expect(screen.queryByRole('link', { name: 'Send melding til leietakerne' })).toBeNull();
   });

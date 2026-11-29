@@ -84,7 +84,7 @@ describe('Invite page, signed out', () => {
     expect(await request.json()).toMatchObject({ email: 'jonas@example.com', invite_token: TOKEN });
 
     await userEvent.click(screen.getByRole('link', { name: 'Gå til hjemmet' }));
-    expect(await screen.findByRole('heading', { name: 'Kollektivet' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Jonas' })).toBeInTheDocument();
   });
 
   it('registers with a link that died meanwhile: the account exists, the page says the link is invalid', async () => {
@@ -156,8 +156,8 @@ describe('Invite page, signed out', () => {
     expect(await screen.findByRole('link', { name: 'Opprett konto' })).toHaveAttribute('href', '/registrer');
     await fillSignIn();
 
-    expect(await screen.findByRole('heading', { name: 'Kollektivet' })).toBeInTheDocument();
-    expect(window.location.pathname).toBe(`/hjem/${OLAS_HOME.id}`);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
   });
 
   it('falls back to the signed-out view when the session expired and refresh fails', async () => {

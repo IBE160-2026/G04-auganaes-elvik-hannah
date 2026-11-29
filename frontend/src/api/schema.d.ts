@@ -255,6 +255,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/homes/{home_id}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Summary */
+        get: operations["get_summary_api_homes__home_id__summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/homes/{home_id}/notification-cadence": {
         parameters: {
             query?: never;
@@ -827,6 +844,26 @@ export interface components {
             can_require_photo_evidence: boolean;
             /** Can View Guide */
             can_view_guide: boolean;
+        };
+        /** HomeSummaryOut */
+        HomeSummaryOut: {
+            /** Overdue Count */
+            overdue_count: number;
+            /** Due Soon Count */
+            due_soon_count: number;
+            /** Done Last 7 Days */
+            done_last_7_days: number;
+            /** Task Count */
+            task_count: number;
+            /** Member Count */
+            member_count: number;
+            /** Tenant Count */
+            tenant_count: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "behind" | "on_track" | "not_set_up";
         };
         /** HomesOut */
         HomesOut: {
@@ -1628,6 +1665,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    get_summary_api_homes__home_id__summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                home_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeSummaryOut"];
+                };
+            };
+            /** @description Not a Member of this Home, or no such Home */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

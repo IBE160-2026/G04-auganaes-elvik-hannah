@@ -100,9 +100,10 @@ describe('Settings', () => {
     const handlers = signedInWith([OLAS_HOME, STORGATA], ['landlord'], OLAS_HOME.id);
     fakeApi(handlers);
     renderAt('/');
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('link', { name: 'Bytt hjem' }));
+    const menu = await screen.findByRole('navigation', { name: 'Hovedmeny' });
+    await userEvent.click(within(menu).getByRole('link', { name: 'Innstillinger' }));
     await screen.findByRole('region', { name: 'Dine hjem' });
     await userEvent.click(homesList().getByRole('link', { name: 'Storgata 12' }));
     expect(await screen.findByRole('heading', { level: 1, name: STORGATA.name })).toBeInTheDocument();
@@ -112,8 +113,8 @@ describe('Settings', () => {
     fakeApi({ ...handlers, 'GET /api/auth/me': () => json(200, OLA) });
     renderAt('/');
 
-    expect(await screen.findByRole('heading', { level: 1, name: STORGATA.name })).toBeInTheDocument();
-    expect(window.location.pathname).toBe(`/hjem/${STORGATA.id}`);
+    expect(await screen.findByRole('heading', { level: 2, name: `Snarveier for ${STORGATA.name}` })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
   });
 });
 

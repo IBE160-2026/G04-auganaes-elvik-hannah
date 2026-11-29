@@ -44,7 +44,7 @@ afterEach(resetApi);
 describe('Members & Invite page', () => {
   it('is linked from the Task Overview for the shown Home, and links back to it', async () => {
     fakeApi(signedInWith());
-    renderAt('/');
+    renderAt(`/hjem/${OLAS_HOME.id}`);
 
     await userEvent.click(await screen.findByRole('link', { name: 'Medlemmer og invitasjon' }));
 
@@ -219,8 +219,8 @@ describe('Members & Invite page', () => {
     fakeApi(signedInWith());
     renderAt('/hjem/00000000-0000-4000-8000-0000000000ff/medlemmer');
 
-    expect(await screen.findByRole('heading', { name: OLAS_HOME.name })).toBeInTheDocument();
-    expect(window.location.pathname).toBe(`/hjem/${OLAS_HOME.id}`);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
   });
 });
 
@@ -332,7 +332,7 @@ describe('Members list', () => {
     const server = fakeApi(signedInWith());
     renderAt(`/hjem/${foreign.id}/medlemmer`);
 
-    expect(await screen.findByRole('heading', { name: OLAS_HOME.name })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
     expect(server.calls('GET', membersPath(foreign))).toHaveLength(0);
   });
 });
@@ -438,14 +438,15 @@ describe('Leave and remove', () => {
     await user.click(screen.getByRole('button', { name: 'Ja, forlat hjemmet' }));
 
     expect(await screen.findByText('Du har forlatt «Kollektivet».')).toBeInTheDocument();
-    expect(window.location.pathname).toBe(`/hjem/${RENTAL.id}`);
-    expect(screen.getByRole('heading', { level: 1, name: 'Storgata 12' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
+    expect(screen.getByRole('heading', { level: 2, name: 'Snarveier for Storgata 12' })).toBeInTheDocument();
     // Announced once: the notice region is a polite live region.
     expect(screen.getByText('Du har forlatt «Kollektivet».')).toHaveAttribute('aria-live', 'polite');
-    await waitFor(() => expect(localStorage.getItem(lastHomeKey(OLA.id))).toBe(RENTAL.id));
+    // Story 7.2: the home screen records no Home; the Task Overview does.
+    expect(localStorage.getItem(lastHomeKey(OLA.id))).not.toBe(RENTAL.id);
   });
 
-  it('shows the notice on Task Setup when her remaining Landlord Home has no Tasks (Story 2.1)', async () => {
+  it('shows the notice on the home screen, with «Sett opp oppgaver», when the Home left has no Tasks', async () => {
     const user = userEvent.setup();
     const rental: Home = { ...RENTAL, has_tasks: false };
     let left = false;
@@ -464,8 +465,8 @@ describe('Leave and remove', () => {
     await user.click(screen.getByRole('button', { name: 'Ja, forlat hjemmet' }));
 
     expect(await screen.findByText('Du har forlatt «Kollektivet».')).toBeInTheDocument();
-    expect(window.location.pathname).toBe(`/hjem/${rental.id}/oppgaveoppsett`);
-    expect(screen.getByRole('heading', { name: 'Sett opp oppgaver' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
+    expect(screen.getByRole('link', { name: 'Sett opp oppgaver' })).toHaveAttribute('href', `/hjem/${rental.id}/oppgaveoppsett`);
   });
 
   it('shows a failed leave inline with «Prøv igjen», keeps focus, and retries', async () => {
