@@ -2,7 +2,8 @@
 title: 'Story 7.1: Welcome page with sign-in (FR-26)'
 type: 'feature'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: '20137aefc1235c2d92f880de78846ea923514e04'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -55,12 +56,12 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `DESIGN.md`, `frontend/src/styles/tokens.css` -- add the gradient-end colour and a translucent white for icon backgrounds -- AD-13
-- [ ] `frontend/src/components/WelcomeIntro.tsx` + `.css` -- the surface with its texts and icons -- one place for both pages
-- [ ] `frontend/src/routes/SignIn.tsx`, `Register.tsx`, `AuthForm.css` -- layout around the unchanged forms, widened from 1024px
-- [ ] `frontend/src/routes/SignIn.test.tsx` -- matrix rows for visitor, invite and signed in; heading levels; form still after the introduction
-- [ ] `frontend/src/styles/contrast.test.ts` -- samples the gradient between the two tokens and requires 4.5:1 against the text token
-- [ ] `README.md`, `docs/prov-appen.md` -- only if they describe the old page
+- [x] `DESIGN.md`, `frontend/src/styles/tokens.css` -- add the gradient-end colour and a translucent white for icon backgrounds -- AD-13
+- [x] `frontend/src/components/WelcomeIntro.tsx` + `.css` -- the surface with its texts and icons -- one place for both pages
+- [x] `frontend/src/routes/SignIn.tsx`, `Register.tsx`, `AuthForm.css` -- layout around the unchanged forms, widened from 1024px
+- [x] `frontend/src/routes/SignIn.test.tsx` -- matrix rows for visitor, invite and signed in; heading levels; form still after the introduction
+- [x] `frontend/src/styles/contrast.test.ts` -- samples the gradient between the two tokens and requires 4.5:1 against the text token
+- [x] `README.md`, `docs/prov-appen.md` -- only if they describe the old page
 
 **Acceptance Criteria:**
 - Given a phone, tablet or desktop width, when the page opens, then it follows the column rule with no horizontal scrolling.
@@ -68,9 +69,28 @@ context:
 
 ## Implementation Notes
 
+- Implemented directly (no implementation subagent). `WelcomeIntro` is shared by both pages; the forms are unchanged apart from indentation and the sign-in heading level (h1 → h2).
+- Screenshot check showed the header wordmark out of line with the widened page; `.app-shell__header-inner` is widened together with `main`.
+- README and `docs/prov-appen.md` name no part of the old page that changed, so neither was edited.
+- Tests guard: «introduces Husly…» the `variant="full"` block and its order; «keeps the Tab order» no focusable element added to the surface; «short introduction» the `full &&` condition and the `<p>` title; `contrast.test.ts` the two gradient tokens and the text colour in `WelcomeIntro.css`.
+- Verified in headless Chrome at 320, 390 and 1280 px.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+| Finding (layer) | Verdict | Evidence / action |
+|---|---|---|
+| PRD-drift: the short registration surface is only in the spec (Blind, Verification Gap) | low | True. Patched FR-26, the Revision log, epics and DESIGN.md. |
+| Contrast test would pass with another text colour or an extra gradient stop (Blind, Edge) | low | True: the regex matched any indented line. Patched: exact stops, colour inside `.welcome-intro`, no other `color`/`opacity`. |
+| Registration test misses the sentence and a heading below h1; point texts unasserted (Blind, Edge, Verification Gap) | low | True. Assertions added. |
+| List without markers loses its semantics in Safari (Blind) | low | Known WebKit behaviour. Added `role="list"`. |
+| Decorative icon box sized with the tap-target token (Blind) | low | True. Now `--space-7`. |
+| Generic class `.welcome` drives shell widening (Blind) | low | No collision today; renamed to `auth-welcome`. |
+| Portfolio header misaligned; width factor in two files (Blind) | low | Pre-existing; deferred to Story 7.3. |
+| EXPERIENCE.md still calls the Portfolio the only two-column surface (Verification Gap) | low | True. Patched. |
+| Overlay token not in DESIGN.md frontmatter (Blind) | false | Follows `--overlay-pressed`: overlays are not frontmatter colours, and DESIGN.md records it in text. |
+| Browser without `:has()` gets two narrow columns (Edge) | low, rejected | Every browser the app targets supports `:has()`; the Portfolio already relies on it. A guard adds complexity. |
 
 ## Verification
 
