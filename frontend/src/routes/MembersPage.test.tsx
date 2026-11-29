@@ -97,6 +97,68 @@ describe('Members & Invite page', () => {
     expect(server.calls('POST', invitesPath(OLAS_HOME))).toHaveLength(2);
   });
 
+  // Story 1.11 (FR-2). jsdom has no share sheet, so navigator.share is stubbed.
+  describe('sharing the invite link', () => {
+    afterEach(() => {
+      Reflect.deleteProperty(navigator, 'share');
+    });
+
+    function stubShare(share: (data?: ShareData) => Promise<void>) {
+      Object.defineProperty(navigator, 'share', { configurable: true, value: share });
+    }
+
+    async function makeLink() {
+      const user = userEvent.setup();
+      fakeApi({ ...signedInWith(), [`POST ${invitesPath(OLAS_HOME)}`]: () => json(201, invite('token-1')) });
+      renderAt(`/hjem/${OLAS_HOME.id}/medlemmer`);
+      await user.click(await screen.findByRole('button', { name: 'Lag invitasjonslenke' }));
+      await screen.findByLabelText('Invitasjonslenke');
+      return user;
+    }
+
+    it('opens the share sheet with the link and says it works once for 7 days', async () => {
+      const share = vi.fn(() => Promise.resolve());
+      stubShare(share);
+      const user = await makeLink();
+
+      await user.click(screen.getByRole('button', { name: 'Del lenke' }));
+
+      expect(share).toHaveBeenCalledWith({
+        title: 'Invitasjon til Husly',
+        text: expect.stringContaining('én gang og gjelder i 7 dager'),
+        url: `${window.location.origin}/invitasjon/token-1`,
+      });
+      expect(screen.queryByText(/Fikk ikke delt/)).not.toBeInTheDocument();
+    });
+
+    it('shows no error when the share sheet is closed', async () => {
+      const share = vi.fn(() => Promise.reject(new DOMException('closed', 'AbortError')));
+      stubShare(share);
+      const user = await makeLink();
+
+      await user.click(screen.getByRole('button', { name: 'Del lenke' }));
+
+      expect(share).toHaveBeenCalled();
+      expect(screen.queryByText(/Fikk ikke delt/)).not.toBeInTheDocument();
+    });
+
+    it('points to «Kopier lenke» when sharing fails', async () => {
+      stubShare(() => Promise.reject(new DOMException('no', 'NotAllowedError')));
+      const user = await makeLink();
+
+      await user.click(screen.getByRole('button', { name: 'Del lenke' }));
+
+      expect(await screen.findByText('Fikk ikke delt. Bruk «Kopier lenke» i stedet.')).toBeInTheDocument();
+    });
+
+    it('offers only «Kopier lenke» without sharing support', async () => {
+      await makeLink();
+
+      expect(screen.queryByRole('button', { name: 'Del lenke' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Kopier lenke' })).toBeInTheDocument();
+    });
+  });
+
   it('gives the Landlord the invite control too', async () => {
     fakeApi({
       ...signedInWith([RENTAL], ['landlord']),

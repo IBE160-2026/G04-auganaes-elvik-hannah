@@ -7,6 +7,8 @@
 // row whose can_remove is true (a Landlord, on a Tenant). Both confirm inline. A 403 shows no
 // inline error: the global handler in createQueryClient refetches and the guards route.
 // Story 2.2: «Tilbake til hjemmet» goes to this Home's Task Overview.
+// Story 1.11 (FR-2): «Del lenke» opens the device's share sheet where the browser has one;
+// «Kopier lenke» is always there.
 import { useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { ApiError } from '../api/errors';
@@ -18,6 +20,8 @@ import { PrimaryButton } from '../components/PrimaryButton';
 import { HomesLoadError } from './HomesLoadError';
 import './AuthForm.css';
 import './MembersPage.css';
+
+const SHARE_TEXT = 'Bli med i hjemmet i Husly. Lenken kan brukes én gang og gjelder i 7 dager.';
 
 const EXPIRY_FORMAT = new Intl.DateTimeFormat('nb-NO', {
   day: 'numeric',
@@ -201,7 +205,8 @@ function LeaveControl({ home }: { home: Home }) {
 function InviteControl({ home }: { home: Home }) {
   const createInvite = useCreateInvite(home.id);
   const [invite, setInvite] = useState<Invite | null>(null);
-  const [copied, setCopied] = useState<'yes' | 'failed' | null>(null);
+  const [copied, setCopied] = useState<'yes' | 'failed' | 'shareFailed' | null>(null);
+  const canShare = typeof navigator.share === 'function';
 
   function generate() {
     setCopied(null);
@@ -214,6 +219,17 @@ function InviteControl({ home }: { home: Home }) {
       setCopied('yes');
     } catch {
       setCopied('failed');
+    }
+  }
+
+  async function share(url: string) {
+    setCopied(null);
+    try {
+      await navigator.share({ title: 'Invitasjon til Husly', text: SHARE_TEXT, url });
+    } catch (error) {
+      // Closing the share sheet rejects with AbortError: the user chose not to share.
+      // Read the name only: a DOMException is not an Error in every environment.
+      if ((error as { name?: string } | null)?.name !== 'AbortError') setCopied('shareFailed');
     }
   }
 
@@ -235,12 +251,18 @@ function InviteControl({ home }: { home: Home }) {
           <p className="members-page__note">
             Kan brukes én gang, gyldig til {EXPIRY_FORMAT.format(new Date(invite.expires_at))}.
           </p>
+          {canShare && (
+            <button type="button" className="members-page__secondary" onClick={() => void share(url)}>
+              Del lenke
+            </button>
+          )}
           <button type="button" className="members-page__secondary" onClick={() => void copy(url)}>
             Kopier lenke
           </button>
           <p className="members-page__note" role="status">
             {copied === 'yes' && 'Lenken er kopiert.'}
             {copied === 'failed' && 'Fikk ikke kopiert. Marker lenken og kopier den selv.'}
+            {copied === 'shareFailed' && 'Fikk ikke delt. Bruk «Kopier lenke» i stedet.'}
           </p>
         </div>
       )}
