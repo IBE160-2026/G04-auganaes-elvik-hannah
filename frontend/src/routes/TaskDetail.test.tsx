@@ -422,6 +422,37 @@ describe('Adjust a Task (Story 2.3)', () => {
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
   });
 
+  it('shows «Sist gjort» on a task that is due again, without calling it done (Story 2.7)', async () => {
+    const due: Task = {
+      ...OVERDUE,
+      last_completion: { ...DONE_BY_YOU_TODAY, days_since: 1, by: 'member', name: 'Jonas' },
+    };
+    fakeApi({ ...signedInWith(), [`GET ${tasksPath(OLAS_HOME)}`]: () => json(200, { tasks: [due] }) });
+    renderAt(detailPath(due.id));
+
+    expect(await screen.findByText('i går av Jonas')).toBeInTheDocument();
+    expect(screen.getByText('Sist gjort')).toBeInTheDocument();
+    expect(screen.queryByText('Status')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Fullført/)).not.toBeInTheDocument();
+  });
+
+  it('does not repeat the completion under «Sist gjort» while the note shows (Story 2.7)', async () => {
+    const done: Task = { ...MUST, completion: DONE_BY_YOU_TODAY, last_completion: DONE_BY_YOU_TODAY };
+    fakeApi({ ...signedInWith(), [`GET ${tasksPath(OLAS_HOME)}`]: () => json(200, { tasks: [done] }) });
+    renderAt(detailPath(MUST.id));
+
+    expect(await screen.findByText('Fullført i dag')).toBeInTheDocument();
+    expect(screen.queryByText('Sist gjort')).not.toBeInTheDocument();
+  });
+
+  it('shows no «Sist gjort» for a task never completed (Story 2.7)', async () => {
+    fakeApi({ ...signedInWith(), [`GET ${tasksPath(OLAS_HOME)}`]: () => json(200, { tasks: [OVERDUE] }) });
+    renderAt(detailPath(OVERDUE.id));
+
+    expect(await screen.findByText('Frist')).toBeInTheDocument();
+    expect(screen.queryByText('Sist gjort')).not.toBeInTheDocument();
+  });
+
   it('shows a tick still on its way as «Fullført i dag» under «Status» (Story 2.4)', async () => {
     const api = taskServer();
     fakeApi({

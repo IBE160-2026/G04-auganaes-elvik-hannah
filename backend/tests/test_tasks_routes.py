@@ -103,10 +103,12 @@ def test_accept_as_is_is_201_with_the_same_body_as_get(client: TestClient, engin
             "due_status",
             "days_until_due",
             "completion",
+            "last_completion",
             "requires_photo_evidence",
             "may_require_photo_evidence",
         }
         assert task["completion"] is None
+        assert task["last_completion"] is None
         assert date.fromisoformat(task["due_on"]) == today + timedelta(days=task["frequency_days"])
         assert task["days_until_due"] == task["frequency_days"]
         due_soon = task["frequency_days"] <= tasks.DUE_SOON_DAYS
@@ -280,6 +282,31 @@ def test_get_says_each_tasks_due_status_and_day_count_from_the_utc_date(
 
     assert (task_out["due_status"], task_out["days_until_due"]) == (status, offset)
     assert task_out["due_on"] == (today + timedelta(days=offset)).isoformat()
+
+
+def test_a_task_due_again_keeps_the_last_completion_but_is_not_done(
+    client: TestClient, engine: Engine
+) -> None:
+    """Story 2.7 (FR-7): due again keeps `last_completion`, but not `completion`."""
+    auth = sign_up(client)
+    home_id = create_home(client, auth)
+    [task] = set_up(client, auth, home_id, [ALL[0]]).json()["tasks"]
+    path = f"/api/homes/{home_id}/tasks/{task['id']}/instances/{task['instance_id']}/completion"
+    done = client.post(path, headers=auth).json()
+    assert done["last_completion"] is not None
+    with Session(engine) as session:
+        open_instance = session.exec(
+            select(TaskInstance).where(col(TaskInstance.completed_at).is_(None))
+        ).one()
+        open_instance.due_on = utc_now().date()
+        session.add(open_instance)
+        session.commit()
+
+    [due_again] = list_tasks(client, auth, home_id).json()["tasks"]
+
+    assert due_again["completion"] is None
+    assert due_again["last_completion"]["by"] == "you"
+    assert due_again["last_completion"]["days_since"] == 0
 
 
 def test_a_home_without_tasks_lists_none(client: TestClient) -> None:

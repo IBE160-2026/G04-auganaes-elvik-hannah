@@ -80,6 +80,8 @@ Forutsetter en nyseedet database, siden stegene endrer oppgavene. Med Story 2.4 
 6. Logg inn som Jonas, åpne **Medlemmer og invitasjon** og trykk **Forlat hjemmet**. Hos Mari står det nå «Fullført i dag av tidligere medlem»; avkrysningen blir stående.
 7. Anders (leietaker) kan også krysse av oppgaver i «Storgata 12». Bildebevis kommer i Epic 4.
 
+**Sist gjort (Story 2.7):** Åpne detaljene til en oppgave som har vært utført og som snart forfaller eller er forfalt: linjen **Sist gjort** viser når og av hvem. Så lenge avkryssingsnotatet vises (neste frist er «senere»), står det bare under **Status**. Med seed-dataene kan du se det på en oppgave Mari har fullført, etter at neste frist har nærmet seg.
+
 ## Prøv å legge til og fjerne oppgaver (Story 2.6)
 
 Forutsetter en nyseedet database, siden stegene endrer oppgavene.

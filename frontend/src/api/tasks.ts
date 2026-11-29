@@ -111,6 +111,11 @@ function serverYearOf(task: Pick<Task, 'due_on' | 'days_until_due'>): number {
  * medlem». One's own completion never has a name. All from the server's fields.
  */
 export function completionText(completion: Completion): string {
+  return `Fullført ${completionDetails(completion)}`;
+}
+
+/** When and by whom, e.g. «i går av Jonas»: also the value of «Sist gjort» (Story 2.7). */
+export function completionDetails(completion: Completion): string {
   const when =
     completion.days_since <= 0
       ? 'i dag'
@@ -123,7 +128,7 @@ export function completionText(completion: Completion): string {
       : completion.by === 'former_member'
         ? ' av tidligere medlem'
         : '';
-  return `Fullført ${when}${by}`;
+  return `${when}${by}`;
 }
 
 /** The note for a tick still on its way to the server: one's own, today. */
