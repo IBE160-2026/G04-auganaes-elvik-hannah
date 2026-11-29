@@ -138,3 +138,9 @@
 - [ ] 2026-11-22 [b1-push-og-readme-iphone](971-2026-11-22-12-33-00-b1-push-og-readme-iphone.md) — `epics.md` har Story 1.10 (slett konto, FR-25) under en `####`-overskrift (linje 259), mens de andre 27 har `###`: sjekk om den ligger under riktig epic og rett nivået
 
 - [ ] 2026-11-23 [b1-push-og-readme-iphone](971-2026-11-22-12-33-00-b1-push-og-readme-iphone.md) — Windows-/Docker-oppsett: winget-/brew-kommandoene i README «Forutsetninger» er ikke kjørt på en ren maskin; bekreft at Docker via winget starter uten manuelle steg og at `node@24` havner i `PATH`
+- [ ] 2026-11-23 [b1-push-og-readme-iphone](971-2026-11-22-12-33-00-b1-push-og-readme-iphone.md) — Glemt passord (e-postlenke og nytt passord) er ikke bygget: krever e-postleverandør, tokentabell, to ruter, ratebegrensning og `bmad-correct-course`; føres som kjent begrensning/mulig senere utvidelse (anbefalt ikke nå). Bekreft-passord er gjort i PR #109 (issue #108)
+- [ ] 2026-11-29 [konkurrenter-del-lenke-sist-gjort](970-2026-11-29-13-15-00-konkurrenter-del-lenke-sist-gjort.md) — Merge PR #111, #114 og #115, og sett 1-11, 2-7 og epic 2 til `done` i `sprint-status.yaml`
+- [ ] 2026-11-29 [konkurrenter-del-lenke-sist-gjort](970-2026-11-29-13-15-00-konkurrenter-del-lenke-sist-gjort.md) — Prøv «Del lenke» (Story 1.11) på en ekte telefon og «Sist gjort» (Story 2.7) i nettleser
+- [ ] 2026-11-29 [konkurrenter-del-lenke-sist-gjort](970-2026-11-29-13-15-00-konkurrenter-del-lenke-sist-gjort.md) — Flytt prosjektet ut av iCloud-synkronisert `~/Desktop` (filer blir «dataless», og vitest/tsc henger)
+- [ ] 2026-11-29 [konkurrenter-del-lenke-sist-gjort](970-2026-11-29-13-15-00-konkurrenter-del-lenke-sist-gjort.md) — Avklar om README/`CLAUDE.md` sin Node 26.7-påstand egentlig skyldtes iCloud (vitest gikk fint på 26.7 utenfor `Desktop`)
+- [ ] 2026-11-29 [konkurrenter-del-lenke-sist-gjort](970-2026-11-29-13-15-00-konkurrenter-del-lenke-sist-gjort.md) — Mulig senere funksjoner: se PRD §6 «Possible later»
