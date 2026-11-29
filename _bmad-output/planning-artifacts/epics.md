@@ -704,6 +704,29 @@ So that a Landlord can have a private Household Home and a Household Member or T
 **When** this story is delivered
 **Then** the row «Landlord creates Household» expects 201, a new row covers a Household Member creating a Landlord Home, and the README describes the rule where it explains creating a Home
 
+### Story 1.11: Share an Invite Link
+
+**Stage:** After Trinn 2 · **Source:** Sprint Change Proposal 2026-11-29 · **FR:** FR-2 · **Builds on:** 1.4
+
+As a Member who can invite,
+I want to share the invite link from my phone,
+So that I don't have to copy and paste it into a message.
+
+**Acceptance Criteria:**
+
+**Given** an invite link has just been created and the browser supports sharing
+**When** the Member taps «Del lenke»
+**Then** the device's share sheet opens with the link and a short Norwegian text saying it can be used once and is valid for 7 days
+
+**Given** the Member closes the share sheet without sharing
+**Then** no error is shown
+
+**Given** sharing fails for another reason
+**Then** a message asks the Member to use «Kopier lenke» instead
+
+**Given** a browser without sharing support
+**Then** only «Kopier lenke» is shown, as before
+
 ## Epic 2: Task Management Core Loop
 
 Household Members, Tenants, and Landlords can see a Must-first task list, adjust classification/Frequency where permitted, self-checkoff a task in one tap with shared status and attribution, and have the next occurrence auto-scheduled from the actual completion date.
@@ -938,6 +961,7 @@ So that my housemates immediately see it's done without me needing to tell them.
 *Settled 2026-11-11 in the Story 2.4 spec (team decisions, Eirik):*
 
 - A completed card shows the Task's latest completion while the open instance's due state is «later»; once it is due soon or overdue, the due line and an empty checkbox return (decision 1).
+  - *Changed 2026-11-29 (Story 2.7):* the card behaves as before, but Task detail now always shows when the Task was last done. For upkeep, «when was this last done» matters most just when it is due again.
 - Copy: «Fullført i dag» / «Fullført i går» / «Fullført 3. november» (year when not this year), plus « av Peter» for another current Member and « av tidligere medlem» for a completer without a Membership in this Home; one's own completion never has a name (decision 4).
 - No undo: a completed checkbox is inert (decision 3).
 - A tick made offline is sent when the connection returns while the app stays open; a reload or closing the app while offline loses it (decision 5, stated in README).
@@ -1027,6 +1051,29 @@ So that the task list keeps matching my Home after the first setup.
 **Given** this story is delivered
 **When** the README is read
 **Then** it describes how to add a custom Task and remove a Task, and `deferred-work.md`'s custom-task entry has its outcome
+
+### Story 2.7: Always Show When a Task Was Last Done
+
+**Stage:** After Trinn 2 · **Source:** Sprint Change Proposal 2026-11-29 · **FR:** FR-7 · **AD:** AD-3, AD-16 · **Builds on:** 2.4
+
+As a Member of a Home,
+I want to see on Task detail when the task was last done and by whom,
+So that I know how long ago it was, also when it is due again.
+
+**Acceptance Criteria:**
+
+**Given** a Task with an earlier completion whose open occurrence is due soon or overdue
+**When** a Member opens Task detail
+**Then** a «Sist gjort» line shows the date and who did it, with the same names as the completion note (own completion without a name, «tidligere medlem» for a former Member)
+
+**Given** the same Task
+**Then** it still shows as not completed: the due line and the checkbox are unchanged, on detail and on the overview
+
+**Given** a Task whose completion note is already shown («later»)
+**Then** no second line repeats it
+
+**Given** a Task that has never been completed
+**Then** no «Sist gjort» line is shown
 
 ## Epic 3: Notifications
 
