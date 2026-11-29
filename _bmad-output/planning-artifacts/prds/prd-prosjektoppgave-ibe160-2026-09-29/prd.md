@@ -36,6 +36,7 @@ Each change after the first final version, with the proposal that explains it. R
 | 2026-11-21 | Story 1.10 built: FR-25 lists exactly what is deleted (no fairness records: fairness reads completions, which stay as «Tidligere medlem»), that an emptied Home takes its history with it, that photos are removed best effort after the deletion, and that wrong-password attempts are not limited | `spec-1-10-account-deletion.md` |
 | 2026-11-21 | Photo robustness (deferred work from Stories 4.2 and 4.3): FR-19 says a cut-off JPEG is refused and that a failed completion puts the previous photo back | `deferred-work.md`, `fix/foto-robusthet` |
 | 2026-11-21 | Small fixes from deferred work: FR-12 says the confirmation is marked as a demo when no real push was sent; FR-18 says a change to Should tells the editor the photo requirement was removed; FR-24 says a Tenant sees a neutral text when every Task is archived; FR-1 says the database keeps e-mail addresses lowercase | `deferred-work.md`, `fix/smaating` |
+| 2026-11-29 | Competitor note (Tildel, Kollektivet); FR-2 adds sharing an invite link from the device; FR-7 adds that Task detail always shows the last completion; §6 gets a list of possible later work | `sprint-change-proposal-2026-11-29.md` |
 
 # PRD: AI-Driven Household Task App
 
@@ -150,6 +151,7 @@ Who can generate a Home's invite link depends on Home type: in a Household Home,
 - Each invite link is scoped to exactly one Home and one intended Role (Household Member, or Tenant under a specific Landlord).
 - A Tenant's attempt to generate an invite link is rejected server-side.
 - An invite link is valid for 7 days and can be used once. An expired or already used link shows a clear message and links nobody to the Home.
+- A new invite link can be shared from the device's share sheet where the browser supports it; copying the link always works.
 
 #### FR-3: Assign and enforce Member Roles
 Each Member of a Home has exactly one Role: Household Member, Landlord, or Tenant. Role determines permission tier for Must/Should and Frequency settings (see 4.2, 4.3). Realizes UJ-2, UJ-3.
@@ -215,6 +217,7 @@ A Task instance in a Home has one shared completion status: any Member marking i
 **Consequences (testable):**
 - A shared Task instance completed by one Member shows as complete to all Members immediately (UJ-1's "Mari sees Peter already did it").
 - Each completion event stores the completing Member's identity, queryable per Home over time (for example, "who completed this task the last N times").
+- Task detail shows when the Task was last completed and by whom, also when the next occurrence is due soon or overdue. This never makes the open occurrence look completed.
 - Personal-space tasks (for example, a Member's own room) are out of the app's scope — not tracked, self-managed by each Member.
 
 ### 4.3 Frequency and Scheduling
@@ -298,6 +301,8 @@ A Landlord can configure how strictly/often Tenants of a Home are reminded about
 **Description:** An AI assistant helps in two task-completion contexts (quick contextual answer, and full chat) plus one onboarding context (a tailored guide generated when Tenants join a new Home). Realizes UJ-1, UJ-2.
 
 Existing chore apps (Sweepy, OurHome, Tody, Flatastic) drive completion through points and leaderboards; none address a user who simply doesn't know *how* to do a task. The AI assistant is this product's answer to that different kind of friction, not an incidental nice-to-have (brief §What Makes This Different).
+
+*Added 2026-11-29:* The newer Norwegian apps Tildel and Kollektivet do not describe such help either (brief §What Makes This Different).
 
 **Functional Requirements:**
 
@@ -464,6 +469,22 @@ The cut line was decided on 2026-11-12 (Open Question 1).
 - AI assistant: full chat escalation — FR-15 (cut last, since Trinn 1 already has the FR-14 quick answer)
 
 `[NOTE FOR PM]` — The journey work surfaced four features beyond the brief's original scope (portfolio dashboard, Photo Evidence, targeted notifications, AI onboarding guide); all are in Trinn 2, ordered as above.
+
+### Possible later (not planned)
+
+Collected 2026-11-29 from the competitor review. Nothing here is committed.
+
+**If there is time:** a QR code for an invite link; a «takk» reaction on a completion; dark mode; reminding the others about one task; one-off tasks; marking oneself away for a period; resetting a forgotten password (needs an e-mail service).
+
+**Considered, but would require changing an earlier decision:**
+
+| Idea | What it would change |
+|---|---|
+| Shared expenses and Vipps | §5: no payment processing; expense splitting is out of scope |
+| Shopping list, wish list, house rules, activities | §5: no broader home management beyond cleaning and maintenance |
+| Points, leaderboards, leagues, prizes, allowance for children | The brief's positioning against point-based chore apps |
+| Rotating chores and swapping turns | FR-7: a Task is shared by the Home, not assigned to a person |
+| Sign-in with an e-mailed code | Needs an e-mail service; the app must run without the team's keys (FR-22) |
 
 ## 7. Success Metrics
 

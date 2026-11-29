@@ -52,6 +52,8 @@ Rental platforms like Hybel.no solve the financial and legal side of renting (co
 
 The other differentiator is the built-in AI assistant that answers "how do I do this" questions in context, addressing a gap competitors' point-based gamification doesn't touch: not knowing how to do the task at all.
 
+*Added 2026-11-29:* Two Norwegian apps for shared homes have launched, Tildel (September 2026) and Kollektivet (August 2026). Their App Store listings, and Kollektivet's website, describe rotating chores, shared expenses with Vipps and a shopping list; both also have monthly leaderboards, and Kollektivet adds activities and a weekly allowance for children. Neither describes a landlord–tenant relationship, photo evidence or help with how to do a task. We have not tried the apps; this is based on their own descriptions. We take two small ideas (sharing an invite from the phone, and always showing when a task was last done) and keep our focus on upkeep and the landlord–tenant case.
+
 Honestly: the moat here isn't proprietary technology — it's fit to an underserved segment (landlord-tenant and all household types in one tool) and thoughtful permission design, not a defensible technical edge. Execution and follow-through are what would actually differentiate this in practice.
 
 ## Who This Serves
