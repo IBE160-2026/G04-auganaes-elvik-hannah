@@ -130,7 +130,8 @@ action_items:
     epic: 1
     action: "Run issue 14 on Windows together when Steffen is back (S1)"
     owner: "Eirik + Steffen"
-    status: open
+    status: done
+    decision: "2026-11-22: Steffen ran issue 14 on Windows; the issue is closed."
     ref: "_bmad-output/implementation-artifacts/epic-1-retro-2026-11-08.md"
   - id: "epic-1-retro-item-7-give-code-reviewers-the-commit-conventio"
     epic: 1
@@ -200,6 +201,7 @@ action_items:
       Epic 2 pages and the AI popover with a screen reader"
     owner: "Eirik"
     status: open
+    decision: "2026-11-29: the screen reader part is accepted as a known limit (Eirik, 22.11). The Tenant text when every Task is archived (R2) is still open."
     ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-12.md"
   - id: "epic-4-retro-item-16-review-convention-external-sdk-adapters"
     epic: 4
@@ -221,7 +223,8 @@ action_items:
     action: "Re-read a story ACs against PRD and AD notes at story start, and do one
       screen reader pass over PhotoUpload, PhotoEvidenceView and the AI popover (A3)"
     owner: "Eirik"
-    status: open
+    status: done
+    decision: "2026-11-29: re-reading the ACs is a standing rule in CLAUDE.md. The screen reader pass is dropped and accepted as a known limit."
     ref: "_bmad-output/implementation-artifacts/epic-4-retro-2026-11-20.md"
   - id: "epic-4-retro-item-19-decide-how-to-meet-the-blob-60-s-cache-b"
     epic: 4
@@ -266,7 +269,8 @@ action_items:
       the AI popover and the Portfolio detail column, and close the Epic 2, 4 and
       6 items together (C1)"
     owner: "Eirik"
-    status: open
+    status: done
+    decision: "2026-11-29: not done. Dropped by Eirik on 22.11 and accepted as a known limit; nothing was checked with a screen reader."
     ref: "_bmad-output/implementation-artifacts/epic-6-retro-2026-11-21.md"
   - id: "epic-6-retro-item-25-after-the-demo-delete-the-gemini-smoke-t"
     epic: 6

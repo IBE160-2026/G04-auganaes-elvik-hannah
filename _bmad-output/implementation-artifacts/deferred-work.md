@@ -98,7 +98,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-1-contextual-quick-answer.md`
   summary: Check «?» with a screen reader: the live region sits in a `hidden` panel, so the skeleton text at the moment of opening may not be announced, and the failure text has `role="alert"` inside the polite region.
   evidence: Code review of Story 5.1 (Blind Hunter). Jest-dom cannot show what a screen reader says. Fix if it matters: keep a visually hidden status element outside the panel and drop `role="alert"` there.
-  outcome: Open 2026-11-21: manual check, part of C1 (screen reader pass) in `docs/plan-eirik-steffen-2026-11-22.md`.
+  outcome: Accepted as a known limit 2026-11-29 (Eirik dropped the screen reader pass on 2026-11-22; the grading guide asks for basic universal design only). Nothing was checked with VoiceOver or NVDA.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-push-notification-permission-device-registration.md`
   summary: Before Story 3.2 sends pushes, check that a stored endpoint does not point at an internal address, and consider an allowlist of known push-service hosts.
@@ -150,7 +150,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-4-landlord-ad-hoc-broadcast-message.md`
   summary: Check with a screen reader that a second send with the same count is announced (the live region gets identical text), together with the open screen reader check of the AI popover.
   evidence: Blind Hunter on Story 3.4. The notice is cleared and set in the same render batch, so the region may not see an empty state.
-  outcome: Open 2026-11-21: manual check, part of C1 (screen reader pass) in `docs/plan-eirik-steffen-2026-11-22.md`.
+  outcome: Accepted as a known limit 2026-11-29 (Eirik dropped the screen reader pass on 2026-11-22; the grading guide asks for basic universal design only). Nothing was checked with VoiceOver or NVDA.
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-landlord-requires-photo-evidence-on-eligible-must-tasks.md`
   summary: Decide whether a Tenant should see on Task Detail that the Landlord requires a photo, before Story 4.2 adds the upload.
   evidence: Story 4.1 stores the requirement but shows it only to the Landlord. Until 4.2 a Tenant can still complete the task without a photo, so the setting has no effect.
@@ -205,7 +205,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-2-escalate-to-full-ai-chat.md`
   summary: The chat stream has no auto-scroll to the newest message and no maximum height, so after several exchanges the input can sit below the fold; do the screen-reader pass together with the popover (A3).
   evidence: Blind Hunter on Story 5.2; the stream is a plain growing `div`. Cosmetic for five exchanges, but the `role="log"` announces content the user may not see.
-  outcome: Settled 2026-11-21 (PR #88, Epic 5 retro D1): the stream has a maximum height, scrolls to the newest line and is reachable by keyboard. The screen reader pass stays with C1.
+  outcome: Settled 2026-11-21 (PR #88, Epic 5 retro D1): the stream has a maximum height, scrolls to the newest line and is reachable by keyboard. The screen reader pass (C1): Accepted as a known limit 2026-11-29 (Eirik dropped the screen reader pass on 2026-11-22; the grading guide asks for basic universal design only). Nothing was checked with VoiceOver or NVDA.
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-2-escalate-to-full-ai-chat.md`
   summary: A failed chat message is shown from the mutation state, so sending a different message instead of pressing «Prøv igjen» removes it from the transcript; keep failed messages as their own list items if this matters.
   evidence: Blind Hunter on Story 5.2; the retry and the history rule (a failed turn is never sent) hold, only the transcript forgets the failed line.
@@ -226,7 +226,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-6-1-landlord-portfolio-dashboard.md`
   summary: Screen reader check of the Portfolio: nothing announces that the detail column changed when a row is selected, and focus does not move.
   evidence: Review (Verification Gap, Blind Hunter): `aria-pressed` and the swapped detail section are the only signals on tablet and up; to be checked with VoiceOver together with Story 5.1's popover check.
-  outcome: Open 2026-11-21: manual check, part of C1 (screen reader pass) in `docs/plan-eirik-steffen-2026-11-22.md`.
+  outcome: Accepted as a known limit 2026-11-29 (Eirik dropped the screen reader pass on 2026-11-22; the grading guide asks for basic universal design only). Nothing was checked with VoiceOver or NVDA.
 
 ## Audit 2026-11-21
 
