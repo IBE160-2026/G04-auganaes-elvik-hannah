@@ -66,7 +66,7 @@ export function QuickAnswer({ homeId, task }: QuickAnswerProps) {
           )}
         </div>
         {continuable && !ask.isPending && (
-          <button type="button" className="quick-answer__more" onClick={askMore}>
+          <button type="button" className="button-secondary" onClick={askMore}>
             {AI_MESSAGES.askMore}
           </button>
         )}
@@ -113,7 +113,7 @@ function Failed({ onRetry }: { onRetry: () => void }) {
       <p className="quick-answer__text" role="alert">
         {AI_MESSAGES.failed}
       </p>
-      <button type="button" className="quick-answer__retry" onClick={onRetry}>
+      <button type="button" className="button-secondary" onClick={onRetry}>
         {AI_MESSAGES.retry}
       </button>
     </>

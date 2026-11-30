@@ -234,7 +234,7 @@ FR-2: Epic 1 - Invite members via link, scoped by Home type and inviter role
 FR-3: Epic 1 - Assign and enforce Member Roles (server-side)
 FR-4: Epic 2 - Recommend Must/Should classification (incl. at Home-creation Task Setup)
 FR-5: Epic 2 - Adjust classification (Household Members and Landlords only)
-FR-6: Epic 2 - Must-first ordering of the task list
+FR-6: Epic 2 - Must-first ordering of the task list - Epic 7 (the Must/Should filter)
 FR-7: Epic 2 - Shared completion status with per-member attribution
 FR-8: Epic 2 - Recommend and set task Frequency
 FR-9: Epic 2 - Auto-reschedule on completion
@@ -1726,7 +1726,7 @@ Both:
 
 Technical: one home-scoped read route with `require_role` for all Roles; the counting rules in one domain module; shortcuts follow server flags, never a role check repeated in the frontend.
 
-### Story 7.3: Visual Lift and Top Menu on Desktop (FR-21)
+### Story 7.3: Visual Lift and Top Menu on Desktop (FR-21, FR-6)
 
 **Stage:** After Trinn 2 · **Source:** Sprint Change Proposal 2026-11-29 (look and home screen)
 
@@ -1742,3 +1742,5 @@ So that the app is pleasant to use.
 - Icons are inline SVG without new libraries and hidden from screen readers, since text stands beside them.
 
 *Note 2026-11-29:* part A (house logo, menu icons, top menu on desktop and the form card on sign-in and registration) is built separately. The filter and consistent cards, headings, spacing and empty states remain.
+
+*Note 2026-11-30:* the rest is built (`spec-7-3-filter-and-consistent-pages.md`). Decision (Eirik): Task Overview's heading is «Oppgaver», with the Home name and Role below. With a filter that hides every Task, the list says «Ingen Må-oppgaver.» or «Ingen Bør-oppgaver.» The line that nothing is due is judged on every Task, not only the shown ones. Content blocks and list rows stand in white cards; pages whose choices are already bordered cards (Create Home, Task Setup) and lists of cards have no outer card.

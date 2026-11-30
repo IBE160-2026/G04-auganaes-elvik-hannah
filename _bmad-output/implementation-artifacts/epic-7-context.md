@@ -29,7 +29,8 @@ A visitor sees what Husly is before signing in, and a signed-in Member lands on 
 
 - Phone first: one column. From 1024px the welcome page has the explanation left and the form right, and the home screen has two columns. Task Overview stays one column.
 - A large colour surface is allowed only on the welcome page's introduction and the home screen's status card: a gradient from the primary lavender to a darker mauve (#9A5F7C) with white text.
-- Icons are inline SVG in currentColor, beside a text label.
+- Icons are inline SVG in currentColor, with a text label: below the icon under 1024px, beside it from 1024px.
+- Task Overview has the filter «Alle / Må / Bør»: it only hides Tasks, keeps the order and is not saved. Cards, headings, spacing and empty states are alike on all pages.
 - Approved mock-ups: `ux-designs/…/mockups/home-2026-11-29-*`, with a note on where they differ from the decisions.
 
 ## Cross-Story Dependencies

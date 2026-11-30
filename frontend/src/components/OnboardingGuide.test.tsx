@@ -32,6 +32,8 @@ describe('The onboarding card on the home screen (moved from the Task Overview, 
     fakeApi(signedInWith([OLAS_TENANCY]));
     renderAt('/');
     const card = await screen.findByRole('region', { name: GUIDE_MESSAGES.heading('Storgata 12') });
+    // Story 7.3: a section heading on the home screen, the page title on the guide page.
+    expect(within(card).getByRole('heading', { name: GUIDE_MESSAGES.heading('Storgata 12') })).toHaveClass('page__subtitle');
     expect(within(card).getByText('Her ser du hjemmets oppgaver samlet.')).toBeInTheDocument();
     const items = within(card).getAllByRole('listitem');
     expect(items).toHaveLength(2);
@@ -138,7 +140,7 @@ describe('Reading the guide again', () => {
     expect(screen.queryByRole('link', { name: `Velkomstguide for ${OLAS_HOME.name}` })).not.toBeInTheDocument();
     await userEvent.click(link);
     expect(window.location.pathname).toBe(`/hjem/${OLAS_TENANCY.id}/velkommen`);
-    expect(await screen.findByRole('heading', { level: 1, name: GUIDE_MESSAGES.heading('Storgata 12') })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: GUIDE_MESSAGES.heading('Storgata 12') })).toHaveClass('page__title');
     // No level is skipped under the page's h1.
     expect(screen.getByRole('heading', { level: 2, name: GUIDE_MESSAGES.mustHeading })).toBeInTheDocument();
     // Dismissed or not, the page shows it, with no «Skjul».

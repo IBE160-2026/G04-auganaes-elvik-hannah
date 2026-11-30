@@ -20,7 +20,7 @@ export function DeniedPushNote({ views }: { views: TaskView[] | undefined }) {
       <p>{PUSH_MESSAGES.deniedNote}</p>
       <button
         type="button"
-        className="push-note__close"
+        className="button-secondary"
         onClick={() => {
           recordNoteDismissed(userId);
           setDismissed(true);

@@ -103,7 +103,7 @@ export function InstallPrompt() {
 
   return (
     <section className="install-prompt" aria-labelledby="install-prompt-title">
-      <h2 id="install-prompt-title" className="install-prompt__title">
+      <h2 id="install-prompt-title" className="page__subtitle">
         Legg Husly på Hjem-skjermen
       </h2>
       {platform === 'ios' ? (

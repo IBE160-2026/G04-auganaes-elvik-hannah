@@ -56,7 +56,8 @@
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
-  /* Pill: only for primary buttons, badges, status tags and the highlighted desktop menu entry
+  /* Pill: only for primary buttons, badges, status tags, the Task filter and the highlighted
+     desktop menu entry
      (DESIGN.md Shapes). */
   --radius-full: 9999px;
   --radius-default: 14px;

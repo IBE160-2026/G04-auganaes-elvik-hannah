@@ -29,7 +29,7 @@ export function OnboardingGuide({ guide, onDismiss, dismissFailed, dismissing, h
         id="onboarding-guide-title"
         ref={titleRef}
         tabIndex={titleRef ? -1 : undefined}
-        className="onboarding-guide__title"
+        className={headingLevel === 1 ? 'page__title' : 'page__subtitle'}
       >
         {GUIDE_MESSAGES.heading(guide.home_name)}
       </Heading>
@@ -51,7 +51,7 @@ export function OnboardingGuide({ guide, onDismiss, dismissFailed, dismissing, h
       {guide.demo && <p className="onboarding-guide__meta">{GUIDE_MESSAGES.demo}</p>}
       {onDismiss && (
         <div className="onboarding-guide__actions">
-          <button type="button" className="onboarding-guide__button" disabled={dismissing} onClick={onDismiss}>
+          <button type="button" className="button-secondary" disabled={dismissing} onClick={onDismiss}>
             {GUIDE_MESSAGES.dismiss}
           </button>
           <p className="onboarding-guide__meta">{GUIDE_MESSAGES.readAgain}</p>

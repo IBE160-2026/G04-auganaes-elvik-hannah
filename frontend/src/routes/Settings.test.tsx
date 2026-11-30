@@ -5,6 +5,7 @@ import { App } from '../App';
 import type { Home } from '../api/homes';
 import { PUSH_MESSAGES } from '../api/push';
 import { OLA, OLAS_HOME, PUSH_ENDPOINT, fakeApi, fakePush, json, pushServer, resetApi, signedInWith } from '../test-utils/fakeApi';
+import { findOverview } from '../test-utils/overview';
 
 const STORGATA: Home = {
   ...OLAS_HOME,
@@ -83,7 +84,7 @@ describe('Settings', () => {
   it('marks «Innstillinger» as the current tab, and «Oppgaver» opens the last used Home', async () => {
     fakeApi(signedInWith([OLAS_HOME, STORGATA], ['landlord'], OLAS_HOME.id));
     renderAt(`/hjem/${STORGATA.id}`);
-    await screen.findByRole('heading', { level: 1, name: STORGATA.name });
+    await findOverview(STORGATA.name);
 
     const nav = screen.getByRole('navigation', { name: 'Hovedmeny' });
     await userEvent.click(within(nav).getByRole('link', { name: 'Innstillinger' }));
@@ -106,7 +107,7 @@ describe('Settings', () => {
     await userEvent.click(within(menu).getByRole('link', { name: 'Innstillinger' }));
     await screen.findByRole('region', { name: 'Dine hjem' });
     await userEvent.click(homesList().getByRole('link', { name: 'Storgata 12' }));
-    expect(await screen.findByRole('heading', { level: 1, name: STORGATA.name })).toBeInTheDocument();
+    await findOverview(STORGATA.name);
 
     // A reload: a fresh app and query cache, same device.
     cleanup();

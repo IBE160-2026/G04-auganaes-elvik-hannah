@@ -25,6 +25,7 @@ import {
   tasksPath,
 } from '../test-utils/fakeApi';
 import { PULL_THRESHOLD } from './usePullToRefresh';
+import { findOverview } from '../test-utils/overview';
 
 const PAGE = `/hjem/${OLAS_HOME.id}`;
 const RENTAL: Home = {
@@ -84,13 +85,13 @@ describe('Task Overview', () => {
     expect(must).toHaveAttribute('href', `${PAGE}/oppgaver/${OLAS_TASKS[0].id}`);
   });
 
-  it('shows the Home name, the Role and «Medlemmer og invitasjon» in the header, with focus on the name', async () => {
+  it('shows «Oppgaver», the Home name with the Role and «Medlemmer og invitasjon», with focus on the heading', async () => {
     fakeApi(signedInWith());
     renderAt(PAGE);
 
-    const title = await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name });
+    const title = await findOverview(OLAS_HOME.name);
     await waitFor(() => expect(title).toHaveFocus());
-    expect(screen.getByText('Husstandsmedlem')).toBeInTheDocument();
+    expect(screen.getByText(`${OLAS_HOME.name} · Husstandsmedlem`)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Medlemmer og invitasjon' })).toHaveAttribute('href', `${PAGE}/medlemmer`);
     // One Home: nothing to switch to.
     expect(screen.queryByRole('link', { name: 'Bytt hjem' })).not.toBeInTheDocument();
@@ -112,7 +113,7 @@ describe('Task Overview', () => {
     fakeApi(signedInWith());
     renderAt(PAGE);
 
-    const title = await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name });
+    const title = await findOverview(OLAS_HOME.name);
     const [must, overdue, soon] = await rows();
     await waitFor(() => expect(title).toHaveFocus());
     const nav = screen.getByRole('navigation', { name: 'Hovedmeny' });
@@ -123,6 +124,10 @@ describe('Task Overview', () => {
       // Story 2.6: a Household Member or the Landlord also gets «Legg til oppgave».
       screen.getByRole('link', { name: 'Legg til oppgave' }),
       screen.getByRole('button', { name: 'Oppdater' }),
+      // Story 7.3: the filter stands between the header and the list.
+      screen.getByRole('button', { name: 'Alle' }),
+      screen.getByRole('button', { name: 'Må' }),
+      screen.getByRole('button', { name: 'Bør' }),
       box('Rens sluket'),
       must,
       box('Støvsug og vask gulvene'),
@@ -186,7 +191,7 @@ describe('Task Overview', () => {
     renderAt(PAGE);
 
     expect(await (await taskList()).findByRole('alert')).toHaveTextContent(TASK_MESSAGES.loadFailed);
-    expect(screen.getByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
+    await findOverview(OLAS_HOME.name);
     expect(screen.getByRole('navigation', { name: 'Hovedmeny' })).toBeInTheDocument();
 
     fail = false;
@@ -292,7 +297,7 @@ describe('Task Overview', () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
     focusManager.setFocused(undefined);
 
-    expect(screen.getByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
+    await findOverview(OLAS_HOME.name);
     expect(await rows()).toHaveLength(OLAS_TASKS.length);
     expect(screen.queryByText(HOME_MESSAGES.loadFailed)).not.toBeInTheDocument();
   });
@@ -339,7 +344,7 @@ describe('Task Overview', () => {
     renderAt(`/hjem/${TENANCY.id}`);
 
     expect(await screen.findByText(TASK_MESSAGES.tenantWaiting)).toBeInTheDocument();
-    expect(screen.getByText('Leietaker')).toBeInTheDocument();
+    expect(screen.getByText(`${TENANCY.name} · Leietaker`)).toBeInTheDocument();
     expect(server.calls('GET', tasksPath(TENANCY))).toHaveLength(0);
     expect(localStorage.getItem(lastHomeKey(OLA.id))).toBe(TENANCY.id);
   });
@@ -348,14 +353,14 @@ describe('Task Overview', () => {
     fakeApi(signedInWith([OLAS_HOME, RENTAL], ['landlord']));
     renderAt(`/hjem/${RENTAL.id}`);
 
-    await screen.findByRole('heading', { level: 1, name: RENTAL.name });
+    await findOverview(RENTAL.name);
     await waitFor(() => expect(localStorage.getItem(lastHomeKey(OLA.id))).toBe(RENTAL.id));
   });
 
   it('makes «Husly» a link to "/", which opens the last used Home', async () => {
     fakeApi(signedInWith([OLAS_HOME, RENTAL], ['landlord']));
     renderAt(`/hjem/${RENTAL.id}`);
-    await screen.findByRole('heading', { level: 1, name: RENTAL.name });
+    await findOverview(RENTAL.name);
 
     await userEvent.click(within(screen.getByRole('banner')).getByRole('link', { name: 'Husly' }));
 
@@ -679,5 +684,119 @@ describe('Task Overview, add and an empty list (Story 2.6)', () => {
     expect(await screen.findByText(TASK_MESSAGES.tenantNoTasks)).toBeInTheDocument();
     expect(screen.queryByText(TASK_MESSAGES.tenantWaiting)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Legg til oppgave' })).not.toBeInTheDocument();
+  });
+});
+
+describe('Task filter (Story 7.3)', () => {
+  const [MUST, GULV_TASK, OVEN] = OLAS_TASKS;
+  // The two Bør rows the other way round than their names sort, so a re-sort would show.
+  const MIXED: Task[] = [MUST, OVEN, GULV_TASK];
+  const choice = (name: string) => screen.getByRole('button', { name });
+  const names = async () => (await rows()).map((row) => row.textContent?.split(/Må|Bør/)[0]);
+  const serve = (tasks: Task[]) =>
+    fakeApi({ ...signedInWith(), [`GET ${tasksPath(OLAS_HOME)}`]: () => json(200, { tasks }) });
+  const shownList = async () => {
+    renderAt(PAGE);
+    await rows();
+  };
+
+  it('starts on «Alle», in a group named «Vis oppgaver»', async () => {
+    serve(MIXED);
+    await shownList();
+
+    const group = within(screen.getByRole('group', { name: 'Vis oppgaver' }));
+    expect(group.getByRole('button', { name: 'Alle' })).toHaveAttribute('aria-pressed', 'true');
+    expect(group.getByRole('button', { name: 'Må' })).toHaveAttribute('aria-pressed', 'false');
+    expect(group.getByRole('button', { name: 'Bør' })).toHaveAttribute('aria-pressed', 'false');
+    expect(await names()).toEqual([MUST.name, OVEN.name, GULV_TASK.name]);
+  });
+
+  it('only hides: «Bør» keeps the server order, «Må» the Må rows, «Alle» brings all back', async () => {
+    serve(MIXED);
+    await shownList();
+
+    await userEvent.click(choice('Bør'));
+    expect(choice('Bør')).toHaveAttribute('aria-pressed', 'true');
+    expect(choice('Alle')).toHaveAttribute('aria-pressed', 'false');
+    expect(await names()).toEqual([OVEN.name, GULV_TASK.name]);
+    await userEvent.click(choice('Må'));
+    expect(await names()).toEqual([MUST.name]);
+    await userEvent.click(choice('Alle'));
+    expect(await names()).toEqual([MUST.name, OVEN.name, GULV_TASK.name]);
+  });
+
+  it('says that there are no Bør tasks when the filter hides everything', async () => {
+    serve([MUST]);
+    await shownList();
+
+    await userEvent.click(choice('Bør'));
+    expect(screen.getByText('Ingen Bør-oppgaver.')).toBeInTheDocument();
+    expect(screen.queryByText(TASK_MESSAGES.noTasks)).not.toBeInTheDocument();
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+  });
+
+  it('judges «nothing due» on every Task, so a hidden overdue Må is never denied', async () => {
+    serve([
+      { ...MUST, due_status: 'overdue', days_until_due: -1 },
+      { ...GULV_TASK, due_status: 'later', days_until_due: 30 },
+    ]);
+    await shownList();
+
+    await userEvent.click(choice('Bør'));
+    expect(screen.queryByText(TASK_MESSAGES.nothingDueHousehold)).not.toBeInTheDocument();
+  });
+
+  it('keeps the message of a refused tick while the filter hides its card', async () => {
+    fakeApi({
+      ...signedInWith(),
+      [`POST ${completionPath(OLAS_HOME, GULV_TASK)}`]: () => json(409, { detail: 'x' }),
+    });
+    await shownList();
+
+    await userEvent.click(screen.getByRole('checkbox', { name: `Merk «${GULV_TASK.name}» som fullført` }));
+    const refused = await screen.findByText(TASK_MESSAGES.completeFailed(GULV_TASK.name));
+    await userEvent.click(choice('Må'));
+    expect(refused).not.toBeVisible();
+    await userEvent.click(choice('Bør'));
+    expect(screen.getByText(TASK_MESSAGES.completeFailed(GULV_TASK.name))).toBeVisible();
+  });
+
+  it('keeps the choice across «Oppdater»', async () => {
+    serve(MIXED);
+    await shownList();
+
+    await userEvent.click(choice('Må'));
+    await userEvent.click(choice('Oppdater'));
+    await screen.findByText(TASK_MESSAGES.refreshed);
+    expect(choice('Må')).toHaveAttribute('aria-pressed', 'true');
+    expect(await names()).toEqual([MUST.name]);
+  });
+
+  it('is not saved: leaving the page and coming back shows all again', async () => {
+    serve(MIXED);
+    await shownList();
+    const stored = () => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]);
+    const before = stored();
+
+    await userEvent.click(choice('Må'));
+    expect(stored()).toBe(before);
+    expect(window.location.search + window.location.hash).toBe('');
+    await userEvent.click((await rows())[0]);
+    await userEvent.click(await screen.findByRole('link', { name: 'Tilbake til oppgavene' }));
+
+    await waitFor(() => expect(choice('Alle')).toHaveAttribute('aria-pressed', 'true'));
+    expect(await names()).toEqual([MUST.name, OVEN.name, GULV_TASK.name]);
+  });
+
+  it.each([
+    ['while the tasks load', () => new Promise<Response>(() => {}), 'Henter oppgaver …'],
+    ['when the load failed', () => json(500, { detail: 'x' }), TASK_MESSAGES.loadFailed],
+    ['for a Home without active Tasks', () => json(200, { tasks: [] }), TASK_MESSAGES.noTasks],
+  ])('is not shown %s', async (_, answer, text) => {
+    fakeApi({ ...signedInWith(), [`GET ${tasksPath(OLAS_HOME)}`]: answer });
+    renderAt(PAGE);
+
+    expect(await screen.findByText(text)).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Vis oppgaver' })).not.toBeInTheDocument();
   });
 });

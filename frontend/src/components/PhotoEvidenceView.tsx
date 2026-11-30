@@ -20,12 +20,12 @@ export function PhotoEvidenceView({ home, task }: { home: Home; task: TaskView }
   if (!failed && !info.isPending && !evidence && !task.requires_photo_evidence) return null;
 
   return (
-    <section className="photo-view" aria-labelledby={`photo-view-${task.id}`}>
-      <h2 id={`photo-view-${task.id}`} className="photo-view__title">
+    <section className="card" aria-labelledby={`photo-view-${task.id}`}>
+      <h2 id={`photo-view-${task.id}`} className="page__subtitle">
         Bildebevis
       </h2>
       {info.isPending && <p role="status">Laster …</p>}
-      {!info.isPending && !failed && !evidence && <p className="photo-view__note">{PHOTO_VIEW_MESSAGES.none}</p>}
+      {!info.isPending && !failed && !evidence && <p className="empty">{PHOTO_VIEW_MESSAGES.none}</p>}
       {evidence && (
         <>
           <p className="photo-view__note">{evidence.description}</p>
@@ -45,7 +45,7 @@ export function PhotoEvidenceView({ home, task }: { home: Home; task: TaskView }
           </p>
           <button
             type="button"
-            className="photo-view__retry"
+            className="button-secondary"
             onClick={() => {
               void (info.isError ? info.refetch() : image.refetch());
             }}

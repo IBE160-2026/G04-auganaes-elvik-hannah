@@ -72,7 +72,7 @@ function TaskLoader({ home, taskId }: { home: Home; taskId: string | undefined }
         </p>
         <button
           type="button"
-          className="task-detail__secondary"
+          className="button-secondary"
           aria-label="Prøv å hente oppgavene igjen"
           onClick={() => void tasks.refetch()}
         >
@@ -92,14 +92,14 @@ function Detail({ home, task }: { home: Home; task: TaskView }) {
   const lastDone = !note && task.last_completion ? completionDetails(task.last_completion) : null;
   return (
     <div className="task-detail">
-      <h1 ref={titleRef} tabIndex={-1} className="task-detail__title">
+      <h1 ref={titleRef} tabIndex={-1} className="page__title">
         {task.name}
       </h1>
       <QuickAnswer homeId={home.id} task={task} />
       {home.role === 'tenant' && task.requires_photo_evidence && <PhotoUpload home={home} task={task} />}
       {home.role === 'landlord' && <PhotoEvidenceView home={home} task={task} />}
       {home.can_adjust_tasks ? <AdjustForm home={home} task={task} /> : <LockedFields task={task} />}
-      <dl className="task-detail__facts">
+      <dl className="card task-detail__facts">
         <div>
           <dt>Frist</dt>
           <dd className={`task-detail__due task-detail__due--${task.due_status}`}>{dueText(task)}</dd>
@@ -217,7 +217,7 @@ function AdjustForm({ home, task }: { home: Home; task: Task }) {
   const error = saveError(adjust.error);
 
   return (
-    <form className="task-detail__form" onSubmit={handleSubmit} noValidate>
+    <form className="card task-detail__form" onSubmit={handleSubmit} noValidate>
       <fieldset className="task-detail__field">
         <legend className="task-detail__label">Viktighet</legend>
         <div className="task-detail__choices">
@@ -277,7 +277,7 @@ function AdjustForm({ home, task }: { home: Home; task: Task }) {
 /** UX-DR30: a Tenant's view. Read-only inputs, focusable and labelled, never disabled. */
 function LockedFields({ task }: { task: Task }) {
   return (
-    <div className="task-detail__form">
+    <div className="card task-detail__form">
       <LockedField label="Viktighet" value={CLASSIFICATION_LABELS[task.classification]} />
       <LockedField label="Hvor ofte" value={FREQUENCY_LABELS[task.frequency_days]} />
     </div>
@@ -324,7 +324,7 @@ function LockGlyph() {
 
 function BackLink({ home }: { home: Home }) {
   return (
-    <Link to={`/hjem/${home.id}`} className="task-detail__link">
+    <Link to={`/hjem/${home.id}`} className="text-link">
       Tilbake til oppgavene
     </Link>
   );

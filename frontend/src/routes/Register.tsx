@@ -77,7 +77,7 @@ export function Register() {
     <div className="auth-welcome">
       <WelcomeIntro variant="short" />
       <div className="auth-page">
-        <h1 className="auth-page__title">Opprett konto</h1>
+        <h1 className="page__title">Opprett konto</h1>
         <form ref={formRef} className="auth-form" onSubmit={handleSubmit} noValidate>
           <TextField
             label="E-post"

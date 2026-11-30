@@ -1,0 +1,33 @@
+/* Story 7.3: the Task filter, pill buttons (DESIGN.md Shapes). */
+.task-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.task-filter__choice {
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-ink-secondary);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  color: var(--color-ink-primary);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+/* Filled, so the choice shows by lightness too; aria-pressed says it in words. */
+.task-filter__choice[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* Forced colours drops the fill. */
+@media (forced-colors: active) {
+  .task-filter__choice[aria-pressed='true'] {
+    text-decoration: underline;
+  }
+}

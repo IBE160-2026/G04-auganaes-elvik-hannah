@@ -16,6 +16,7 @@ import {
   taskServer,
   tasksPath,
 } from '../test-utils/fakeApi';
+import { findOverview } from '../test-utils/overview';
 
 const OVERVIEW = `/hjem/${OLAS_HOME.id}`;
 const ADD = `${OVERVIEW}/legg-til-oppgave`;
@@ -67,7 +68,7 @@ describe('Add Task', () => {
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Hvor ofte' }), 'Hver måned');
     await userEvent.click(screen.getByRole('button', { name: 'Legg til' }));
 
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
+    await findOverview(OLAS_HOME.name);
     expect(bodies).toEqual([{ task_type: 'vask-badet', classification: 'must', frequency_days: 30 }]);
     expect(window.location.pathname).toBe(OVERVIEW);
     expect(await screen.findByText('La til «Vask badet grundig».')).toBeInTheDocument();
@@ -254,7 +255,7 @@ describe('Add Task', () => {
     });
     renderAt(`/hjem/${OLAS_TENANCY.id}/legg-til-oppgave`);
 
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_TENANCY.name })).toBeInTheDocument();
+    await findOverview(OLAS_TENANCY.name);
     expect(screen.queryByRole('heading', { name: 'Legg til oppgave' })).not.toBeInTheDocument();
     expect(window.location.pathname).toBe(`/hjem/${OLAS_TENANCY.id}`);
   });
@@ -280,6 +281,6 @@ describe('Add Task', () => {
 
     await userEvent.click(await screen.findByRole('link', { name: 'Tilbake til oppgavene' }));
 
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
+    await findOverview(OLAS_HOME.name);
   });
 });

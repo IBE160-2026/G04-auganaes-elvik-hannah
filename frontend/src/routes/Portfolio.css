@@ -21,10 +21,8 @@
   gap: var(--space-2) var(--space-4);
 }
 
-.portfolio__title {
-  font-size: var(--font-size-display);
-  font-weight: var(--font-weight-display);
-  line-height: var(--line-height-display);
+.portfolio__header > .button-secondary {
+  align-self: center;
 }
 
 .portfolio__visually-hidden {
@@ -32,21 +30,6 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-/* «Oppdater» and «Prøv igjen»: outlined, not filled. */
-.portfolio__secondary {
-  align-self: flex-start;
-  min-height: var(--tap-min);
-  min-width: var(--tap-min);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-raised);
-  color: var(--color-primary);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
 }
 
 .portfolio__columns {
@@ -122,24 +105,8 @@
   box-shadow: var(--shadow-card);
 }
 
-.portfolio__detail-title {
-  font-size: var(--font-size-title);
-  font-weight: var(--font-weight-title);
-  line-height: var(--line-height-title);
-  overflow-wrap: anywhere;
-}
-
 .portfolio__overdue {
   gap: var(--space-2);
-}
-
-.portfolio__link {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  min-height: var(--tap-min);
-  color: var(--color-primary);
-  font-weight: var(--font-weight-bold);
 }
 
 /* Cold load: grey cards the size of a row, pulsing unless the user prefers reduced motion. */

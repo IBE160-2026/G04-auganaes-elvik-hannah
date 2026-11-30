@@ -56,12 +56,12 @@ function HomeScreen({ home, homes }: { home: Home; homes: Homes }) {
 
   return (
     <div className="home-screen">
-      <header className="home-screen__header">
+      <header className="page__header home-screen__header">
         <PendingNotice className="home-screen__notice" />
-        <h1 ref={titleRef} tabIndex={-1} className="home-screen__title">
+        <h1 ref={titleRef} tabIndex={-1} className="page__title">
           {SUMMARY_MESSAGES.greeting(firstName(me.data?.name ?? ''))}
         </h1>
-        <p className="home-screen__meta">{landlord ? ROLE_LABELS.landlord : home.name}</p>
+        <p className="page__lead">{landlord ? ROLE_LABELS.landlord : home.name}</p>
       </header>
       {landlord ? (
         <LandlordView home={home} rentals={rentals} hasPortfolio={homes.has_portfolio} />
@@ -70,13 +70,13 @@ function HomeScreen({ home, homes }: { home: Home; homes: Homes }) {
       )}
       {others.length > 0 && (
         <section className="home-screen__others" aria-labelledby="home-others">
-          <h2 id="home-others" className="home-screen__subtitle">
+          <h2 id="home-others" className="page__subtitle">
             {SUMMARY_MESSAGES.otherHomes}
           </h2>
           <ul className="home-screen__list">
             {others.map((other) => (
               <li key={other.id}>
-                <Link to={`/hjem/${other.id}`} className="home-screen__link">
+                <Link to={`/hjem/${other.id}`} className="text-link">
                   {other.name}
                 </Link>
               </li>
@@ -101,11 +101,11 @@ function MemberView({ home }: { home: Home }) {
             <NextUp home={home} />
           </>
         ) : home.can_set_up_tasks ? (
-          <Link to={`/hjem/${home.id}/oppgaveoppsett`} className="home-screen__link">
+          <Link to={`/hjem/${home.id}/oppgaveoppsett`} className="text-link">
             {SUMMARY_MESSAGES.setUp}
           </Link>
         ) : (
-          <p className="home-screen__meta">{TASK_MESSAGES.tenantWaiting}</p>
+          <p className="empty">{TASK_MESSAGES.tenantWaiting}</p>
         )}
       </div>
       <nav className="home-screen__side" aria-label="Snarveier">
@@ -140,7 +140,7 @@ function LoadFailed({ onRetry, label, children }: { onRetry: () => void; label: 
       <p className="auth-form__error" role="alert">
         {children}
       </p>
-      <button type="button" className="home-screen__retry" aria-label={label} onClick={onRetry}>
+      <button type="button" className="button-secondary" aria-label={label} onClick={onRetry}>
         Prøv igjen
       </button>
     </div>
@@ -201,7 +201,7 @@ function NextUp({ home }: { home: Home }) {
         ))}
       </ul>
     ) : (
-      <p className="home-screen__empty">{SUMMARY_MESSAGES.nothingUrgent}</p>
+      <p className="empty">{SUMMARY_MESSAGES.nothingUrgent}</p>
     );
   } else if (tasks.isError) {
     body = (
@@ -215,7 +215,7 @@ function NextUp({ home }: { home: Home }) {
 
   return (
     <section className="home-screen__next" aria-labelledby="home-next">
-      <h2 id="home-next" className="home-screen__subtitle">
+      <h2 id="home-next" className="page__subtitle">
         {SUMMARY_MESSAGES.nextUp}
       </h2>
       <DeniedPushNote views={views} />
@@ -233,7 +233,7 @@ function LandlordView({ home, rentals, hasPortfolio }: { home: Home; rentals: Ho
   return (
     <>
       <section className="home-screen__main" aria-labelledby="home-rentals">
-        <h2 id="home-rentals" className="home-screen__subtitle">
+        <h2 id="home-rentals" className="page__subtitle">
           {SUMMARY_MESSAGES.landlordHomes}
         </h2>
         <DeniedPushNote views={views} />
@@ -264,13 +264,13 @@ function LandlordView({ home, rentals, hasPortfolio }: { home: Home; rentals: Ho
           </LoadFailed>
         )}
         {!home.has_tasks && home.can_set_up_tasks && (
-          <Link to={`/hjem/${home.id}/oppgaveoppsett`} className="home-screen__link">
+          <Link to={`/hjem/${home.id}/oppgaveoppsett`} className="text-link">
             {SUMMARY_MESSAGES.setUpFor(home.name)}
           </Link>
         )}
       </section>
       <nav className="home-screen__side" aria-labelledby="home-shortcuts">
-        <h2 id="home-shortcuts" className="home-screen__subtitle">
+        <h2 id="home-shortcuts" className="page__subtitle">
           {SUMMARY_MESSAGES.shortcutsFor(home.name)}
         </h2>
         <ul className="home-screen__tiles">

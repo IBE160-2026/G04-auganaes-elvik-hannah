@@ -6,7 +6,6 @@
   gap: var(--space-4);
 }
 
-.home-screen__header,
 .home-screen__main,
 .home-screen__side,
 .home-screen__next,
@@ -15,10 +14,6 @@
   flex-direction: column;
   gap: var(--space-3);
   min-width: 0;
-}
-
-.home-screen__header {
-  gap: var(--space-1);
 }
 
 @media (min-width: 64em) {
@@ -47,21 +42,8 @@
   display: none;
 }
 
-.home-screen__title {
-  font-size: var(--font-size-display);
-  font-weight: var(--font-weight-display);
-  line-height: var(--line-height-display);
-}
-
-.home-screen__meta,
 .home-screen__tile-detail {
   color: var(--color-ink-secondary);
-}
-
-.home-screen__subtitle {
-  font-size: var(--font-size-title);
-  font-weight: var(--font-weight-title);
-  line-height: var(--line-height-title);
 }
 
 /* The other large colour surface DESIGN.md allows; styles/contrast.test.ts guards it. */
@@ -108,7 +90,6 @@
 
 .home-screen__tile,
 .home-screen__rental,
-.home-screen__empty,
 .home-screen__skeleton {
   border-radius: var(--radius-md);
   background: var(--color-surface-raised);
@@ -148,7 +129,8 @@
 }
 
 .home-screen__rental-name {
-  flex: 1;
+  /* A basis, so on a narrow row the status wraps before the name is squeezed. */
+  flex: 1 1 calc(var(--space-7) * 2);
   /* Not «anywhere» (the page default): the name keeps its words and the status wraps instead. */
   overflow-wrap: break-word;
   /* A single very long word still breaks rather than overflow the row. */
@@ -156,21 +138,8 @@
   min-width: 0;
 }
 
-.home-screen__empty {
-  padding: var(--space-3) var(--space-4);
-}
-
 .home-screen__skeleton {
   height: var(--space-7);
-}
-
-.home-screen__link {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  min-height: var(--tap-min);
-  color: var(--color-primary);
-  font-weight: var(--font-weight-bold);
 }
 
 .home-screen__failed {
@@ -178,16 +147,4 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-2);
-}
-
-.home-screen__retry {
-  min-height: var(--tap-min);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-raised);
-  color: var(--color-primary);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
 }

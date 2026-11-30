@@ -104,15 +104,17 @@ export function CreateHome() {
   return (
     <div className="auth-page">
       <PendingNotice className="create-home__notice" />
-      <h1 className="auth-page__title">{title}</h1>
-      {isFirstHome && (
-        <p className="create-home__lead">Bor dere sammen, eller leier du ut? Velg det som passer.</p>
-      )}
-      {!isFirstHome && livedIn && (
-        <p className="create-home__lead">
-          Du blir utleier for den nye boligen. Medlemskapet ditt i «{livedIn.name}» endres ikke.
-        </p>
-      )}
+      <div className="page__header">
+        <h1 className="page__title">{title}</h1>
+        {isFirstHome && (
+          <p className="page__lead">Bor dere sammen, eller leier du ut? Velg det som passer.</p>
+        )}
+        {!isFirstHome && livedIn && (
+          <p className="page__lead">
+            Du blir utleier for den nye boligen. Medlemskapet ditt i «{livedIn.name}» endres ikke.
+          </p>
+        )}
+      </div>
       <form ref={formRef} className="auth-form" onSubmit={handleSubmit} noValidate>
         {!onlyType && (
           <fieldset className="create-home__types">
@@ -158,7 +160,7 @@ export function CreateHome() {
       </form>
       <button
         type="button"
-        className="create-home__secondary"
+        className="button-secondary"
         aria-busy={signOut.isPending || undefined}
         onClick={() => {
           // A double tap sends one logout request.

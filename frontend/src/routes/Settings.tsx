@@ -39,11 +39,11 @@ function SettingsPage({ homes, canCreate }: { homes: readonly Home[]; canCreate:
 
   return (
     <div className="settings">
-      <h1 ref={toHomes ? undefined : titleRef} tabIndex={-1} className="settings__title">
+      <h1 ref={toHomes ? undefined : titleRef} tabIndex={-1} className="page__title">
         Innstillinger
       </h1>
-      <section className="settings__section" aria-labelledby="settings-profile">
-        <h2 id="settings-profile" className="settings__subtitle">
+      <section className="card" aria-labelledby="settings-profile">
+        <h2 id="settings-profile" className="page__subtitle">
           Profil
         </h2>
         <dl className="settings__facts">
@@ -58,14 +58,14 @@ function SettingsPage({ homes, canCreate }: { homes: readonly Home[]; canCreate:
         </dl>
       </section>
       <section className="settings__section" aria-labelledby={HOMES_ANCHOR}>
-        <h2 id={HOMES_ANCHOR} ref={toHomes ? homesRef : undefined} tabIndex={-1} className="settings__subtitle">
+        <h2 id={HOMES_ANCHOR} ref={toHomes ? homesRef : undefined} tabIndex={-1} className="page__subtitle">
           Dine hjem
         </h2>
         <ul className="settings__homes">
           {homes.map((home) => (
             <li key={home.id} className="settings__home">
               <span className="settings__home-name">
-                <Link to={`/hjem/${home.id}`} className="settings__link">
+                <Link to={`/hjem/${home.id}`} className="text-link">
                   {home.name}
                 </Link>
                 <span className="settings__meta">{ROLE_LABELS[home.role]}</span>
@@ -73,7 +73,7 @@ function SettingsPage({ homes, canCreate }: { homes: readonly Home[]; canCreate:
               <span className="settings__home-links">
                 <Link
                   to={`/hjem/${home.id}/medlemmer`}
-                  className="settings__link"
+                  className="text-link"
                   aria-label={`Medlemmer og invitasjon for ${home.name}`}
                 >
                   Medlemmer
@@ -81,7 +81,7 @@ function SettingsPage({ homes, canCreate }: { homes: readonly Home[]; canCreate:
                 {home.can_view_guide && (
                   <Link
                     to={`/hjem/${home.id}/velkommen`}
-                    className="settings__link"
+                    className="text-link"
                     aria-label={`Velkomstguide for ${home.name}`}
                   >
                     Velkomstguide
@@ -90,7 +90,7 @@ function SettingsPage({ homes, canCreate }: { homes: readonly Home[]; canCreate:
                 {home.can_set_up_tasks && !home.has_tasks && (
                   <Link
                     to={`/hjem/${home.id}/oppgaveoppsett`}
-                    className="settings__link"
+                    className="text-link"
                     aria-label={`Sett opp oppgaver for ${home.name}`}
                   >
                     Sett opp oppgaver
@@ -101,7 +101,7 @@ function SettingsPage({ homes, canCreate }: { homes: readonly Home[]; canCreate:
           ))}
         </ul>
         {canCreate && (
-          <Link to="/nytt-hjem" className="settings__link">
+          <Link to="/nytt-hjem" className="text-link">
             Opprett nytt hjem
           </Link>
         )}
@@ -110,8 +110,8 @@ function SettingsPage({ homes, canCreate }: { homes: readonly Home[]; canCreate:
       <PrimaryButton onClick={() => signOut.mutate()} pending={signOut.isPending}>
         Logg ut
       </PrimaryButton>
-      <section className="settings__section" aria-labelledby="settings-delete">
-        <h2 id="settings-delete" className="settings__subtitle">
+      <section className="card" aria-labelledby="settings-delete">
+        <h2 id="settings-delete" className="page__subtitle">
           Slett konto
         </h2>
         <DeleteAccount />
@@ -148,8 +148,8 @@ function PushSection() {
   }
 
   return (
-    <section className="settings__section" aria-labelledby="settings-push">
-      <h2 id="settings-push" className="settings__subtitle">
+    <section className="card" aria-labelledby="settings-push">
+      <h2 id="settings-push" className="page__subtitle">
         {PUSH_MESSAGES.title}
       </h2>
       {status === null ? (

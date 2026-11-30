@@ -5,16 +5,7 @@
   gap: var(--space-4);
 }
 
-.task-detail__title {
-  font-size: var(--font-size-display);
-  font-weight: var(--font-weight-display);
-  line-height: var(--line-height-display);
-}
-
 .task-detail__facts {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
   margin: 0;
 }
 
@@ -37,33 +28,8 @@
   color: var(--color-danger);
 }
 
-.task-detail__link {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  min-height: var(--tap-min);
-  color: var(--color-primary);
-  font-weight: var(--font-weight-bold);
-}
-
-.task-detail__secondary {
-  align-self: flex-start;
-  min-height: var(--tap-min);
-  min-width: var(--tap-min);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-raised);
-  color: var(--color-primary);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-}
-
 /* Story 2.3: editable state, white surface and solid border. */
 .task-detail__form {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-4);
 }
 

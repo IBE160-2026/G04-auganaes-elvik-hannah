@@ -52,11 +52,13 @@ function SetupPage({ home }: { home: Home }) {
     <div className="task-setup">
       {/* A Landlord who just left a Household may land here first (Story 1.8). */}
       <PendingNotice className="task-setup__notice" />
-      <h1 className="task-setup__title">Sett opp oppgaver</h1>
-      <p className="task-setup__lead">
-        Dette er oppgavene vi anbefaler for «{home.name}». Velg om de må eller bør gjøres og hvor ofte, og
-        fjern haken for det som ikke passer.
-      </p>
+      <div className="page__header">
+        <h1 className="page__title">Sett opp oppgaver</h1>
+        <p className="page__lead">
+          Dette er oppgavene vi anbefaler for «{home.name}». Velg om de må eller bør gjøres og hvor ofte, og
+          fjern haken for det som ikke passer.
+        </p>
+      </div>
       {taskTypes.data ? (
         <SetupForm home={home} catalog={taskTypes.data} />
       ) : taskTypes.isError ? (
@@ -64,19 +66,21 @@ function SetupPage({ home }: { home: Home }) {
           <p className="auth-form__error" role="alert">
             {TASK_MESSAGES.typesLoadFailed}
           </p>
-          <PrimaryButton onClick={() => void taskTypes.refetch()}>Prøv igjen</PrimaryButton>
+          <button type="button" className="button-secondary" onClick={() => void taskTypes.refetch()}>
+            Prøv igjen
+          </button>
         </>
       ) : (
         // No role="status": the Homes loading above already uses it.
         <p className="task-setup__note">Henter forslag …</p>
       )}
       <div className="task-setup__exits">
-        <Link to={`/hjem/${home.id}/medlemmer`} className="task-setup__link">
+        <Link to={`/hjem/${home.id}/medlemmer`} className="text-link">
           Medlemmer og invitasjon
         </Link>
         <button
           type="button"
-          className="task-setup__secondary"
+          className="button-secondary"
           aria-busy={signOut.isPending || undefined}
           onClick={() => signOut.mutate()}
         >

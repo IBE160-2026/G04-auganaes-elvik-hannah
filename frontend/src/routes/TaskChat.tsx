@@ -56,10 +56,10 @@ function TaskLoader({ home, taskId }: { home: Home; taskId: string | undefined }
         <p className="auth-form__error" role="alert">
           {TASK_MESSAGES.loadFailed}
         </p>
-        <button type="button" className="task-chat__button" onClick={() => void tasks.refetch()}>
+        <button type="button" className="button-secondary" onClick={() => void tasks.refetch()}>
           {AI_MESSAGES.retry}
         </button>
-        <Link to={`/hjem/${home.id}`} className="task-chat__link">
+        <Link to={`/hjem/${home.id}`} className="text-link">
           Tilbake til oppgavene
         </Link>
       </div>
@@ -145,10 +145,10 @@ function Chat({ home, task }: { home: Home; task: { id: string; name: string } }
 
   return (
     <div className="task-chat">
-      <h1 ref={titleRef} tabIndex={-1} className="task-chat__title">
+      <h1 ref={titleRef} tabIndex={-1} className="page__title">
         {AI_MESSAGES.chatLabel(task.name)}
       </h1>
-      <Link to={`/hjem/${home.id}/oppgaver/${task.id}`} className="task-chat__link">
+      <Link to={`/hjem/${home.id}/oppgaver/${task.id}`} className="text-link">
         {AI_MESSAGES.backToTask(task.name)}
       </Link>
       <div className="task-chat__notes">
@@ -164,7 +164,7 @@ function Chat({ home, task }: { home: Home; task: { id: string; name: string } }
         aria-label={AI_MESSAGES.chatLabel(task.name)}
       >
         {items.length === 0 && !ask.isPending && (
-          <p className="task-chat__empty">{AI_MESSAGES.chatEmpty(task.name)}</p>
+          <p className="empty">{AI_MESSAGES.chatEmpty(task.name)}</p>
         )}
         {items.map((item) =>
           item.answer ? (
@@ -201,7 +201,7 @@ function Chat({ home, task }: { home: Home; task: { id: string; name: string } }
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
           />
-          <button type="submit" className="task-chat__button" disabled={ask.isPending}>
+          <button type="submit" className="button-secondary" disabled={ask.isPending}>
             {AI_MESSAGES.send}
           </button>
         </div>
@@ -250,7 +250,7 @@ function Failure({
           <p className="task-chat__unsure" role="alert">
             {AI_MESSAGES.failed}
           </p>
-          <button type="button" className="task-chat__button task-chat__retry" onClick={onRetry} disabled={!canRetry}>
+          <button type="button" className="button-secondary task-chat__retry" onClick={onRetry} disabled={!canRetry}>
             {AI_MESSAGES.retry}
           </button>
         </>

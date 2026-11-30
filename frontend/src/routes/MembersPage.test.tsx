@@ -20,6 +20,7 @@ import {
   resetApi,
   signedInWith,
 } from '../test-utils/fakeApi';
+import { findOverview } from '../test-utils/overview';
 
 const RENTAL: Home = {
   ...OLAS_HOME,
@@ -52,7 +53,7 @@ describe('Members & Invite page', () => {
     expect(window.location.pathname).toBe(`/hjem/${OLAS_HOME.id}/medlemmer`);
 
     await userEvent.click(screen.getByRole('link', { name: 'Tilbake til hjemmet' }));
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
+    await findOverview(OLAS_HOME.name);
     expect(window.location.pathname).toBe(`/hjem/${OLAS_HOME.id}`);
   });
 

@@ -5,9 +5,7 @@
   gap: var(--space-3);
 }
 
-.quick-answer__toggle,
-.quick-answer__retry,
-.quick-answer__more {
+.quick-answer__toggle {
   min-height: var(--tap-min);
   min-width: var(--tap-min);
   padding: var(--space-2) var(--space-4);
@@ -21,11 +19,6 @@
 }
 
 .quick-answer__toggle {
-  align-self: flex-start;
-}
-
-.quick-answer__retry,
-.quick-answer__more {
   align-self: flex-start;
 }
 
@@ -73,11 +66,6 @@
   line-height: var(--line-height-meta);
   color: var(--color-ink-secondary);
 }
-
-
-
-
-
 
 .quick-answer__skeleton {
   display: block;
