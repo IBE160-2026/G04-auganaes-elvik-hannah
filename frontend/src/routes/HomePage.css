@@ -149,6 +149,8 @@
 
 .home-screen__rental-name {
   flex: 1;
+  /* Not «anywhere» (the page default): the name keeps its words and the status wraps instead. */
+  overflow-wrap: break-word;
 }
 
 .home-screen__empty {
