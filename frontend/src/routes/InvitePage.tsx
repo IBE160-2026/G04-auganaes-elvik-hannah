@@ -11,7 +11,6 @@ import { useAcceptInvite, useInvite } from '../api/queries';
 import { useSession } from '../api/session';
 import { PrimaryButton } from '../components/PrimaryButton';
 import './AuthForm.css';
-import './InvitePage.css';
 
 export function InvitePage() {
   const token = validInviteToken(useParams().token);
@@ -51,7 +50,9 @@ function ValidTokenInvite({ token }: { token: string }) {
         <p className="auth-form__error" role="alert">
           {INVITE_MESSAGES.loadFailed}
         </p>
-        <PrimaryButton onClick={() => void invite.refetch()}>Prøv igjen</PrimaryButton>
+        <button type="button" className="button-secondary" onClick={() => void invite.refetch()}>
+          Prøv igjen
+        </button>
       </div>
     );
   }

@@ -46,8 +46,7 @@
   box-shadow: var(--shadow-card);
 }
 
-.card .empty,
-.task-chat__stream .empty {
+.card .empty {
   background: var(--color-surface-base);
   box-shadow: none;
 }

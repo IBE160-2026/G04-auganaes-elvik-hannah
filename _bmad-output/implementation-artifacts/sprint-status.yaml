@@ -93,7 +93,7 @@ development_status:
   epic-7: in-progress
   7-1-welcome-page-with-sign-in: done
   7-2-home-screen: done
-  7-3-visual-lift-and-top-menu-on-desktop: in-progress
+  7-3-visual-lift-and-top-menu-on-desktop: review
   epic-7-retrospective: optional
 action_items:
   - id: "epic-1-retro-item-1-chore-pr-ci-cancels-only-pr-runs-test-po"

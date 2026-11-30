@@ -125,3 +125,9 @@
 .task-chat__row .button-secondary {
   align-self: stretch;
 }
+
+/* The empty text inside the white stream, as inside a card. */
+.task-chat__stream .empty {
+  background: var(--color-surface-base);
+  box-shadow: none;
+}

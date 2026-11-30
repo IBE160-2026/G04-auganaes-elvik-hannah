@@ -69,14 +69,16 @@ function AddPage({ home }: { home: Home }) {
           <p className="auth-form__error" role="alert">
             {taskTypes.isError ? TASK_MESSAGES.typesLoadFailed : TASK_MESSAGES.loadFailed}
           </p>
-          <PrimaryButton
+          <button
+            type="button"
+            className="button-secondary"
             onClick={() => {
               if (taskTypes.isError) void taskTypes.refetch();
               if (tasks.isError) void tasks.refetch();
             }}
           >
             Prøv igjen
-          </PrimaryButton>
+          </button>
         </>
       ) : (
         <p className="task-setup__note">Henter forslag …</p>

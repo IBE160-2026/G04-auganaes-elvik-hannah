@@ -746,6 +746,21 @@ describe('Task filter (Story 7.3)', () => {
     expect(screen.queryByText(TASK_MESSAGES.nothingDueHousehold)).not.toBeInTheDocument();
   });
 
+  it('keeps the message of a refused tick while the filter hides its card', async () => {
+    fakeApi({
+      ...signedInWith(),
+      [`POST ${completionPath(OLAS_HOME, GULV_TASK)}`]: () => json(409, { detail: 'x' }),
+    });
+    await shownList();
+
+    await userEvent.click(screen.getByRole('checkbox', { name: `Merk «${GULV_TASK.name}» som fullført` }));
+    const refused = await screen.findByText(TASK_MESSAGES.completeFailed(GULV_TASK.name));
+    await userEvent.click(choice('Må'));
+    expect(refused).not.toBeVisible();
+    await userEvent.click(choice('Bør'));
+    expect(screen.getByText(TASK_MESSAGES.completeFailed(GULV_TASK.name))).toBeVisible();
+  });
+
   it('keeps the choice across «Oppdater»', async () => {
     serve(MIXED);
     await shownList();

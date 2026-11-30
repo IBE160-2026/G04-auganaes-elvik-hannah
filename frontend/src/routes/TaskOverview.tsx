@@ -209,7 +209,7 @@ function TaskListBody({ home, tasks, views, filter }: TaskListBodyProps) {
   if (views?.length === 0) {
     // Every Task archived: setup has run, so setup is not offered again (has_tasks).
     return (
-      <div className="empty task-overview__empty--actions">
+      <div className="empty task-overview__no-tasks">
         <p>{home.can_adjust_tasks ? TASK_MESSAGES.noTasks : TASK_MESSAGES.tenantNoTasks}</p>
         {home.can_adjust_tasks && (
           <Link to={addTaskPath(home)} className="text-link">
@@ -223,8 +223,9 @@ function TaskListBody({ home, tasks, views, filter }: TaskListBodyProps) {
     // A card ticked a moment ago is done, whatever its old due state. Judged on every Task, so
     // the filter never claims that nothing is due while it hides one that is.
     const nothingDue = views.every((task) => task.pending || task.due_status === 'later');
-    // Hides only: the server's order is kept (Må first, FR-6).
-    const shown = filter === 'all' ? views : views.filter((task) => task.classification === filter);
+    // Hides only: the server's order is kept (Må first, FR-6). A hidden card stays mounted, so
+    // the message of a refused tick is still there when it shows again.
+    const hides = (task: TaskView) => filter !== 'all' && task.classification !== filter;
     return (
       <>
         {nothingDue && (
@@ -232,17 +233,16 @@ function TaskListBody({ home, tasks, views, filter }: TaskListBodyProps) {
             {home.role === 'landlord' ? TASK_MESSAGES.nothingDueLandlord : TASK_MESSAGES.nothingDueHousehold}
           </p>
         )}
-        {filter !== 'all' && shown.length === 0 ? (
+        {filter !== 'all' && views.every(hides) && (
           <p className="empty">{TASK_MESSAGES.noneOfClass(CLASSIFICATION_LABELS[filter])}</p>
-        ) : (
-          <ul className="task-overview__list">
-            {shown.map((task) => (
-              <li key={task.id}>
-                <TaskCard home={home} task={task} />
-              </li>
-            ))}
-          </ul>
         )}
+        <ul className="task-overview__list">
+          {views.map((task) => (
+            <li key={task.id} hidden={hides(task)}>
+              <TaskCard home={home} task={task} />
+            </li>
+          ))}
+        </ul>
       </>
     );
   }

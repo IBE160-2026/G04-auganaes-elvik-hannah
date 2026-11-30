@@ -7,8 +7,9 @@
 }
 
 /* Story 1.8: «Du har forlatt «X».» */
+/* Takes no room while empty, but stays a live region (display: none would not). */
 .task-setup__notice:empty {
-  display: none;
+  position: absolute;
 }
 
 .task-setup__notice {

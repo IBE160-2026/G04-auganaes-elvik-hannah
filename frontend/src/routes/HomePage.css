@@ -6,7 +6,6 @@
   gap: var(--space-4);
 }
 
-.home-screen__header,
 .home-screen__main,
 .home-screen__side,
 .home-screen__next,
@@ -15,10 +14,6 @@
   flex-direction: column;
   gap: var(--space-3);
   min-width: 0;
-}
-
-.home-screen__header {
-  gap: var(--space-1);
 }
 
 @media (min-width: 64em) {
@@ -134,7 +129,8 @@
 }
 
 .home-screen__rental-name {
-  flex: 1;
+  /* A basis, so on a narrow row the status wraps before the name is squeezed. */
+  flex: 1 1 calc(var(--space-7) * 2);
   /* Not «anywhere» (the page default): the name keeps its words and the status wraps instead. */
   overflow-wrap: break-word;
   /* A single very long word still breaks rather than overflow the row. */

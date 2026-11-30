@@ -21,7 +21,7 @@ describe('shared page looks', () => {
   const headings = sources('.tsx')
     .filter(([name]) => !OWN_HEADING.includes(name))
     .flatMap(([name, source]) =>
-      [...source.matchAll(/<h([12])\b[^>]*?(?<!=)>/gs)].map((m) => ({ name, level: m[1], tag: m[0] })),
+      [...source.matchAll(/<h([12])\b(?:=>|[^>])*>/g)].map((m) => ({ name, level: m[1], tag: m[0] })),
     );
 
   it('gives every h1 the shared title class', () => {
@@ -42,9 +42,14 @@ describe('shared page looks', () => {
   it('draws no page title or subtitle outside pages.css', () => {
     const css = sources('.css').filter(([name]) => !OWN_HEADING.includes(name));
     expect(css.length).toBeGreaterThan(15);
-    const own = css.filter(([, source]) => /font-size: var\(--font-size-(display|title)\)/.test(source));
+    // The selector of every rule that uses a heading size.
+    const own = css.flatMap(([name, source]) =>
+      [...source.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{[^{}]*var\(--font-size-(?:display|title)\)/g)].map(
+        (m) => `${name} ${m[1].trim()}`,
+      ),
+    );
     // The header wordmark and the home screen's three numbers are not headings.
-    expect(own.map(([name]) => name).sort()).toEqual(['AppShell.css', 'HomePage.css']);
+    expect(own.sort()).toEqual(['AppShell.css .app-shell__brand', 'HomePage.css .home-screen__number']);
   });
 
   it('is loaded before the pages, so a page may add to a shared class', () => {

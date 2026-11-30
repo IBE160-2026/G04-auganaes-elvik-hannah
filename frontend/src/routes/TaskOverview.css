@@ -52,7 +52,7 @@
 }
 
 /* Story 2.6: the text and the «Legg til oppgave» link of an empty list. */
-.task-overview__empty--actions {
+.task-overview__no-tasks {
   display: flex;
   flex-direction: column;
   align-items: flex-start;

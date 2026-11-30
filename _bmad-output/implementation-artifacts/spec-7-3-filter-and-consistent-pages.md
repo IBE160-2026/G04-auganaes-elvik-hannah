@@ -2,7 +2,7 @@
 title: 'Story 7.3 part B: Task filter and consistent pages (FR-6, FR-21)'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'c7533fd5ef66d75f0eb4ce74691c09db5d481b05'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -81,15 +81,17 @@ context:
 - Cards: content blocks (Settings sections, invite, Task Detail form and facts, photo sections, admin sections, Add Task form, invite page) and list rows (Members). Sections that are lists of cards stay plain, as do Create Home and Task Setup, whose choices are already bordered cards.
 - Also fixed: the stale «Bildebevis» text, the unstyled retry and back link on the guide page, and the empty notice line that added space on top of Create Home and Task Setup.
 - Task Overview tests find the Home by the line under «Oppgaver» (`test-utils/overview.ts`).
+- After the review: 694 tests (two timed out once under load and passed on rerun), lint and build green.
 - Verified 2026-11-30: 694 tests, lint and build green; headless Chrome against the local backend as the four seed users at 320, 390 and 1280px: no horizontal scrolling, no exceptions.
 
 What each new test guards:
 
 - «starts on Alle»: `useState('all')` and `aria-pressed` and the group name in `TaskFilter`.
-- «only hides»: the `.filter` in `TaskListBody` (a sort or an inverted condition fails it).
-- «no Bør tasks»: the `filter !== 'all' && shown.length === 0` branch.
+- «only hides»: `hides` in `TaskListBody` (a sort or an inverted condition fails it).
+- «no Bør tasks»: the `views.every(hides)` line.
+- «refused tick»: `hidden={hides(task)}` (unmounting the card would lose the message).
 - «nothing due»: `views.every`, not `shown.every`.
-- «across Oppdater»: the state living in `TaskSection`, above the list.
+- «across Oppdater»: the choice surviving a refetch (nothing resets it).
 - «not saved»: no storage or URL write; state is lost with the page.
 - «is not shown»: `!!views?.length`.
 - `pages.test.ts`: the class on each heading, no own title sizes in page CSS, and the import order in `main.tsx`.
@@ -97,6 +99,25 @@ What each new test guards:
 ## Spec Change Log
 
 ## Review Triage Log
+
+| Finding (layer) | Verdict | Evidence / action |
+|---|---|---|
+| Four «Prøv igjen» after a failed load still filled primary buttons (Blind, Edge, Verification Gap) | medium | True. Patched to `button-secondary`. |
+| A refused tick loses its message when the filter hides the card (Edge, Verification Gap) | medium | True: the mutation lives in the card. Cards are now hidden, not unmounted; test added. |
+| `InvitePage.css` empty but imported (all three) | low | True. Deleted. |
+| `:empty { display: none }` on two notice live regions (Blind, Edge, Verification Gap) | low | True of the two rules added here. Replaced by `position: absolute`. The same older pattern on HomePage and Task Overview is left. |
+| Heading guard misses `Heading` in the guide and tags with arrow functions; whole files exempt (Blind, Edge, Verification Gap) | low | True. Regex fixed, selectors asserted, guide classes asserted. |
+| Level-1 guide subheading keeps its small label look (Verification Gap) | low, rejected | Intended: a label inside the card, as before. |
+| Tab order text in `docs/prov-appen.md` stale (Blind, Verification Gap) | low | True. Patched. |
+| Leave button lost its separator line; classless wrapper (Blind, Edge) | low | Separator rejected: the invite card above separates. Wrapper removed. |
+| `noOverdue` and `noMust` lines not boxed (Edge, Verification Gap) | low, rejected | They are lines inside a block, not an empty list. |
+| No spoken feedback when the filter changes (Blind) | low, rejected | `aria-pressed` says the choice; a live region adds state. |
+| Two boxes when «Bør» hides all and nothing is due (Blind) | low, rejected | Both true; avoiding it adds a branch. |
+| «Across Oppdater» does not pin where the state lives; Home change untested (Blind) | low, rejected | Behaviour is what matters; leaving a Home's page unmounts it. |
+| `findOverview` waits where a sync check stood (Blind) | low, rejected | The following assertions still check the page. |
+| PRD-drift: «nothing due» basis, pages without cards, Story 7.3 without FR-6, EXPERIENCE.md (Blind) | low | True. Patched epics and EXPERIENCE.md. |
+| Comment, duplicate rule, old modifier name, chat rule in `pages.css` (Blind) | low | True. Patched. |
+| Rental name broken mid-word at 320px (own browser check, from Story 7.2) | low | Seen on a screenshot. Name got a flex basis. |
 
 ## Design Notes
 

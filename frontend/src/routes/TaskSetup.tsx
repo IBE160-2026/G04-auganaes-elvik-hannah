@@ -66,7 +66,9 @@ function SetupPage({ home }: { home: Home }) {
           <p className="auth-form__error" role="alert">
             {TASK_MESSAGES.typesLoadFailed}
           </p>
-          <PrimaryButton onClick={() => void taskTypes.refetch()}>Prøv igjen</PrimaryButton>
+          <button type="button" className="button-secondary" onClick={() => void taskTypes.refetch()}>
+            Prøv igjen
+          </button>
         </>
       ) : (
         // No role="status": the Homes loading above already uses it.

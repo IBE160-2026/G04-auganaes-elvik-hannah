@@ -183,24 +183,22 @@ function LeaveControl({ home }: { home: Home }) {
   const leave = useLeaveHome(home);
 
   return (
-    <div>
-      <ConfirmAction
-        label="Forlat hjemmet"
-        explanation={`Du mister tilgangen til «${home.name}». Oppgavene du har gjort, blir stående.`}
-        confirmLabel="Ja, forlat hjemmet"
-        onConfirm={(close) =>
-          leave.mutate(undefined, {
-            // Refused: fold the confirmation; the refetch then sends the user away.
-            onError: (error) => {
-              if (error instanceof ApiError && error.status === 403) close();
-            },
-          })
-        }
-        onCancel={() => leave.reset()}
-        pending={leave.isPending}
-        error={inlineError(leave.error, MEMBER_MESSAGES.leaveFailed)}
-      />
-    </div>
+    <ConfirmAction
+      label="Forlat hjemmet"
+      explanation={`Du mister tilgangen til «${home.name}». Oppgavene du har gjort, blir stående.`}
+      confirmLabel="Ja, forlat hjemmet"
+      onConfirm={(close) =>
+        leave.mutate(undefined, {
+          // Refused: fold the confirmation; the refetch then sends the user away.
+          onError: (error) => {
+            if (error instanceof ApiError && error.status === 403) close();
+          },
+        })
+      }
+      onCancel={() => leave.reset()}
+      pending={leave.isPending}
+      error={inlineError(leave.error, MEMBER_MESSAGES.leaveFailed)}
+    />
   );
 }
 
