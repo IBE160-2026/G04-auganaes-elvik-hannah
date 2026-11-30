@@ -98,7 +98,7 @@ def test_each_member_gets_one_push_per_device_naming_all_their_tasks(session: Se
     assert messages["anders-mobil"] == messages["anders-pc"]
     assert messages["anders-mobil"].title == "2 oppgaver venter"
     assert messages["anders-mobil"].body == "Vaske bad, Støvsuge."
-    assert messages["anders-mobil"].url == "/"
+    assert messages["anders-mobil"].url == f"/hjem/{home_id}"
 
 
 def test_one_task_opens_its_detail_page_and_says_when_it_was_due(session: Session) -> None:
@@ -347,7 +347,10 @@ def test_a_member_of_two_homes_gets_one_push_covering_both_and_the_overview_link
     run(session, sender)
 
     message = sent_to(sender)["a"]
-    assert (message.title, message.url) == ("2 oppgaver venter", "/")
+    # The Task Overview of the first named task's Home.
+    first_named = message.body.split(",")[0].rstrip(".")
+    expected = {"Støvsuge": first, "Vaske bad": second}[first_named]
+    assert (message.title, message.url) == ("2 oppgaver venter", f"/hjem/{expected}")
 
 
 def test_the_cron_in_vercel_json_calls_a_route_that_exists_on_the_schedule_in_the_story(
@@ -573,3 +576,20 @@ def test_the_one_task_push_path_matches_a_route_in_the_frontend(session: Session
         return re.fullmatch(regex, url) is not None
 
     assert any(matches(pattern, sent) for pattern in patterns), sent
+
+
+def test_the_several_tasks_push_path_matches_the_task_overview_route(session: Session) -> None:
+    import re
+    from pathlib import Path
+
+    app_tsx = Path(__file__).resolve().parents[2] / "frontend" / "src" / "App.tsx"
+    assert 'path="/hjem/:homeId"' in app_tsx.read_text("utf-8")
+
+    home_id, kari, anders = landlord_home(session)
+    add_task(session, home_id, kari, "Støvsuge", TODAY)
+    add_task(session, home_id, kari, "Vaske bad", TODAY)
+    device(session, anders, "a")
+    sender = MockSender()
+    run(session, sender)
+
+    assert re.fullmatch(r"/hjem/[0-9a-f-]{36}", sent_to(sender)["a"].url)

@@ -94,6 +94,21 @@ context:
 
 ## Review Triage Log
 
+| Finding (layer) | Verdict | Evidence / action |
+|---|---|---|
+| 403 on both summary and tasks refetches for ever (Edge) | high | Reproduced: the test worker aborts without the guard. Patched in `onForbidden`, with a test. |
+| Several-task push opens the home screen, FR-10 says Task Overview (Edge, Verification Gap) | medium, intent | Eirik 2026-11-30: link to the first named task's Home. Patched with tests. |
+| A Tenant who joins lands on the overview without the guide card (Edge, Verification Gap) | medium, intent | Eirik 2026-11-30: go to the home screen after joining. Patched. |
+| Ticked card moves or a third appears after a refetch (Edge, Verification Gap) | medium | The shown cards are frozen from the first tick; test with three urgent Tasks. |
+| Summary not refetched on a refused tick, or stale from a first load (Blind, Edge) | low | Patched in `useCompleteTask`. |
+| Unguarded Home filters, `is_open`, all-archived status, roles on the route (all three) | medium | Tests added. |
+| Push-note, loading, failure and name tests missing (Blind, Edge, Verification Gap) | low | Tests added; the two push-note cases restored. |
+| Landlord view without loading text; setup link names no Home (Blind) | low | Patched. |
+| Retry buttons' accessible names do not start with the visible text (Blind) | low | Patched. |
+| Stale text in PRD, epics, EXPERIENCE, guide and comments (all three) | low | Patched. |
+| Push note only looks at the shown Home (Blind, Edge) | low | Deferred. |
+| «Hjem» not in the menu yet (all three) | known | Waits for 7.3 part A; the story stays open. |
+
 ## Verification
 
 **Commands:**

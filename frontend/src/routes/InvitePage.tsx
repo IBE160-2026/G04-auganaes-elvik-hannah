@@ -5,6 +5,7 @@
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { ROLE_LABELS } from '../api/homes';
 import { ApiError } from '../api/errors';
+import { recordLastHome } from '../api/lastHome';
 import { INVITE_MESSAGES, invalidInviteMessage, validInviteToken, type InvitePreview } from '../api/invites';
 import { useAcceptInvite, useInvite } from '../api/queries';
 import { useSession } from '../api/session';
@@ -36,6 +37,7 @@ function InvalidInvite({ homeType }: { homeType: InvitePreview['home_type'] }) {
 
 function ValidTokenInvite({ token }: { token: string }) {
   const session = useSession();
+  const userId = session?.user.id;
   const invite = useInvite(token);
   const accept = useAcceptInvite(token);
   const navigate = useNavigate();
@@ -119,8 +121,12 @@ function ValidTokenInvite({ token }: { token: string }) {
 
   function join() {
     accept.mutate(undefined, {
-      // Story 2.2 (decision 12): straight to the joined Home, which then becomes the last used.
-      onSuccess: (home) => navigate(`/hjem/${home.id}`, { replace: true }),
+      // Story 7.2: to the joined Home's home screen, where a new Tenant meets the guide (FR-16).
+      // Recorded first, so "/" shows this Home (Story 2.2, decision 12: it becomes last used).
+      onSuccess: (home) => {
+        recordLastHome(userId, home.id);
+        navigate('/', { replace: true });
+      },
       // The link or the user changed meanwhile: show the server's reason, then the new state.
       onError: () => void invite.refetch(),
     });

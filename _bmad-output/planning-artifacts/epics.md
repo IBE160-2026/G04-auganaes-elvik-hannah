@@ -1715,6 +1715,8 @@ Both:
 - The onboarding guide card (UX-DR16), the push-blocked note (UX-DR31) and the notice after leaving a Home (Story 1.8) move from Task Overview to the home screen.
 - After a tick in «Neste opp», the same cards stay in place until the page is left.
 - «Ny oppgave» needs a Home that has been set up; the Landlord view names the Home above its shortcuts.
+- After joining through an invite link, the new Member lands on the home screen of that Home.
+- A notification about several tasks opens the Task Overview of the Home of the first task named.
 - The menu is Hjem, Oppgaver, Portefølje (only with a portfolio) and Innstillinger, usable at 320 px with all four. *(2026-11-29: «Hjem» is added after Story 7.3 part A, which another team member builds in parallel.)*
 - From 1024 px the home screen has two columns.
 - Loading shows placeholders, a failed load offers a retry, and a lost membership (403) behaves as elsewhere.

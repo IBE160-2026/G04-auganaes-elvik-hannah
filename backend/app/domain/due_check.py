@@ -58,7 +58,8 @@ def _due_text(due_on: date, today: date) -> str:
 
 
 def build_message(due: list[DueTask], today: date) -> PushMessage:
-    """The text a Member gets. One task opens its detail page, several open the overview."""
+    """The text a Member gets. One task opens its detail page; several open the Task Overview of
+    the first named task's Home («/» is the home screen since Story 7.2)."""
     if len(due) == 1:
         only = due[0]
         return PushMessage(
@@ -70,7 +71,12 @@ def build_message(due: list[DueTask], today: date) -> PushMessage:
     shown = [t.name for t in due[:NAMES_SHOWN]]
     rest = len(due) - len(shown)
     names = ", ".join(shown) + (f" og {rest} til" if rest else "")
-    return PushMessage(title=f"{len(due)} oppgaver venter", body=names + ".", url="/", tag=TAG)
+    return PushMessage(
+        title=f"{len(due)} oppgaver venter",
+        body=names + ".",
+        url=f"/hjem/{due[0].home_id}",
+        tag=TAG,
+    )
 
 
 def _due_by_member(session: Session, today: date) -> dict[uuid.UUID, list[DueTask]]:
