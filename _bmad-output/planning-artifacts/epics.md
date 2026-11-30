@@ -1720,7 +1720,7 @@ Both:
 - The menu is Hjem, Oppgaver, Portefølje (only with a portfolio) and Innstillinger, usable at 320 px with all four.
 - From 1024 px the home screen has two columns.
 - Loading shows placeholders, a failed load offers a retry, and a lost membership (403) behaves as elsewhere.
-- Notification links are unchanged.
+- A notification still opens a task's detail or a Task Overview, as before; the one about several tasks now names the Home in its link.
 
 Technical: one home-scoped read route with `require_role` for all Roles; the counting rules in one domain module; shortcuts follow server flags, never a role check repeated in the frontend.
 

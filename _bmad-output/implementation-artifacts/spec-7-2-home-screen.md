@@ -5,7 +5,7 @@ created: '2026-11-29'
 status: 'done'
 baseline_commit: '9bed705ca85be0457a599c49bc8778d52037777d'
 route: 'dispatch'
-review_loop_iteration: 0
+review_loop_iteration: 1
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-7-context.md'
 ---
@@ -31,6 +31,8 @@ context:
 - Counts are computed on the server (UTC day, active Tasks, current Members): `done_last_7_days` = completions dated today or the six days before. The status uses the Portfolio's rule from one shared function.
 - Loading shows placeholders, a failed load offers «Prøv igjen», a 403 is left to the global handler, which also refetches the summary. A completion refetches the summary.
 - Decision (Eirik, 2026-11-29): a Task ticked in «Neste opp» stays there, shown as completed («Fullført i dag»), until the page is left or reloaded.
+- Decision (Eirik, 2026-11-30): a notification about several tasks opens the Task Overview of the first named task's Home. This replaces «no change to push links» below for that one link.
+- Decision (Eirik, 2026-11-30): joining through an invite link lands on the home screen of the joined Home.
 - From 1024px two columns; no horizontal scrolling at 320px. The status card is the only new colour surface and uses the welcome gradient.
 - «Hjem» is added to the menu, first, linking to `/`, only after Story 7.3 part A (Steffen) is merged; the header logo already links there.
 
@@ -76,7 +78,7 @@ context:
 - [x] `frontend/src/components/TabBar.tsx` -- «Hjem», added after part A was merged (PR #125, 2026-11-30)
 
 **Acceptance Criteria:**
-- Given a notification link, when opened, then it lands where it does today.
+- Given a notification link, when opened, then it lands on the Task Detail for one task, and on a Task Overview for several tasks or a broadcast.
 - Given keyboard use, then each card keeps checkbox and row as two focus stops and focus starts on the heading.
 
 ## Implementation Notes

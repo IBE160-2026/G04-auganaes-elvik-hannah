@@ -68,8 +68,9 @@ export function createQueryClient(): QueryClient {
     // counts) would otherwise refetch each other for ever.
     const others = (query: Query) =>
       query !== failed && !(query.state.error instanceof ApiError && query.state.error.status === 403);
-    // Not cancelled by the next 403, so the Homes answer arrives and the guards can route.
-    void client.invalidateQueries({ queryKey: ['homes'], predicate: others }, { cancelRefetch: false });
+    // A fetch already under way may predate the lost access, so it is restarted (the default).
+    // This cannot go on for ever, since each refused query is left out above.
+    void client.invalidateQueries({ queryKey: ['homes'], predicate: others });
     void client.invalidateQueries({ queryKey: ['members'], predicate: others });
     void client.invalidateQueries({ queryKey: ['tasks'], predicate: others });
     void client.invalidateQueries({ queryKey: ['summary'], predicate: others });
