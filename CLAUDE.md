@@ -37,7 +37,7 @@ Gruppa jobber på både Mac (Eirik, Hannah) og Windows (Steffen, med Git Bash).
 
 ## Status
 
-Epic 1–6 (30 stories) i `epics.md` er ferdige, med retrospektiv for hver epic. **Neste:** Epic 7 (`sprint-change-proposal-2026-11-29-uttrykk.md`): 7.1 velkomstside, 7.2 hjemskjerm, 7.3 uttrykk og meny på PC (kuttes først). Ca. to uker til levering fra 29.11; Må før Bør (FR-6) er beholdt. Rekkefølge og tiltak står i `_bmad-output/implementation-artifacts/sprint-status.yaml`, utsatt arbeid i `deferred-work.md` i samme mappe, og åpne punkter i `.logs/<bruker>/issues.md`. Historikken ligger i PR-ene, spec-ene, `.logs/` og [`docs/ki-logg/`](docs/ki-logg/README.md). Planendringer står i `_bmad-output/planning-artifacts/sprint-change-proposal-*.md`.
+Epic 1–7 (33 stories) i `epics.md` er ferdige, med retrospektiv for hver epic. Det er ingen planlagte stories igjen; leveringen er ca. to uker fra 29.11. Tiltakene står i `_bmad-output/implementation-artifacts/sprint-status.yaml`, utsatt arbeid i `deferred-work.md` i samme mappe, og åpne punkter i `.logs/<bruker>/issues.md`. Historikken ligger i PR-ene, spec-ene, `.logs/` og [`docs/ki-logg/`](docs/ki-logg/README.md). Planendringer står i `_bmad-output/planning-artifacts/sprint-change-proposal-*.md`.
 
 Hostet demo: <https://g04husly.vercel.app> (ett Vercel-prosjekt `g04husly`, eid av Eirik, med Vercel Services, Neon og privat Vercel Blob). Lokal kjøring med Docker (FR-22, AD-15) er hovedveien.
 
@@ -46,6 +46,7 @@ Hostet demo: <https://g04husly.vercel.app> (ett Vercel-prosjekt `g04husly`, eid 
 ### Regler koden bygger på
 
 - Serveren avgjør forfallsstatus; dagen er UTC-dagen via `clock.utc_today()`. Frontend leser aldri nettleserens klokke (`frontend/src/no-browser-clock.test.ts`).
+- Felles utseende (overskrift, kort, tomtilstand, sekundærknapp, lenke) ligger i `frontend/src/styles/pages.css`; sidene tegner ikke sine egne.
 - `require_role` leser `home_id` bare fra stien, og `tests/test_permissions.py` feiler for en rute med `{home_id}` uten den. En global 403-håndtering i `createQueryClient` henter hjem og medlemmer på nytt når tilgangen forsvinner.
 - Regler som bare skal stå ett sted: ett hjem man bor i (`domain/homes.lived_in_home`), portefølje fra to utleiehjem (`domain/portfolio.MIN_HOMES`).
 - KI går bare gjennom `backend/app/ai/`: 10 s frist, 20 kall per bruker per UTC-dag, og leverandøren får bare oppgavenavn, katalogtype, spørsmål og chathistorikk. Velkomstguiden sender aldri hjemmenavnet. Uten `GEMINI_API_KEY` svarer mocken; Production kaller ekte Gemini (modellen må være Gemini 3 eller nyere).

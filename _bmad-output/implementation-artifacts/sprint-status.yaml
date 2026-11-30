@@ -43,7 +43,7 @@ story_location: _bmad-output/implementation-artifacts
 #   1-9 (én regel for å opprette hjem, issue #30) kommer før 2-2; 2-6 (legge til og fjerne oppgaver, issue #31) kommer etter 2-5 (correct-course 2026-11-09).
 #   2-5 bygges og lukkes sammen med 2-4 i samme PR (spec for Story 2.4, beslutning 2, 2026-11-11); status følger 2-4.
 development_status:
-  epic-1: in-progress
+  epic-1: done
   1-1-project-scaffold-design-tokens-responsive-app-shell: done
   1-2-account-registration-login: done
   1-3-create-a-home-household-or-landlord: done
@@ -67,7 +67,7 @@ development_status:
   2-7-always-show-when-a-task-was-last-done: done
   epic-2-retrospective: done
 
-  epic-3: in-progress
+  epic-3: done
   3-1-push-notification-permission-device-registration: done
   3-2-due-overdue-push-notifications-via-due-check-job: done
   3-3-fairness-based-targeted-notification: done
@@ -75,7 +75,7 @@ development_status:
   3-5-landlord-controlled-notification-cadence: done
   epic-3-retrospective: done
 
-  epic-4: in-progress
+  epic-4: done
   4-1-landlord-requires-photo-evidence-on-eligible-must-tasks: done
   4-2-tenant-uploads-photo-evidence-with-immediate-auto-approval: done
   4-3-landlord-reviews-evidence-auto-replacing-photo-storage: done
@@ -90,10 +90,10 @@ development_status:
   epic-6: done
   6-1-landlord-portfolio-dashboard: done
   epic-6-retrospective: done
-  epic-7: in-progress
+  epic-7: done
   7-1-welcome-page-with-sign-in: done
   7-2-home-screen: done
-  7-3-visual-lift-and-top-menu-on-desktop: review
+  7-3-visual-lift-and-top-menu-on-desktop: done
   epic-7-retrospective: optional
 action_items:
   - id: "epic-1-retro-item-1-chore-pr-ci-cancels-only-pr-runs-test-po"
