@@ -2,7 +2,7 @@
 title: 'Story 7.2: Home screen (FR-27)'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 baseline_commit: '9bed705ca85be0457a599c49bc8778d52037777d'
 route: 'dispatch'
 review_loop_iteration: 0
