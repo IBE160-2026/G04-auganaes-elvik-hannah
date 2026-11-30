@@ -84,6 +84,16 @@ describe('"/" before the home screen', () => {
 });
 
 describe('Home screen, Household Member and Tenant', () => {
+  it('has «Hjem» first in the menu, marked as the current page', async () => {
+    fakeApi(signedInWith());
+    renderAt('/');
+
+    await greeting();
+    const [first, second] = within(screen.getByRole('navigation', { name: 'Hovedmeny' })).getAllByRole('link');
+    expect([first.textContent, first.getAttribute('href'), first.getAttribute('aria-current')]).toEqual(['Hjem', '/', 'page']);
+    expect(second).not.toHaveAttribute('aria-current');
+  });
+
   it('greets, names the Home, counts, and records nothing', async () => {
     fakeApi(signedInWith());
     renderAt('/');

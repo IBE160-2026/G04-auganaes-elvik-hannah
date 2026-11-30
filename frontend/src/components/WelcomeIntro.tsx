@@ -2,6 +2,7 @@
 // sign-in page (it owns the h1 and the three points); «short» keeps the register form close.
 // The icons are decoration, since each stands beside its own text.
 import type { ReactNode } from 'react';
+import { Icon } from './Icon';
 import './WelcomeIntro.css';
 
 const TITLE = 'Velkommen til Husly';
@@ -42,18 +43,7 @@ export function WelcomeIntro({ variant }: { variant: 'full' | 'short' }) {
           {POINTS.map((point) => (
             <li key={point.title} className="welcome-intro__point">
               <span className="welcome-intro__icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  {point.icon}
-                </svg>
+                <Icon>{point.icon}</Icon>
               </span>
               <div>
                 <strong className="welcome-intro__point-title">{point.title}</strong>

@@ -164,7 +164,7 @@ No starter/greenfield template tool is specified by Architecture — it instead 
 **Design tokens**
 UX-DR1: Implement DESIGN.md's color tokens (primary `#6E62CC`, secondary `#B67F98`, accent `#5B96B1`, surface-base, surface-raised, ink-primary, ink-secondary, success, warning, danger, must-badge, should-badge, focus-ring) as CSS custom properties generated from DESIGN.md's frontmatter — no component may hardcode a hex value (AD-13).
 UX-DR2: Implement the typography tokens (`display` 1.5rem/700, `title` 1.125rem/700, `body` 0.9375rem/500, `meta` 0.78125rem/500, `badge` 0.625rem/700 uppercase-tracked) in `rem` units against a 16px root, using the system font stack (`-apple-system`/`BlinkMacSystemFont`/Segoe UI/Roboto) — no custom webfont, no fixed-px type scale.
-UX-DR3: Implement the spacing scale (4/8/12/16/24/32/48px) and rounded-corner tokens (`sm` 8px / `md` 14px / `lg` 20px / `full` pill) as shared tokens; reserve the pill shape for badges, status tags, and primary buttons only.
+UX-DR3: Implement the spacing scale (4/8/12/16/24/32/48px) and rounded-corner tokens (`sm` 8px / `md` 14px / `lg` 20px / `full` pill) as shared tokens; reserve the pill shape for badges, status tags, primary buttons, the Task filter and the highlighted entry in the desktop menu only. *Revised 2026-11-29: the last two roles were added (Epic 7).*
 
 **Reusable components (behavioral specs, names match DESIGN.md verbatim)**
 UX-DR4: Primary button — pill shape, one dominant action per screen; default/pressed (8% darker overlay)/disabled (`ink-secondary` background)/in-flight ("Sender…" text swap, never a spinner alone) states; disabled state carries an accessible reason via `aria-describedby` when the disable condition is non-obvious.
@@ -344,7 +344,7 @@ So that I can trust and use it comfortably regardless of phone/tablet/desktop.
 
 **Given** the app's type scale
 **When** any text renders
-**Then** sizes are specified in `rem` against a 16px root using the system font stack (`-apple-system`/`BlinkMacSystemFont`/Segoe UI/Roboto) — no custom webfont, no fixed-px sizing (UX-DR2), and the `{rounded.full}` pill shape is reserved for badges, status tags, and primary buttons only (UX-DR3)
+**Then** sizes are specified in `rem` against a 16px root using the system font stack (`-apple-system`/`BlinkMacSystemFont`/Segoe UI/Roboto) — no custom webfont, no fixed-px sizing (UX-DR2), and the `{rounded.full}` pill shape is reserved for badges, status tags, primary buttons, the Task filter and the highlighted entry in the desktop menu only (UX-DR3; the last two *revised 2026-11-29*)
 
 **Given** the global stylesheet
 **When** `prefers-reduced-motion: reduce` is set
@@ -1717,7 +1717,7 @@ Both:
 - «Ny oppgave» needs a Home that has been set up; the Landlord view names the Home above its shortcuts.
 - After joining through an invite link, the new Member lands on the home screen of that Home.
 - A notification about several tasks opens the Task Overview of the Home of the first task named.
-- The menu is Hjem, Oppgaver, Portefølje (only with a portfolio) and Innstillinger, usable at 320 px with all four. *(2026-11-29: «Hjem» is added after Story 7.3 part A, which another team member builds in parallel.)*
+- The menu is Hjem, Oppgaver, Portefølje (only with a portfolio) and Innstillinger, usable at 320 px with all four.
 - From 1024 px the home screen has two columns.
 - Loading shows placeholders, a failed load offers a retry, and a lost membership (403) behaves as elsewhere.
 - Notification links are unchanged.
@@ -1732,9 +1732,11 @@ As a Member,
 I want a tidy and consistent look,
 So that the app is pleasant to use.
 
-- The header has a house logo, and the menu has icons with text below.
+- The header has a house logo, and the menu has icons with text: below the icon under 1024 px, beside it from 1024 px.
 - From 1024 px the menu is at the top; below that at the bottom.
 - Task Overview has the filter «Alle / Må / Bør». It only hides Tasks, the order is unchanged, and the choice is not saved.
 - Cards, headings, spacing and empty states are alike on all pages.
 - Focus ring, 44 px tap targets and 320 px without horizontal scrolling hold as before.
 - Icons are inline SVG without new libraries and hidden from screen readers, since text stands beside them.
+
+*Note 2026-11-29:* part A (house logo, menu icons, top menu on desktop and the form card on sign-in and registration) is built separately. The filter and consistent cards, headings, spacing and empty states remain.

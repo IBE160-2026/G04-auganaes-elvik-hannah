@@ -1,6 +1,7 @@
 // Story 7.2: a shortcut tile on the home screen. The icon is decoration beside the label.
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { Icon } from './Icon';
 
 const ICONS = {
   tasks: <path d="M9 6h11M9 12h11M9 18h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2" />,
@@ -28,19 +29,7 @@ export function Shortcut({ to, icon, label, detail }: Props) {
   return (
     <li>
       <Link to={to} className="home-screen__tile">
-        <svg
-          className="home-screen__tile-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.9"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          focusable="false"
-        >
-          {ICONS[icon]}
-        </svg>
+        <Icon>{ICONS[icon]}</Icon>
         <span className="home-screen__tile-label">{label}</span>
         {detail && <span className="home-screen__tile-detail">{detail}</span>}
       </Link>

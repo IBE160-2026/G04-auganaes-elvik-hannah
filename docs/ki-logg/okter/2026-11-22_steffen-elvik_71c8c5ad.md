@@ -1,9 +1,9 @@
 # KI-økt 2026-11-22 – Steffen Elvik
 
 - **Økt-ID:** `71c8c5ad-80d4-4ca2-b33b-65f5dc7d86ca`
-- **Tidsrom:** 2026-11-22 11:56 – 2026-11-22 12:36
+- **Tidsrom:** 2026-11-22 11:56 – 2026-11-22 12:45
 - **Verktøy:** Claude Code
-- **Antall prompts:** 13
+- **Antall prompts:** 16
 
 Generert automatisk av `scripts/ki-logg/eksporter_okter.py`. Promptene er gjengitt ordrett;
 personlige stier og e-postadresser er fjernet. Sammendrag av økta står i `docs/ki-logg/README.md`.
@@ -16,6 +16,11 @@ personlige stier og e-postadresser er fjernet. Sammendrag av økta står i `docs
 - `6d66720` 2026-11-22 12:04 (Eirik) KI-logg: oppdatert eksport av økten 22.11 (43c5499e)
 - `1d06201` 2026-11-22 12:21 (Eirik) README: iPhone-varsler krever åpning fra Hjem-skjerm-ikonet
 - `6213e8f` 2026-11-22 12:24 (Steffen Elvik) Seed: skriv utf-8 til konsollen så æøå vises riktig på Windows (#103)
+- `614bfd5` 2026-11-22 12:34 (Eirik) KI-logg: linje for økten 22.11 om B1 og iPhone-varsler, og eksport av økten
+- `19f6c08` 2026-11-22 12:34 (Eirik) Logg: b1-push-og-readme-iphone
+- `1ce852f` 2026-11-22 12:37 (EirikAuganaes) Merge pull request #104 from IBE160-2026/docs/readme-iphone-varsler
+- `2f79a86` 2026-11-22 12:43 (Steffen Elvik) KI-logg: linje for Windows-testen 22.11 og eksport av øktene
+- `5aea3b2` 2026-11-22 12:43 (Steffen Elvik) Logg: windows-test-issue-14
 
 ## Logg
 
@@ -70,4 +75,16 @@ personlige stier og e-postadresser er fjernet. Sammendrag av økta står i `docs
 ### 13. Prompt · 2026-11-22 12:36
 
 > ja, kommenter og lukk issue #14
+
+### 14. Prompt · 2026-11-22 12:42
+
+> eirik er ferdig for i dag, kan du sjekke hva som er gjort også kan du skrive logg etterpå
+
+### 15. Prompt · 2026-11-22 12:44
+
+> ja, push loggene til main
+
+### 16. Prompt · 2026-11-22 12:45
+
+> takk, det var alt for i dag
 

@@ -129,6 +129,7 @@ describe('Task Overview', () => {
       overdue,
       box('Vask stekeovnen'),
       soon,
+      within(nav).getByRole('link', { name: 'Hjem' }),
       within(nav).getByRole('link', { name: 'Oppgaver' }),
       within(nav).getByRole('link', { name: 'Innstillinger' }),
     ];

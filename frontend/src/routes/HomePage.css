@@ -24,7 +24,7 @@
 @media (min-width: 64em) {
   .app-shell:has(.home-screen) .app-shell__header-inner,
   .app-shell__main:has(.home-screen) {
-    max-width: calc(var(--layout-max-width) * 1.6);
+    max-width: var(--layout-wide-max-width);
   }
 
   .home-screen {
@@ -130,7 +130,7 @@
   gap: var(--space-1);
 }
 
-.home-screen__tile-icon {
+.home-screen__tile svg {
   width: var(--space-5);
   height: var(--space-5);
   color: var(--color-primary);

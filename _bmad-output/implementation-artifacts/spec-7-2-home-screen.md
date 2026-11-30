@@ -73,7 +73,7 @@ context:
 - [x] `frontend/src/routes/TaskOverview.tsx` -- remove the moved card and note
 - [x] `frontend/src/routes/HomePage.test.tsx` and affected tests -- both views, shortcuts by flag, moved items, matrix rows
 - [x] `README.md`, `docs/prov-appen.md` -- what `/` shows now
-- [ ] `frontend/src/components/TabBar.tsx` -- «Hjem», after part A is on main (waiting on Steffen, 2026-11-29)
+- [x] `frontend/src/components/TabBar.tsx` -- «Hjem», added after part A was merged (PR #125, 2026-11-30)
 
 **Acceptance Criteria:**
 - Given a notification link, when opened, then it lands where it does today.
@@ -107,7 +107,7 @@ context:
 | Retry buttons' accessible names do not start with the visible text (Blind) | low | Patched. |
 | Stale text in PRD, epics, EXPERIENCE, guide and comments (all three) | low | Patched. |
 | Push note only looks at the shown Home (Blind, Edge) | low | Deferred. |
-| «Hjem» not in the menu yet (all three) | known | Waits for 7.3 part A; the story stays open. |
+| «Hjem» not in the menu yet (all three) | known | Added after 7.3 part A was merged (PR #125). |
 
 ## Verification
 
