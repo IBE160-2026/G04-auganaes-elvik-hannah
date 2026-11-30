@@ -16,7 +16,7 @@ Fullføre resten av Story 7.3 (issue #124), prøve hele appen, oppdatere status,
 - Rettet underveis: utdatert tekst om bildebevis, knapp og lenke uten stil på velkomstguiden, hjemnavn delt midt i ordet på 320 px.
 - 694 frontend-tester og 1060 backend-tester grønne (88 Postgres-tester hoppet over lokalt). Hodeløs Chrome som Mari, Jonas, Kari og Anders ved 320, 390 og 1280 px. Skjermbilder i `~/Downloads/husly-skjermbilder-2026-11-30/`.
 - Retrospektiv: akseptert med åpne punkter, tiltak E1–E3. Story 7.2 og 7.3 og Epic 7 satt til done; Epic 1, 3 og 4 sto fortsatt som in-progress og er rettet.
-- 18 gamle punkter i `issues.md` lukket med begrunnelse.
+- 23 gamle punkter i `issues.md` lukket med begrunnelse. Seks av dem er Neon-grener som ikke er sjekket, bare samlet i Neon-punktet fra 22.11.
 - Lokal database har fortsatt testhjemmet «Parkveien 3» for Kari. Ingenting i Vercel eller Neon er endret.
 
 ### Åpne punkter
