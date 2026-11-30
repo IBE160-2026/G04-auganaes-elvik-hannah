@@ -150,3 +150,4 @@
 - [ ] 2026-11-29 [refleksjonsrapport-utkast](968-2026-11-29-13-57-07-refleksjonsrapport-utkast.md) — Refleksjonsrapporten: utkast i `~/Downloads/refleksjonsrapport-G04-utkast.md`; gjenstår merkede avsnitt, 7.4 individuelt, Hannah, frist, innleveringsmåte og regler for KI-bruk i rapporten
 - [ ] 2026-11-29 [correct-course-uttrykk](967-2026-11-29-14-18-12-correct-course-uttrykk-og-hjemskjerm.md) — Epic 7: bygg 7.1 velkomstside, 7.2 hjemskjerm, 7.3 uttrykk og meny (kuttes først), deretter test på telefon og PC, README og refleksjonsrapport; nøyaktig leveringsdato mangler
 - [ ] 2026-11-29 [story-7-1-velkomstside](966-2026-11-29-14-32-53-story-7-1-velkomstside.md) — Se over `/logg-inn` og `/registrer` på telefon og PC før eller etter merge av 7.1
+- [ ] 2026-11-30 [story-7-2-hjemskjerm](965-2026-11-30-19-34-02-story-7-2-hjemskjerm.md) — Prøv hjemskjermen og menyen på fysisk telefon etter merge; resten av 7.3 (filter, like kort og tomtilstander) gjenstår
