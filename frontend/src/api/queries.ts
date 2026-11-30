@@ -592,7 +592,7 @@ export function useCreateInvite(homeId: string) {
 
 /**
  * Like useCreateHome: the joined Home goes first into the cache before the caller navigates
- * to /hjem/<id> (Story 2.2), so the overview finds it at once and never bounces to "/".
+ * to "/" (the home screen, Story 7.2) (Story 2.2), so it is found there at once and never bounces to "/".
  */
 export function useAcceptInvite(token: string) {
   const queryClient = useQueryClient();

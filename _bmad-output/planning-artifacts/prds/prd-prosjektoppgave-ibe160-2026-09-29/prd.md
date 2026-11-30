@@ -42,6 +42,7 @@ Each change after the first final version, with the proposal that explains it. R
 | 2026-11-29 | Story 7.1 built: FR-26 says registration shows the heading text and explanation without the three points | `spec-7-1-welcome-page-with-sign-in.md` |
 | 2026-11-29 | Story 7.2 built: the onboarding card and push-blocked note are on the home screen (FR-10, FR-16); FR-27 says how «Neste opp» behaves after a tick, which completions count and which view shows | `spec-7-2-home-screen.md` |
 | 2026-11-30 | Story 7.2: a notification about several tasks opens the Task Overview of the first named task's Home (FR-10), since the start page is now the home screen | `spec-7-2-home-screen.md` |
+| 2026-11-30 | Note under FR-27 on how UJ-1 and UJ-2 now start on the home screen | `spec-7-2-home-screen.md` |
 
 # PRD: AI-Driven Household Task App
 
@@ -435,6 +436,8 @@ A signed-out visitor sees what Husly is and can sign in or go to registration on
 - Sign-in, error messages, focus order and invite links behave as before.
 
 #### FR-27: Home screen
+*Where UJ-1 and UJ-2 say the user opens the app to the task list or the dashboard, they now open to this screen and go one step further (2026-11-30).*
+
 A signed-in Member lands on an overview of what needs attention. Realizes UJ-1, UJ-2, UJ-4.
 
 **Consequences (testable):**

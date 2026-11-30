@@ -84,7 +84,7 @@ context:
 ## Implementation Notes
 
 - Checked in headless Chrome as Jonas, Anders and Kari at 320, 390 and 1280 px: no horizontal scrolling.
-- Tests guard: the counts tests each window edge and filter in `summary_of`; «keeps a ticked Task in place» the `ticked` set and the summary invalidation in `useCompleteTask`; «at most two» the `NEXT_UP` slice and the `later` filter; the flag tests each `can_*` condition on a shortcut.
+- Tests guard: the counts tests each window edge and filter in `summary_of`; «keeps a ticked Task in place» the summary invalidation in `useCompleteTask`; «at most two» the `NEXT_UP` slice and the `later` filter; the flag tests each `can_*` condition on a shortcut.
 
 - Implemented directly (no implementation subagent).
 - `TaskRow` moved to `components/TaskCard.tsx`; the guide card and push note moved to their own components.
@@ -95,6 +95,19 @@ context:
 ## Spec Change Log
 
 ## Review Triage Log
+
+Second pass (2026-11-30), on the changes made after the first pass:
+
+| Finding (layer) | Verdict | Evidence / action |
+|---|---|---|
+| Cards removed elsewhere leave «Ingen haster» though others are urgent (Blind, Edge) | low | Patched: the urgent ones show again. Test. |
+| A very long one-word Home name could overflow (Blind, Edge) | low | `max-width: 100%` added. |
+| Restarted Homes fetch, re-sorted cards, refused tick, tick during first load, loading text and joined Home unguarded (all three) | medium | Tests added, each naming its line: `onForbidden` default `cancelRefetch`; `frozen.flatMap`; the two summary lines in `useCompleteTask`; `!summaries[index].isError`. |
+| Stale comments on who records the last Home and on the menu (all three) | low | Patched. |
+| UJ-1, UJ-2, Story 5.3 and the push text in EXPERIENCE are stale (Blind, Verification Gap) | low | Notes added; Revision log row. |
+| A failed Homes refetch after a 403 leaves the lost Home on screen (Edge) | low | Pre-existing behaviour; a later focus or navigation retries. Not changed. |
+| A rental with failed numbers shows only its name (Blind) | low, rejected | The message and retry below cover it. |
+
 
 | Finding (layer) | Verdict | Evidence / action |
 |---|---|---|

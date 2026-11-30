@@ -1,6 +1,6 @@
 // Story 7.2 (FR-27): "/" is the home screen of the Home that pickHome chooses (the most recently
 // used on this device, else the one the user lives in, else the first). Story 1.3: without a Home
-// it still sends the user to Create Home. Opening "/" records nothing; the Task Overview does.
+// it still sends the user to Create Home. Opening "/" records nothing; the Task Overview does, and so does joining by invite link.
 // A Household Member or Tenant sees the counts, «Neste opp» and shortcuts; a Landlord sees the
 // Landlord Homes with status and shortcuts for the chosen one. The counts come from the server
 // (domain/home_summary), and the shortcuts follow the Home's server flags.
@@ -188,10 +188,10 @@ function NextUp({ home }: { home: Home }) {
 
   let body: ReactNode;
   if (views) {
-    const shown = frozen
-      ? frozen.flatMap((id) => views.filter((task) => task.id === id))
-      : views.filter((task) => task.due_status !== 'later').slice(0, NEXT_UP);
-    const freeze = () => setFrozen((old) => old ?? shown.map((task) => task.id));
+    // If every frozen card has since been removed, the urgent ones show again.
+    const kept = frozen?.flatMap((id) => views.filter((task) => task.id === id)) ?? [];
+    const shown = kept.length ? kept : views.filter((task) => task.due_status !== 'later').slice(0, NEXT_UP);
+    const freeze = () => setFrozen(kept.length ? frozen : shown.map((task) => task.id));
     body = shown.length ? (
       <ul className="home-screen__list">
         {shown.map((task) => (

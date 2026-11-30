@@ -1,6 +1,5 @@
-// Story 2.2 (decision 13, UX-DR36): the main menu, «Oppgaver» and «Innstillinger». Story 7.2:
-// «Hjem» first, linking to the home screen at "/".
-// Rendered only
+// Story 2.2 (decision 13, UX-DR36): the main menu: «Hjem» (Story 7.2, the home screen at "/"),
+// «Oppgaver», «Portefølje» when the user has one, and «Innstillinger». Rendered only
 // with a session and a loaded Homes list with at least one Home, so it is absent when signed
 // out, on sign-in/register, while the Homes load or fail, and for a user without a Home.
 // AppShell wraps SessionGate, so this reads the session and Homes itself and never assumes them.

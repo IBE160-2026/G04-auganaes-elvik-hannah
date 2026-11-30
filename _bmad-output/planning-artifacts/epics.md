@@ -1588,6 +1588,8 @@ So that I understand how the app and my obligations work without asking my Landl
 
 **Acceptance Criteria:**
 
+> **Note 2026-11-30 (Story 7.2):** where the criteria below say Task Overview, the guide card is now on the home screen.
+
 **Given** a Landlord sets up a Landlord Home's tasks
 **When** the onboarding guide is generated
 **Then** its introduction is generated once per Home and persisted — not regenerated on every view (FR-16, AD-4)

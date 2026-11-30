@@ -38,9 +38,11 @@ Three Roles read the same surfaces differently throughout, per PRD §2 Glossary:
 
 `[REVISED 2026-11-29]` The menu is «Hjem», «Oppgaver», «Portefølje» (only with a portfolio) and «Innstillinger», with an icon and text each; it is at the top from 1024px and at the bottom below that. Where this file says that the onboarding card shows on Task Overview, it now shows on Home. Mock-ups: `mockups/home-2026-11-29-phone.png` and `-desktop.png`.
 
+`[REVISED 2026-11-30]` UJ-1 and UJ-2 now start on the home screen, one step before the task list or dashboard they describe.
+
 No in-app notification inbox in v1 — PRD FR-10/FR-11/FR-12 stay push-only (confirmed with the team). Where a notification lands depends on what it is about:
 
-- The daily due/overdue notification (FR-10) covers all of a Member's due and overdue tasks. If it covers one task it deep-links to that task's Task Detail; if it covers several it opens Task Overview, where those tasks are already sorted first (Must before Should).
+- The daily due/overdue notification (FR-10) covers all of a Member's due and overdue tasks. If it covers one task it deep-links to that task's Task Detail; if it covers several it opens Task Overview, for the Home of the first named task (revised 2026-11-30), where that Home's tasks are sorted (Must before Should).
 - A fairness-targeted reminder (FR-11) is about one task and deep-links to its Task Detail.
 - A Landlord broadcast (FR-12) is free text and opens Task Overview.
 

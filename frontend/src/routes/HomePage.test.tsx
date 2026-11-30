@@ -1,7 +1,8 @@
 // Story 7.2 (FR-27): "/" is the home screen of the Home pickHome chooses. Story 1.3 (FR-3): a
 // user without a Home is sent to Create Home. The onboarding card is covered in
 // components/OnboardingGuide.test.tsx, and the leave notice in MembersPage.test.tsx.
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { focusManager } from '@tanstack/react-query';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../App';
 import { HOME_MESSAGES, type Home } from '../api/homes';
@@ -227,6 +228,105 @@ describe('Home screen, Household Member and Tenant', () => {
     expect(server.calls('GET', tasksPath(OLAS_HOME)).length).toBeLessThanOrEqual(2);
   });
 
+  const refocus = () =>
+    act(() => {
+      focusManager.setFocused(false);
+      focusManager.setFocused(true);
+    });
+
+  it('keeps the card order when a refetch re-sorts, and shows urgent Tasks again if both are removed', async () => {
+    const api = taskServer();
+    let list: Task[] | null = null;
+    fakeApi({
+      ...signedInWith(),
+      [`GET ${tasksPath(OLAS_HOME)}`]: (request) => (list ? json(200, { tasks: list }) : api.list(request)),
+      [`POST ${completionPath(OLAS_HOME, GULV)}`]: api.complete(GULV),
+    });
+    renderAt('/');
+    await userEvent.click(await screen.findByRole('checkbox', { name: `Merk «${GULV.name}» som fullført` }));
+    const labels = () => within(nextUp()).getAllByRole('checkbox').map((box) => box.getAttribute('aria-label'));
+    await within(nextUp()).findByText('Fullført i dag');
+    const before = labels();
+
+    list = [OVN, { ...GULV, due_status: 'later', days_until_due: 14 }];
+    refocus();
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(labels().map((label) => label?.includes(GULV.name))).toEqual(before.map((label) => label?.includes(GULV.name)));
+
+    const other: Task = { ...OVN, id: '00000000-0000-4000-8000-0000000000c9', name: 'Tredje' };
+    list = [other];
+    refocus();
+    expect(await within(nextUp()).findByRole('checkbox', { name: 'Merk «Tredje» som fullført' })).toBeInTheDocument();
+    focusManager.setFocused(undefined);
+  });
+
+  it('refetches the counts after a refused tick', async () => {
+    const api = taskServer();
+    const server = fakeApi({
+      ...signedInWith(),
+      [`GET ${tasksPath(OLAS_HOME)}`]: api.list,
+      [`POST ${completionPath(OLAS_HOME, GULV)}`]: api.complete(GULV, [404]),
+    });
+    renderAt('/');
+    await screen.findByRole('region', { name: SUMMARY_MESSAGES.attention });
+    await userEvent.click(await screen.findByRole('checkbox', { name: `Merk «${GULV.name}» som fullført` }));
+
+    await waitFor(() => expect(server.calls('GET', summaryPath(OLAS_HOME))).toHaveLength(2));
+  });
+
+  it('does not keep counts from a first load that a tick overtook', async () => {
+    const api = taskServer();
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    let calls = 0;
+    fakeApi({
+      ...signedInWith(),
+      [`GET ${summaryPath(OLAS_HOME)}`]: async () => {
+        calls += 1;
+        if (calls > 1) return json(200, summaryFor({ overdue_count: 0 }));
+        await gate;
+        return json(200, summaryFor({ overdue_count: 9 }));
+      },
+      [`GET ${tasksPath(OLAS_HOME)}`]: api.list,
+      [`POST ${completionPath(OLAS_HOME, GULV)}`]: api.complete(GULV),
+    });
+    renderAt('/');
+    await userEvent.click(await screen.findByRole('checkbox', { name: `Merk «${GULV.name}» som fullført` }));
+    await within(nextUp()).findByText('Fullført i dag');
+    release();
+
+    const card = await screen.findByRole('region', { name: SUMMARY_MESSAGES.attention });
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(within(card).getAllByRole('listitem')[0]).toHaveTextContent('0 forfalt');
+  });
+
+  it('restarts a Homes fetch that began before access was lost', async () => {
+    let lost = false;
+    let homesAfterLoss = 0;
+    const forbidden = () => json(403, { detail: 'x' });
+    fakeApi({
+      ...signedInWith(),
+      'GET /api/homes': async () => {
+        if (!lost) return json(200, homesResponse());
+        homesAfterLoss += 1;
+        if (homesAfterLoss > 1) return json(200, homesResponse([], ['household', 'landlord']));
+        // The first one was answered by the server before the access was gone, and arrives late.
+        await new Promise((resolve) => setTimeout(resolve, 60));
+        return json(200, homesResponse());
+      },
+      [`GET ${summaryPath(OLAS_HOME)}`]: () => (lost ? forbidden() : json(200, summaryFor())),
+      [`GET ${tasksPath(OLAS_HOME)}`]: () => (lost ? forbidden() : json(200, { tasks: OLAS_TASKS })),
+    });
+    renderAt('/');
+    await screen.findByRole('region', { name: SUMMARY_MESSAGES.attention });
+
+    lost = true;
+    refocus();
+
+    expect(await screen.findByRole('heading', { name: 'Opprett hjemmet ditt' })).toBeInTheDocument();
+    focusManager.setFocused(undefined);
+  });
+
   it('gives a Tenant a photo link instead of a checkbox on a photo Task', async () => {
     fakeApi({ ...signedInWith([OLAS_TENANCY]), [`GET ${tasksPath(OLAS_TENANCY)}`]: () => json(200, { tasks: [PHOTO] }) });
     renderAt('/');
@@ -355,6 +455,7 @@ describe('Home screen, Landlord', () => {
     renderAt('/');
 
     expect(await screen.findByRole('alert')).toHaveTextContent(SUMMARY_MESSAGES.loadFailed);
+    expect(screen.queryByText(SUMMARY_MESSAGES.loading)).toBeNull();
     fail = false;
     await userEvent.click(screen.getByRole('button', { name: 'Prøv igjen å hente tallene' }));
     expect(await screen.findByText('1 leietaker')).toBeInTheDocument();

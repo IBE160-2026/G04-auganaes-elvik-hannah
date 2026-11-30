@@ -151,6 +151,9 @@
   flex: 1;
   /* Not «anywhere» (the page default): the name keeps its words and the status wraps instead. */
   overflow-wrap: break-word;
+  /* A single very long word still breaks rather than overflow the row. */
+  max-width: 100%;
+  min-width: 0;
 }
 
 .home-screen__empty {

@@ -201,7 +201,7 @@ describe('Invite page, signed in', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Bli med i «Kollektivet»' }));
 
-    expect(await screen.findByText('Kollektivet')).toBeInTheDocument();
+    expect(await screen.findByText('Kollektivet', { selector: '.home-screen__meta' })).toBeInTheDocument();
     expect(window.location.pathname).toBe('/');
     expect(server.calls('POST', ACCEPT_PATH)).toHaveLength(1);
     // Story 1.9: the placeholder keeps the cached allowed_types until the (frozen) refetch.
@@ -227,7 +227,7 @@ describe('Invite page, signed in', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Bli med i «Kollektivet»' }));
 
-    expect(await screen.findByText('Kollektivet')).toBeInTheDocument();
+    expect(await screen.findByText('Kollektivet', { selector: '.home-screen__meta' })).toBeInTheDocument();
     expect(window.location.pathname).toBe('/');
     await waitFor(() => expect(localStorage.getItem(lastHomeKey(OLA.id))).toBe(OLAS_HOME.id));
   });
