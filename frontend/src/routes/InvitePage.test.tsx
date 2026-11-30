@@ -1,6 +1,6 @@
 // Story 1.4 (FR-2, UJ-1, UJ-2): every state of the invite page, and registering or signing in
 // through a link without losing it.
-// Story 2.2 (decision 12): joining lands on the joined Home's /hjem/<id>, which becomes last used.
+// Story 7.2: joining lands on the home screen of the joined Home, which becomes last used.
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../App';
@@ -84,7 +84,7 @@ describe('Invite page, signed out', () => {
     expect(await request.json()).toMatchObject({ email: 'jonas@example.com', invite_token: TOKEN });
 
     await userEvent.click(screen.getByRole('link', { name: 'Gå til hjemmet' }));
-    expect(await screen.findByRole('heading', { name: 'Kollektivet' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Jonas' })).toBeInTheDocument();
   });
 
   it('registers with a link that died meanwhile: the account exists, the page says the link is invalid', async () => {
@@ -156,8 +156,8 @@ describe('Invite page, signed out', () => {
     expect(await screen.findByRole('link', { name: 'Opprett konto' })).toHaveAttribute('href', '/registrer');
     await fillSignIn();
 
-    expect(await screen.findByRole('heading', { name: 'Kollektivet' })).toBeInTheDocument();
-    expect(window.location.pathname).toBe(`/hjem/${OLAS_HOME.id}`);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
   });
 
   it('falls back to the signed-out view when the session expired and refresh fails', async () => {
@@ -201,8 +201,8 @@ describe('Invite page, signed in', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Bli med i «Kollektivet»' }));
 
-    expect(await screen.findByRole('heading', { name: 'Kollektivet' })).toBeInTheDocument();
-    expect(window.location.pathname).toBe(`/hjem/${OLAS_HOME.id}`);
+    expect(await screen.findByText('Kollektivet', { selector: '.home-screen__meta' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
     expect(server.calls('POST', ACCEPT_PATH)).toHaveLength(1);
     // Story 1.9: the placeholder keeps the cached allowed_types until the (frozen) refetch.
     await userEvent.click(within(screen.getByRole('navigation', { name: 'Hovedmeny' })).getByRole('link', { name: 'Innstillinger' }));
@@ -227,8 +227,8 @@ describe('Invite page, signed in', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Bli med i «Kollektivet»' }));
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Kollektivet' })).toBeInTheDocument();
-    expect(window.location.pathname).toBe(`/hjem/${OLAS_HOME.id}`);
+    expect(await screen.findByText('Kollektivet', { selector: '.home-screen__meta' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
     await waitFor(() => expect(localStorage.getItem(lastHomeKey(OLA.id))).toBe(OLAS_HOME.id));
   });
 

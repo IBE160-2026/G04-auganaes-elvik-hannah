@@ -38,9 +38,11 @@ Three Roles read the same surfaces differently throughout, per PRD §2 Glossary:
 
 `[REVISED 2026-11-29]` The menu is «Hjem», «Oppgaver», «Portefølje» (only with a portfolio) and «Innstillinger», with an icon and text each; it is at the top from 1024px and at the bottom below that. Where this file says that the onboarding card shows on Task Overview, it now shows on Home. Mock-ups: `mockups/home-2026-11-29-phone.png` and `-desktop.png`.
 
+`[REVISED 2026-11-30]` UJ-1 and UJ-2 now start on the home screen, one step before the task list or dashboard they describe.
+
 No in-app notification inbox in v1 — PRD FR-10/FR-11/FR-12 stay push-only (confirmed with the team). Where a notification lands depends on what it is about:
 
-- The daily due/overdue notification (FR-10) covers all of a Member's due and overdue tasks. If it covers one task it deep-links to that task's Task Detail; if it covers several it opens Task Overview, where those tasks are already sorted first (Must before Should).
+- The daily due/overdue notification (FR-10) covers all of a Member's due and overdue tasks. If it covers one task it deep-links to that task's Task Detail; if it covers several it opens Task Overview, for the Home of the first named task (revised 2026-11-30), where that Home's tasks are sorted (Must before Should).
 - A fairness-targeted reminder (FR-11) is about one task and deep-links to its Task Detail.
 - A Landlord broadcast (FR-12) is free text and opens Task Overview.
 
@@ -48,7 +50,7 @@ The notification text names the tasks, e.g. "Vask bad og støvsuging forfaller i
 
 `[NOTE FOR UX]` PRD FR-18's Photo Evidence eligibility restriction (which task types may require a photo) is itself an open `[ASSUMPTION]` in the PRD — whether it's enforced via a curated system allowlist or left to Landlord judgment is undecided (PRD §Privacy Constraints). This spine's Landlord Home Admin currently exposes an unconstrained per-task toggle; if the PRD resolves toward a system allowlist, Landlord Home Admin needs a corresponding "eligible task types only" constraint added to the toggle's available options.
 
-A first-time Tenant's Task Overview visit surfaces the AI-generated onboarding guide (PRD FR-16) as a one-time dismissible card at the top of the list — not a separate surface, so it doesn't compete with the IA above, but reachable again later from Settings if dismissed.
+`[REVISED 2026-11-29]` On the home screen. A first-time Tenant's visit surfaces the AI-generated onboarding guide (PRD FR-16) as a one-time dismissible card at the top of the list — not a separate surface, so it doesn't compete with the IA above, but reachable again later from Settings if dismissed.
 
 → Composition reference: `mockups/task-overview.html`, `mockups/task-detail.html`, `mockups/portfolio-dashboard.html`. These three illustrate the Task Overview, Task Detail (including the Quick-answer popover and Photo Evidence states), and Landlord Portfolio Dashboard surfaces. Spine (this file and DESIGN.md) wins on conflict with any mock.
 
@@ -105,7 +107,7 @@ Behavioral. Visual specs live in `DESIGN.md.Components`. Names below match `DESI
 | AI cannot answer / low confidence | "?" popover, AI Chat | Says so plainly ("Usikker på svaret her — spør gjerne på nytt eller sjekk med noen andre") rather than guessing silently; the disclaimer (FR-14) is always visible regardless of confidence. |
 | Photo evidence uploaded | Task Detail | Immediate auto-approve confirmation ("Lastet opp — oppgaven er fullført") — never a "pending landlord review" state, since FR-19 is explicit that review happens after the fact, not before completion. |
 | Form submission failure (invite generation, cadence/toggle save, broadcast send) | Members & Invite, Landlord Home Admin | Inline error at the field or action, with a retry affordance — distinct from the generic offline row below, since this is a server-side rejection, not a connectivity gap. |
-| No push permission granted | Settings, and once contextually on first due task | Settings row shows current permission status plainly; if denied, Task Overview shows a single dismissible inline note (not a modal) explaining that reminders won't arrive — never a repeating nag. |
+| No push permission granted | Settings, and once contextually on first due task | Settings row shows current permission status plainly; if denied, the home screen (since 2026-11-29) shows a single dismissible inline note (not a modal) explaining that reminders won't arrive — never a repeating nag. |
 | Offline / network error | Any surface with a pending optimistic action (for example, a checkbox tap) | Local optimistic update where safe, with a quiet retry — no blocking error modal for a transient network blip. |
 | Left a Home | Members & Invite → Home | `[ADDED 2026-11-08 — Sprint Change Proposal]` After leaving, the user lands on Create Home / the invite-only state they would have as a new user, with «Du har forlatt «X».» announced via `aria-live="polite"`. |
 | No active Tasks | Task Overview | `[ADDED 2026-11-09]` Setup has run but every Task is archived: «Ingen oppgaver i hjemmet ennå.» with «Legg til oppgave» for Household Members and the Landlord, and «Utleier har ikke satt opp oppgaver ennå.» for a Tenant. Distinct from Empty task list (nothing due). Task Setup is not shown again. |

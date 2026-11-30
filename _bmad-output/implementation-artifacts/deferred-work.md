@@ -255,3 +255,7 @@ Every entry above was read against the code on 2026-11-21 and the ones that were
 - source_spec: `_bmad-output/implementation-artifacts/spec-7-3-visual-lift-and-top-menu-on-desktop.md`
   summary: The rest of Story 7.3, after Story 7.2 is merged: the Task Overview filter «Alle / Må / Bør», and cards, headings, spacing and empty states alike on all pages.
   evidence: Part A (2026-11-29) was limited to the house logo, the menu icons, the top menu on desktop and the sign-in and register card, because Story 7.2 was being built in parallel. Story 7.3 is cut first if time runs out.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-7-2-home-screen.md`
+  summary: The push-blocked note on the home screen looks only at the Home shown, so an urgent task in another Home does not raise it.
+  evidence: Blind and Edge Case Hunter on Story 7.2. The note was per Home on Task Overview too; a user with several Homes now meets it in one place.

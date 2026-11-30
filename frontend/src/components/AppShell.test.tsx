@@ -201,6 +201,7 @@ describe('Menu placement and icons', () => {
     const order = [
       screen.getByRole('link', { name: 'Hopp til hovedinnhold' }),
       screen.getByRole('link', { name: 'Husly' }),
+      screen.getByRole('link', { name: 'Hjem' }),
       screen.getByRole('link', { name: 'Oppgaver' }),
       screen.getByRole('link', { name: 'Portefølje' }),
       screen.getByRole('link', { name: 'Innstillinger' }),
@@ -242,12 +243,12 @@ describe('Menu placement and icons', () => {
     renderSignedIn();
     const nav = await findMenu();
 
-    const icons = ['Oppgaver', 'Portefølje', 'Innstillinger'].map((name) => {
+    const icons = ['Hjem', 'Oppgaver', 'Portefølje', 'Innstillinger'].map((name) => {
       const icon = within(nav).getByRole('link', { name }).querySelector('svg');
       expect(icon).toHaveAttribute('aria-hidden', 'true');
       return icon?.innerHTML;
     });
-    expect(new Set(icons).size).toBe(3);
+    expect(new Set(icons).size).toBe(4);
 
     const brand = screen.getByRole('link', { name: 'Husly' });
     expect(brand.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');

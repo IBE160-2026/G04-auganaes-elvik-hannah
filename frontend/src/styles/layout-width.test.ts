@@ -12,6 +12,7 @@ describe('wide pages', () => {
   it.each([
     ['Portfolio.css', 'portfolio'],
     ['AuthForm.css', 'auth-welcome'],
+    ['HomePage.css', 'home-screen'],
   ])('%s widens the header and main together', (file, page) => {
     const css = readFileSync(join(ROUTES_DIR, file), 'utf8');
     const rule = new RegExp(

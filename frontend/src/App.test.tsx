@@ -5,7 +5,6 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
 import { MESSAGES } from './api/auth';
-import { lastHomeKey } from './api/lastHome';
 import { OLA, OLAS_HOME, authResponse, fakeApi, homesResponse, json, resetApi } from './test-utils/fakeApi';
 
 const signedOut = { 'POST /api/auth/refresh': () => json(401, { detail: 'Økten er utløpt.' }) };
@@ -35,7 +34,7 @@ describe('App routes', () => {
     });
     renderAt('/');
 
-    expect(await screen.findByRole('heading', { name: OLAS_HOME.name })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
     expect(server.calls('POST', '/api/auth/refresh')).toHaveLength(1);
   });
 
@@ -52,11 +51,11 @@ describe('App routes', () => {
     await userEvent.type(screen.getByLabelText('Passord'), 'hemmelig1');
     await userEvent.click(screen.getByRole('button', { name: 'Logg inn' }));
 
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
-    expect(window.location.pathname).toBe(`/hjem/${OLAS_HOME.id}`);
-    // AD-7: no token in storage. The only key is the most recently used Home (Story 2.2).
-    await waitFor(() => expect(localStorage.getItem(lastHomeKey(OLA.id))).toBe(OLAS_HOME.id));
-    expect(Object.keys(localStorage)).toEqual([lastHomeKey(OLA.id)]);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
+    // AD-7: no token in storage. The home screen records no Home either (Story 7.2).
+    expect(await screen.findByText(OLAS_HOME.name)).toBeInTheDocument();
+    expect(Object.keys(localStorage)).toEqual([]);
     expect(sessionStorage.length).toBe(0);
   });
 

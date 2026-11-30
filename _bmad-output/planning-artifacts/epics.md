@@ -181,7 +181,7 @@ UX-DR13: Frequency/Must toggle — two visual/behavioral states: *editable* (Hou
 **Information architecture / navigation**
 UX-DR14: Implement the 9-surface IA with its stated role access: Sign in/Register (all); Create Home + Task Setup step reviewing/adjusting recommended Must/Should tasks (Household Member, Landlord); Task Overview, Task Detail, AI Chat (Household Member, Tenant, Landlord per-Home); Members & Invite (any Household Member, Landlord only — not Tenants); Landlord Portfolio Dashboard (Landlord, shown only when they own ≥2 Homes); Landlord Home Admin (Landlord — bulk Must/Should, Frequency, Photo Evidence requirement, notification cadence, broadcast composer); Settings/Profile (all). *Revised 2026-11-29: Home is a tenth surface and the landing page; the signed-out entry is a welcome page (Epic 7).*
 UX-DR15: On Task Detail, Household Members get the Must/Should classification and Frequency fields directly editable inline (FR-5, FR-8) with no separate admin screen; Tenants see the same fields rendered via the locked Frequency/Must toggle (UX-DR13).
-UX-DR16: A first-time Tenant's Task Overview visit surfaces the AI-generated onboarding guide (FR-16) as a one-time dismissible card at the top of the list — not a separate surface — re-reachable later from Settings if dismissed.
+UX-DR16: A first-time Tenant's Task Overview visit surfaces the AI-generated onboarding guide (FR-16) as a one-time dismissible card at the top of the list — not a separate surface — re-reachable later from Settings if dismissed. *Revised 2026-11-29 (Story 7.2): the card is on the home screen.*
 UX-DR17: No in-app notification inbox (FR-10/FR-11/FR-12 stay push-only). A daily due/overdue notification about one task deep-links to its Task Detail and one about several tasks opens Task Overview; an FR-11 nudge opens its Task Detail; an FR-12 broadcast opens Task Overview. The notification text names the tasks.
 
 **State patterns (each with its specified copy/treatment, not left generic)**
@@ -198,7 +198,7 @@ UX-DR27: AI answer pending — short inline skeleton-line loading state announce
 UX-DR28: AI cannot answer / low confidence — says so plainly ("Usikker på svaret her — spør gjerne på nytt eller sjekk med noen andre") rather than guessing silently; the FR-14 disclaimer stays visible regardless of confidence.
 UX-DR29: Photo evidence uploaded — immediate auto-approve confirmation ("Lastet opp — oppgaven er fullført"), never a "pending landlord review" state.
 UX-DR30: Form submission failure (invite generation, cadence/toggle save, broadcast send) — inline error at the field or action with a retry affordance, distinct from the offline/network-error state.
-UX-DR31: No push permission granted — Settings row shows current status plainly; if denied, Task Overview shows a single dismissible inline note (not a modal), never a repeating nag.
+UX-DR31: No push permission granted — Settings row shows current status plainly; if denied, Task Overview shows a single dismissible inline note (not a modal), never a repeating nag. *Revised 2026-11-29 (Story 7.2): the note is on the home screen, not Task Overview.*
 UX-DR32: Offline/network error on a pending optimistic action (for example, a checkbox tap) — local optimistic update where safe, with a quiet retry, no blocking error modal for a transient blip.
 
 **Interaction primitives**
@@ -1124,6 +1124,8 @@ So that I can actually receive due/overdue reminders and broadcasts.
 **When** they later reach their first due task contextually
 **Then** Task Overview shows a single dismissible inline note explaining that reminders won't arrive — never a repeating nag, never a modal
 
+> **Note 2026-11-29 (Story 7.2):** the inline note is on the home screen, not Task Overview.
+
 > **Note 2026-11-12 (team decisions, Story 3.1 spec, `spec-3-1-push-notification-permission-device-registration.md`):** Push is mocked without VAPID keys: the server hands out a fixed dev public key, so subscribing works offline and the mock sender (Story 3.2) records instead of delivering. A Member has at most 10 registered devices (the oldest is dropped), and signing out removes that device's subscription so a later user of a shared browser never gets the previous user's reminders. With permission already granted, Settings registers the device silently. Settings also shows a fourth state, «støttes ikke her» (no active service worker, or a browser without push), and asks for no permission then. «First due task» in the last AC means the Task Overview has a task that is overdue or due soon (the server's `due_status`); the note is shown once per user and device. The service worker registers only in production builds, so push can be tried with `npm run build && npm run preview` or Docker, not `npm run dev`. The acceptance criteria above are unchanged.
 
 > **Note 2026-11-13 (team decisions, Story 3.2 spec, `spec-3-2-due-overdue-push-notifications-via-due-check-job.md`):** A task counts when it is due today or earlier (not «due soon»), and every current Member of the Home, whatever the Role, is notified. The notification is claimed per task instance, Member and day before it is sent, so a failed send is not retried that day. The server sends only to known push services, removes a device the push service reports as gone, and refuses the due-check without the secret (only a local run with no push keys and no `CRON_SECRET` may run it by hand; on Vercel or with real VAPID keys an unset secret refuses every call). Unsubscribing at sign-out is a POST. The acceptance criteria below are unchanged.
@@ -1586,6 +1588,8 @@ So that I understand how the app and my obligations work without asking my Landl
 
 **Acceptance Criteria:**
 
+> **Note 2026-11-30 (Story 7.2):** where the criteria below say Task Overview, the guide card is now on the home screen.
+
 **Given** a Landlord sets up a Landlord Home's tasks
 **When** the onboarding guide is generated
 **Then** its introduction is generated once per Home and persisted — not regenerated on every view (FR-16, AD-4)
@@ -1711,10 +1715,14 @@ Landlord:
 Both:
 - Given more Homes than the one shown (other than the Landlord's list), then «Dine andre hjem» lists them.
 - The onboarding guide card (UX-DR16), the push-blocked note (UX-DR31) and the notice after leaving a Home (Story 1.8) move from Task Overview to the home screen.
+- After a tick in «Neste opp», the same cards stay in place until the page is left.
+- «Ny oppgave» needs a Home that has been set up; the Landlord view names the Home above its shortcuts.
+- After joining through an invite link, the new Member lands on the home screen of that Home.
+- A notification about several tasks opens the Task Overview of the Home of the first task named.
 - The menu is Hjem, Oppgaver, Portefølje (only with a portfolio) and Innstillinger, usable at 320 px with all four.
 - From 1024 px the home screen has two columns.
 - Loading shows placeholders, a failed load offers a retry, and a lost membership (403) behaves as elsewhere.
-- Notification links are unchanged.
+- A notification still opens a task's detail or a Task Overview, as before; the one about several tasks now names the Home in its link.
 
 Technical: one home-scoped read route with `require_role` for all Roles; the counting rules in one domain module; shortcuts follow server flags, never a role check repeated in the frontend.
 

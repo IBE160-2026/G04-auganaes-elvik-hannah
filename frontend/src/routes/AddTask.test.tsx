@@ -271,7 +271,7 @@ describe('Add Task', () => {
     fakeApi({ ...signedInWith(), 'GET /api/homes': () => json(200, homesResponse([OLAS_HOME])) });
     renderAt('/hjem/00000000-0000-4000-8000-00000000ffff/legg-til-oppgave');
 
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
   });
 
   it('has a way back to the overview', async () => {

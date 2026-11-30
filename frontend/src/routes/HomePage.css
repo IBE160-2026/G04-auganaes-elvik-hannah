@@ -1,0 +1,193 @@
+/* Story 7.2 (FR-27): the home screen. One column; two from the desktop breakpoint, with the
+   shell widened while it is shown (as the Portfolio does). */
+.home-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.home-screen__header,
+.home-screen__main,
+.home-screen__side,
+.home-screen__next,
+.home-screen__others {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.home-screen__header {
+  gap: var(--space-1);
+}
+
+@media (min-width: 64em) {
+  .app-shell:has(.home-screen) .app-shell__header-inner,
+  .app-shell__main:has(.home-screen) {
+    max-width: var(--layout-wide-max-width);
+  }
+
+  .home-screen {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+    align-items: start;
+    column-gap: var(--space-6);
+  }
+
+  .home-screen__header,
+  .home-screen__others {
+    grid-column: 1 / -1;
+  }
+}
+
+.home-screen__notice {
+  font-weight: var(--font-weight-bold);
+}
+
+.home-screen__notice:empty {
+  display: none;
+}
+
+.home-screen__title {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-display);
+}
+
+.home-screen__meta,
+.home-screen__tile-detail {
+  color: var(--color-ink-secondary);
+}
+
+.home-screen__subtitle {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+  line-height: var(--line-height-title);
+}
+
+/* The other large colour surface DESIGN.md allows; styles/contrast.test.ts guards it. */
+.home-screen__status {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--color-primary), var(--color-welcome-end));
+  color: var(--color-on-primary);
+}
+
+.home-screen__status-title {
+  font-size: var(--font-size-body);
+}
+
+.home-screen__numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-screen__number {
+  display: block;
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+}
+
+.home-screen__list,
+.home-screen__tiles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-screen__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home-screen__tile,
+.home-screen__rental,
+.home-screen__empty,
+.home-screen__skeleton {
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.home-screen__tile,
+.home-screen__rental {
+  display: flex;
+  height: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-ink-primary);
+  text-decoration: none;
+}
+
+.home-screen__tile {
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.home-screen__tile svg {
+  width: var(--space-5);
+  height: var(--space-5);
+  color: var(--color-primary);
+}
+
+.home-screen__tile-label,
+.home-screen__rental-name {
+  font-weight: var(--font-weight-bold);
+}
+
+.home-screen__rental {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.home-screen__rental-name {
+  flex: 1;
+  /* Not «anywhere» (the page default): the name keeps its words and the status wraps instead. */
+  overflow-wrap: break-word;
+  /* A single very long word still breaks rather than overflow the row. */
+  max-width: 100%;
+  min-width: 0;
+}
+
+.home-screen__empty {
+  padding: var(--space-3) var(--space-4);
+}
+
+.home-screen__skeleton {
+  height: var(--space-7);
+}
+
+.home-screen__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--tap-min);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.home-screen__failed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.home-screen__retry {
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}

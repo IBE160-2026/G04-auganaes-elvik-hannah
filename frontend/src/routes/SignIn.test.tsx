@@ -81,7 +81,7 @@ describe('Welcome page (Story 7.1)', () => {
     });
     renderAt('/logg-inn');
 
-    await vi.waitFor(() => expect(window.location.pathname).toMatch(/^\/hjem\//));
+    await vi.waitFor(() => expect(window.location.pathname).toBe('/'));
     expect(screen.queryByText('Velkommen til Husly')).not.toBeInTheDocument();
   });
 });

@@ -5,7 +5,7 @@
   gap: var(--space-4);
 }
 
-/* Story 1.8: «Du har forlatt «X».» */
+/* The one-time line after adding or removing a Task. */
 .task-overview__notice {
   font-weight: var(--font-weight-bold);
 }
@@ -104,114 +104,6 @@
   list-style: none;
 }
 
-/* Story 2.4: a card holds the checkbox and the row link to Task Detail, side by side. */
-.task-overview__card {
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow-card);
-}
-
-.task-overview__card-main {
-  display: flex;
-  align-items: stretch;
-}
-
-/* The checkbox's 44×44 tap target; the native box itself is drawn larger than the default. */
-.task-overview__check {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--tap-min);
-  min-height: var(--tap-min);
-  padding-left: var(--space-2);
-}
-
-.task-overview__check input {
-  width: var(--space-5);
-  height: var(--space-5);
-  margin: 0;
-  accent-color: var(--color-success);
-  cursor: pointer;
-}
-
-.task-overview__card--done .task-overview__check input {
-  cursor: default;
-}
-
-.task-overview__row {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-  min-height: var(--tap-min);
-  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-2);
-  border-radius: var(--radius-md);
-  color: var(--color-ink-primary);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.task-overview__row:active {
-  box-shadow: inset 0 0 0 var(--space-6) var(--overlay-pressed);
-}
-
-.task-overview__row-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.task-overview__name {
-  font-weight: var(--font-weight-bold);
-}
-
-/* Story 2.4 (UX-DR32): completed = checked box, struck-through name, success note. */
-.task-overview__card--done .task-overview__name {
-  text-decoration: line-through;
-  color: var(--color-ink-secondary);
-}
-
-.task-overview__done {
-  font-size: var(--font-size-meta);
-  line-height: var(--line-height-meta);
-  color: var(--color-success);
-  font-weight: var(--font-weight-bold);
-}
-
-/* A refused tick, under the card; hidden while empty. */
-.task-overview__card-error {
-  padding: 0 var(--space-4) var(--space-3);
-  color: var(--color-danger);
-  font-size: var(--font-size-meta);
-  line-height: var(--line-height-meta);
-}
-
-.task-overview__card-error:empty {
-  display: none;
-}
-
-.task-overview__due {
-  font-size: var(--font-size-meta);
-  line-height: var(--line-height-meta);
-  color: var(--color-ink-secondary);
-}
-
-/* UX-DR20: the words carry the meaning, the colour reinforces it. */
-.task-overview__due--due_soon {
-  color: var(--color-warning);
-  font-weight: var(--font-weight-bold);
-}
-
-.task-overview__due--overdue {
-  color: var(--color-danger);
-  font-weight: var(--font-weight-bold);
-}
-
 /* Cold load: grey cards the size of a row, pulsing unless the user prefers reduced motion. */
 .task-overview__skeleton-row {
   height: var(--space-7);
@@ -241,24 +133,4 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-/* Story 3.1: the one inline note when push is blocked. Never a modal. */
-.task-overview__push-note {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow-card);
-}
-
-/* Story 4.2: «Last opp bilde» where a Tenant's checkbox would be. */
-.task-overview__photo {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-min);
-  color: var(--color-primary);
-  font-weight: var(--font-weight-bold);
 }

@@ -635,6 +635,64 @@
         ]
       }
     },
+    "/api/homes/{home_id}/summary": {
+      "get": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "Get Summary",
+        "operationId": "get_summary_api_homes__home_id__summary_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "home_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Home Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeSummaryOut"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a Member of this Home, or no such Home",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/homes/{home_id}/notification-cadence": {
       "put": {
         "tags": [
@@ -2704,6 +2762,54 @@
           "can_view_guide"
         ],
         "title": "HomeOut"
+      },
+      "HomeSummaryOut": {
+        "properties": {
+          "overdue_count": {
+            "type": "integer",
+            "title": "Overdue Count"
+          },
+          "due_soon_count": {
+            "type": "integer",
+            "title": "Due Soon Count"
+          },
+          "done_last_7_days": {
+            "type": "integer",
+            "title": "Done Last 7 Days"
+          },
+          "task_count": {
+            "type": "integer",
+            "title": "Task Count"
+          },
+          "member_count": {
+            "type": "integer",
+            "title": "Member Count"
+          },
+          "tenant_count": {
+            "type": "integer",
+            "title": "Tenant Count"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "behind",
+              "on_track",
+              "not_set_up"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "overdue_count",
+          "due_soon_count",
+          "done_last_7_days",
+          "task_count",
+          "member_count",
+          "tenant_count",
+          "status"
+        ],
+        "title": "HomeSummaryOut"
       },
       "HomesOut": {
         "properties": {

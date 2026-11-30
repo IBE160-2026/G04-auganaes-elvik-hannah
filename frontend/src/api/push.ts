@@ -45,7 +45,7 @@ export async function readPushStatus(): Promise<PushStatus> {
   }
 }
 
-/** Sync, for the Task Overview note: only an explicit «denied» counts, never «unsupported». */
+/** Sync, for the home screen note: only an explicit «denied» counts, never «unsupported». */
 export function isPushDenied(): boolean {
   return 'Notification' in window && Notification.permission === 'denied';
 }
@@ -143,7 +143,7 @@ export function forgetNoteDismissed(userId: string): void {
   }
 }
 
-// The Task Overview note is shown until it is dismissed, once per user and device. localStorage
+// The home screen note is shown until it is dismissed, once per user and device. localStorage
 // can throw (private mode), so every access is guarded; a failure just means «not dismissed».
 const NOTE_KEY_PREFIX = 'husly.varselnotatLukket.';
 

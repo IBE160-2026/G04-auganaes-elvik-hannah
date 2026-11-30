@@ -1,4 +1,4 @@
-// Story 5.3 (FR-16, UX onboarding card): the guide card on the Task Overview, its dismissal, the
+// Story 5.3 (FR-16, UX onboarding card): the guide card, since Story 7.2 on the home screen, its dismissal, the
 // Settings link and the page, one test per matrix row.
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -27,10 +27,10 @@ const overview = (home: { id: string }) => `/hjem/${home.id}`;
 
 afterEach(resetApi);
 
-describe('The onboarding card on the Task Overview', () => {
+describe('The onboarding card on the home screen (moved from the Task Overview, Story 7.2)', () => {
   it('names the Home, shows the introduction and the Must tasks with frequencies in words', async () => {
     fakeApi(signedInWith([OLAS_TENANCY]));
-    renderAt(overview(OLAS_TENANCY));
+    renderAt('/');
     const card = await screen.findByRole('region', { name: GUIDE_MESSAGES.heading('Storgata 12') });
     expect(within(card).getByText('Her ser du hjemmets oppgaver samlet.')).toBeInTheDocument();
     const items = within(card).getAllByRole('listitem');
@@ -41,12 +41,12 @@ describe('The onboarding card on the Task Overview', () => {
     expect(within(card).getByRole('heading', { level: 3, name: GUIDE_MESSAGES.mustHeading })).toBeInTheDocument();
   });
 
-  it('sits above the task list', async () => {
+  it('sits above «Neste opp»', async () => {
     fakeApi(signedInWith([OLAS_TENANCY]));
-    renderAt(overview(OLAS_TENANCY));
+    renderAt('/');
     const card = await screen.findByRole('region', { name: GUIDE_MESSAGES.heading('Storgata 12') });
-    const tasks = await screen.findByRole('region', { name: 'Oppgaver' });
-    expect(card.compareDocumentPosition(tasks) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const next = await screen.findByRole('region', { name: 'Neste opp' });
+    expect(card.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('shows the demo marker, and no disclaimer for the fixed fallback text', async () => {
@@ -54,7 +54,7 @@ describe('The onboarding card on the Task Overview', () => {
       ...signedInWith([OLAS_TENANCY]),
       ...guideServer(OLAS_TENANCY, { source: 'demo', demo: true }),
     });
-    renderAt(overview(OLAS_TENANCY));
+    renderAt('/');
     expect(await screen.findByText(GUIDE_MESSAGES.demo)).toBeInTheDocument();
   });
 
@@ -63,27 +63,27 @@ describe('The onboarding card on the Task Overview', () => {
       ...signedInWith([OLAS_TENANCY]),
       ...guideServer(OLAS_TENANCY, { source: 'fallback', disclaimer: null }),
     });
-    renderAt(overview(OLAS_TENANCY));
+    renderAt('/');
     await screen.findByRole('region', { name: GUIDE_MESSAGES.heading('Storgata 12') });
     expect(screen.queryByText(GUIDE_DISCLAIMER)).not.toBeInTheDocument();
   });
 
   it('says plainly when the Home has no Must tasks', async () => {
     fakeApi({ ...signedInWith([OLAS_TENANCY]), ...guideServer(OLAS_TENANCY, { must_tasks: [] }) });
-    renderAt(overview(OLAS_TENANCY));
+    renderAt('/');
     expect(await screen.findByText(GUIDE_MESSAGES.noMust)).toBeInTheDocument();
   });
 
   it('is gone for a Tenant who already dismissed it', async () => {
     fakeApi({ ...signedInWith([OLAS_TENANCY]), ...guideServer(OLAS_TENANCY, { dismissed: true }) });
-    renderAt(overview(OLAS_TENANCY));
-    await screen.findByRole('region', { name: 'Oppgaver' });
+    renderAt('/');
+    await screen.findByRole('region', { name: 'Neste opp' });
     expect(screen.queryByRole('region', { name: GUIDE_MESSAGES.heading('Storgata 12') })).not.toBeInTheDocument();
   });
 
   it('«Skjul» removes the card at once and keeps it gone on a reload', async () => {
     const server = fakeApi(signedInWith([OLAS_TENANCY]));
-    const first = renderAt(overview(OLAS_TENANCY));
+    const first = renderAt('/');
     await screen.findByRole('region', { name: GUIDE_MESSAGES.heading('Storgata 12') });
     await userEvent.click(screen.getByRole('button', { name: GUIDE_MESSAGES.dismiss }));
     await waitFor(() =>
@@ -92,14 +92,14 @@ describe('The onboarding card on the Task Overview', () => {
     expect(server.calls('POST', `${guidePath(OLAS_TENANCY)}/dismiss`)).toHaveLength(1);
     // A fresh page load asks the server, which remembers.
     first.unmount();
-    renderAt(overview(OLAS_TENANCY));
-    await screen.findByRole('region', { name: 'Oppgaver' });
+    renderAt('/');
+    await screen.findByRole('region', { name: 'Neste opp' });
     expect(screen.queryByRole('region', { name: GUIDE_MESSAGES.heading('Storgata 12') })).not.toBeInTheDocument();
   });
 
   it('puts the card back with a message when the dismissal fails', async () => {
     fakeApi({ ...signedInWith([OLAS_TENANCY]), ...guideServer(OLAS_TENANCY, {}, 500) });
-    renderAt(overview(OLAS_TENANCY));
+    renderAt('/');
     await screen.findByRole('region', { name: GUIDE_MESSAGES.heading('Storgata 12') });
     await userEvent.click(screen.getByRole('button', { name: GUIDE_MESSAGES.dismiss }));
     expect(await screen.findByRole('alert')).toHaveTextContent(GUIDE_MESSAGES.dismissFailed);
@@ -109,23 +109,23 @@ describe('The onboarding card on the Task Overview', () => {
 
   it('never gets in the way of the tasks when the guide cannot be loaded', async () => {
     fakeApi({ ...signedInWith([OLAS_TENANCY]), [`GET ${guidePath(OLAS_TENANCY)}`]: () => new Response(null, { status: 500 }) });
-    renderAt(overview(OLAS_TENANCY));
-    expect(await screen.findByRole('region', { name: 'Oppgaver' })).toBeInTheDocument();
+    renderAt('/');
+    expect(await screen.findByRole('region', { name: 'Neste opp' })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: GUIDE_MESSAGES.heading('Storgata 12') })).not.toBeInTheDocument();
   });
 
   it('is not shown to the Landlord, and the Landlord does not fetch it for the card', async () => {
     const server = fakeApi(signedInWith([LANDLORD]));
-    renderAt(overview(LANDLORD));
-    await screen.findByRole('region', { name: 'Oppgaver' });
+    renderAt('/');
+    await screen.findByRole('navigation', { name: 'Snarveier for Utleiers hjem' });
     expect(screen.queryByRole('region', { name: GUIDE_MESSAGES.heading('Utleiers hjem') })).not.toBeInTheDocument();
     expect(server.calls('GET', guidePath(LANDLORD))).toHaveLength(0);
   });
 
   it('is not asked for in a Household Home', async () => {
     const server = fakeApi(signedInWith([OLAS_HOME]));
-    renderAt(overview(OLAS_HOME));
-    await screen.findByRole('region', { name: 'Oppgaver' });
+    renderAt('/');
+    await screen.findByRole('region', { name: 'Neste opp' });
     expect(server.calls('GET', guidePath(OLAS_HOME))).toHaveLength(0);
   });
 });

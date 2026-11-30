@@ -21,7 +21,7 @@ export function readLastHome(userId: string | undefined): string | null {
   }
 }
 
-/** Called by the Task Overview once its guards pass, never before. */
+/** Called by the Task Overview once its guards pass, and by the invite page after joining (Story 7.2). */
 export function recordLastHome(userId: string | undefined, homeId: string): void {
   if (!userId) return;
   try {

@@ -8,7 +8,6 @@ import userEvent from '@testing-library/user-event';
 import { App } from '../App';
 import { HOME_MESSAGES, type Home } from '../api/homes';
 import { lastHomeKey } from '../api/lastHome';
-import { PUSH_MESSAGES } from '../api/push';
 import { TASK_MESSAGES, type Task } from '../api/tasks';
 import {
   DONE_BY_YOU_TODAY,
@@ -18,7 +17,6 @@ import {
   OLAS_TENANCY,
   completionPath,
   fakeApi,
-  fakePush,
   homesResponse,
   json,
   resetApi,
@@ -66,10 +64,10 @@ describe('Task Overview', () => {
     expect(must).toHaveTextContent('Neste gang: 9. desember');
     expect(within(overdue).getByText('Bør')).toBeInTheDocument();
     const overdueText = within(overdue).getByText(/^Forfalt — frist var 8\. november/);
-    expect(overdueText).toHaveClass('task-overview__due--overdue');
+    expect(overdueText).toHaveClass('task-card__due--overdue');
     expect(within(soon).getByText('Bør')).toBeInTheDocument();
     const soonText = within(soon).getByText('Snart forfall — i morgen');
-    expect(soonText).toHaveClass('task-overview__due--due_soon');
+    expect(soonText).toHaveClass('task-card__due--due_soon');
     // Must first even though the Should rows are due earlier: the server's order, not re-sorted.
     expect([must, overdue, soon].map((row) => row.textContent?.split(/Må|Bør/)[0])).toEqual([
       'Rens sluket',
@@ -131,6 +129,7 @@ describe('Task Overview', () => {
       overdue,
       box('Vask stekeovnen'),
       soon,
+      within(nav).getByRole('link', { name: 'Hjem' }),
       within(nav).getByRole('link', { name: 'Oppgaver' }),
       within(nav).getByRole('link', { name: 'Innstillinger' }),
     ];
@@ -207,8 +206,8 @@ describe('Task Overview', () => {
     });
     renderAt(PAGE);
 
-    expect(await screen.findByRole('heading', { level: 1, name: RENTAL.name })).toBeInTheDocument();
-    expect(window.location.pathname).toBe(`/hjem/${RENTAL.id}`);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
     expect(screen.queryByText(TASK_MESSAGES.loadFailed)).not.toBeInTheDocument();
   });
 
@@ -319,10 +318,10 @@ describe('Task Overview', () => {
     const server = fakeApi(signedInWith());
     renderAt(`/hjem/${foreign}`);
 
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
-    expect(window.location.pathname).toBe(PAGE);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
     expect(server.calls('GET', `/api/homes/${foreign}/tasks`)).toHaveLength(0);
-    expect(localStorage.getItem(lastHomeKey(OLA.id))).toBe(OLAS_HOME.id);
+    expect(localStorage.getItem(lastHomeKey(OLA.id))).toBeNull();
   });
 
   it('sends a Household Member whose Home has no Tasks to Task Setup, without recording it', async () => {
@@ -360,8 +359,8 @@ describe('Task Overview', () => {
 
     await userEvent.click(within(screen.getByRole('banner')).getByRole('link', { name: 'Husly' }));
 
-    await waitFor(() => expect(window.location.pathname).toBe(`/hjem/${RENTAL.id}`));
-    expect(screen.getByRole('heading', { level: 1, name: RENTAL.name })).toBeInTheDocument();
+    await waitFor(() => expect(window.location.pathname).toBe('/'));
+    expect(await screen.findByRole('heading', { level: 2, name: `Snarveier for ${RENTAL.name}` })).toBeInTheDocument();
   });
 });
 
@@ -396,7 +395,7 @@ describe('Self-checkoff (Story 2.4)', () => {
     const done = await doneBox(GULV.name);
     expect(done).toBeChecked();
     expect(done).toHaveAttribute('aria-disabled', 'true');
-    expect(card(GULV.name).firstElementChild).toHaveClass('task-overview__card--done');
+    expect(card(GULV.name).firstElementChild).toHaveClass('task-card__card--done');
     expect(within(card(GULV.name)).getByText('Fullført i dag')).toBeInTheDocument();
     expect(within(card(GULV.name)).queryByText(/Forfalt/)).not.toBeInTheDocument();
     await waitFor(() => expect(server.calls('POST', completionPath(OLAS_HOME, GULV))).toHaveLength(1));
@@ -680,55 +679,5 @@ describe('Task Overview, add and an empty list (Story 2.6)', () => {
     expect(await screen.findByText(TASK_MESSAGES.tenantNoTasks)).toBeInTheDocument();
     expect(screen.queryByText(TASK_MESSAGES.tenantWaiting)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Legg til oppgave' })).not.toBeInTheDocument();
-  });
-});
-
-// Story 3.1 (UX-DR31): one dismissible note when push is blocked and something is due.
-describe('Task Overview, blocked push note', () => {
-  const NOTE = PUSH_MESSAGES.deniedNote;
-
-  it('shows one inline note, not a modal, when push is denied and a Task is overdue or due soon', async () => {
-    fakePush({ permission: 'denied' });
-    fakeApi(signedInWith());
-    renderAt(PAGE);
-
-    expect(await screen.findByText(NOTE)).toBeInTheDocument();
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.getAllByText(NOTE)).toHaveLength(1);
-  });
-
-  it.each([
-    ['push is allowed', 'granted', OLAS_TASKS],
-    ['push is not asked yet', 'default', OLAS_TASKS],
-    ['nothing is due, even when push is denied', 'denied', NOTHING_DUE],
-  ] as const)('shows no note when %s', async (_label, permission, tasks) => {
-    fakePush({ permission });
-    fakeApi({ ...signedInWith(), [`GET ${tasksPath(OLAS_HOME)}`]: () => json(200, { tasks }) });
-    renderAt(PAGE);
-
-    await taskList();
-    expect(screen.queryByText(NOTE)).toBeNull();
-  });
-
-  it('shows no note where the browser cannot push at all', async () => {
-    fakeApi(signedInWith());
-    renderAt(PAGE);
-
-    await taskList();
-    expect(screen.queryByText(NOTE)).toBeNull();
-  });
-
-  it('stays closed after «Lukk», also on the next visit', async () => {
-    fakePush({ permission: 'denied' });
-    fakeApi(signedInWith());
-    const first = renderAt(PAGE);
-
-    await userEvent.click(await screen.findByRole('button', { name: PUSH_MESSAGES.dismissNote }));
-    expect(screen.queryByText(NOTE)).toBeNull();
-
-    first.unmount();
-    renderAt(PAGE);
-    await taskList();
-    expect(screen.queryByText(NOTE)).toBeNull();
   });
 });

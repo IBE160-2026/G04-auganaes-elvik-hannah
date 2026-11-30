@@ -5,6 +5,7 @@ import {
   QueryClient,
   useMutation,
   useMutationState,
+  useQueries,
   useQuery,
   useQueryClient,
   type Query,
@@ -26,6 +27,7 @@ import {
 } from './homes';
 import { sendBroadcast } from './broadcast';
 import { fetchPortfolio } from './portfolio';
+import { fetchSummary } from './summary';
 import { saveCadence, type CadenceDays } from './cadence';
 import { dismissGuide, fetchGuide, type Guide } from './onboarding';
 import {
@@ -58,14 +60,20 @@ export function createQueryClient(): QueryClient {
    * left in another tab), or a remove target is already gone. Refetch the Homes and members
    * lists, by prefix since there is no user id here, and let the pages' guards route from the
    * server's answer. The query that failed is left out, so it is never fetched again in a loop.
-   * Story 2.1: the tasks lists too.
+   * Story 2.1: the tasks lists too. Story 7.2: and the home screen's counts.
    */
   function onForbidden(error: Error, failed?: Query<unknown, unknown, unknown>) {
     if (!(error instanceof ApiError && error.status === 403)) return;
-    const others = (query: Query) => query !== failed;
+    // A query that already answered 403 is left out too: two of them (the home screen's tasks and
+    // counts) would otherwise refetch each other for ever.
+    const others = (query: Query) =>
+      query !== failed && !(query.state.error instanceof ApiError && query.state.error.status === 403);
+    // A fetch already under way may predate the lost access, so it is restarted (the default).
+    // This cannot go on for ever, since each refused query is left out above.
     void client.invalidateQueries({ queryKey: ['homes'], predicate: others });
     void client.invalidateQueries({ queryKey: ['members'], predicate: others });
     void client.invalidateQueries({ queryKey: ['tasks'], predicate: others });
+    void client.invalidateQueries({ queryKey: ['summary'], predicate: others });
   }
 
   const client = new QueryClient({
@@ -195,6 +203,29 @@ export function useTaskTypes() {
 // Story 2.1: keyed on the Home and the user, like the members list.
 export function tasksKey(homeId: string, userId: string | undefined) {
   return ['tasks', homeId, userId] as const;
+}
+
+// Story 7.2: the counts on the home screen, keyed like the tasks list.
+export function summaryKey(homeId: string, userId: string | undefined) {
+  return ['summary', homeId, userId] as const;
+}
+
+function summaryQuery(homeId: string, userId: string | undefined) {
+  return {
+    queryKey: summaryKey(homeId, userId),
+    queryFn: () => fetchSummary(homeId),
+    enabled: userId !== undefined,
+  };
+}
+
+export function useSummary(homeId: string) {
+  return useQuery(summaryQuery(homeId, useSession()?.user.id));
+}
+
+/** One summary per Home, in the order given (the Landlord's list). */
+export function useSummaries(homeIds: readonly string[]) {
+  const userId = useSession()?.user.id;
+  return useQueries({ queries: homeIds.map((homeId) => summaryQuery(homeId, userId)) });
 }
 
 /** The tasks query key for the signed-in user and this Home, with that user's id (Epic 2 retro). */
@@ -363,10 +394,14 @@ export function useCompleteTask(homeId: string) {
     onSuccess: async (task: Task) => {
       await queryClient.cancelQueries({ queryKey: key });
       queryClient.setQueryData<Task[]>(key, (old) => old?.map((t) => (t.id === task.id ? task : t)));
+      // The home screen's counts changed with it; a first load still under way would be stale.
+      await queryClient.cancelQueries({ queryKey: summaryKey(homeId, userId) });
+      void queryClient.invalidateQueries({ queryKey: summaryKey(homeId, userId) });
     },
     onError: (error) => {
       if (error instanceof ApiError && error.status === 403) return;
       void queryClient.invalidateQueries({ queryKey: key });
+      void queryClient.invalidateQueries({ queryKey: summaryKey(homeId, userId) });
     },
   });
 }
@@ -557,7 +592,7 @@ export function useCreateInvite(homeId: string) {
 
 /**
  * Like useCreateHome: the joined Home goes first into the cache before the caller navigates
- * to /hjem/<id> (Story 2.2), so the overview finds it at once and never bounces to "/".
+ * to "/" (the home screen, Story 7.2) (Story 2.2), so it is found there at once and never bounces to "/".
  */
 export function useAcceptInvite(token: string) {
   const queryClient = useQueryClient();

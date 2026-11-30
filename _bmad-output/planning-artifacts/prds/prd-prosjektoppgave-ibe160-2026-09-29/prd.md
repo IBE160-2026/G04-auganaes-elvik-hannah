@@ -40,6 +40,9 @@ Each change after the first final version, with the proposal that explains it. R
 | 2026-11-29 | FR-26 (welcome page with sign-in) and FR-27 (home screen) added, FR-21 places the main menu at the top on desktop; Must-first ordering (FR-6) is unchanged | `sprint-change-proposal-2026-11-29-uttrykk.md` |
 | 2026-11-29 | Story 7.3 part A, wording in the epics: the menu text stands below the icon on narrow screens and beside it on desktop; the pill shape is also allowed for the Task filter and the highlighted desktop menu entry | `spec-7-3-visual-lift-and-top-menu-on-desktop.md` |
 | 2026-11-29 | Story 7.1 built: FR-26 says registration shows the heading text and explanation without the three points | `spec-7-1-welcome-page-with-sign-in.md` |
+| 2026-11-29 | Story 7.2 built: the onboarding card and push-blocked note are on the home screen (FR-10, FR-16); FR-27 says how «Neste opp» behaves after a tick, which completions count and which view shows | `spec-7-2-home-screen.md` |
+| 2026-11-30 | Story 7.2: a notification about several tasks opens the Task Overview of the first named task's Home (FR-10), since the start page is now the home screen | `spec-7-2-home-screen.md` |
+| 2026-11-30 | Note under FR-27 on how UJ-1 and UJ-2 now start on the home screen | `spec-7-2-home-screen.md` |
 
 # PRD: AI-Driven Household Task App
 
@@ -264,11 +267,11 @@ The system sends a push notification to relevant Members when a task instance be
 
 **Consequences (testable):**
 - A Member with at least one due or overdue task receives one push notification per day from the daily morning due-check (scheduled around 07:00–08:00 Norwegian time; the platform may start it up to 59 minutes late), covering all of that Member's due and overdue tasks.
-- Every current Member of a Home, whatever their Role, is notified (a Tenant's reminders about Must tasks follow the Landlord's cadence, FR-13); a user who has left a Home gets nothing from it. A task counts when it is open, active and due today or earlier; a task due later does not. The notification names the tasks (the first few, then a count); a notification about one task opens its Task Detail and one about several opens Task Overview. An overdue task is included again the next day until it is done.
+- Every current Member of a Home, whatever their Role, is notified (a Tenant's reminders about Must tasks follow the Landlord's cadence, FR-13); a user who has left a Home gets nothing from it. A task counts when it is open, active and due today or earlier; a task due later does not. The notification names the tasks (the first few, then a count); a notification about one task opens its Task Detail and one about several opens Task Overview of the Home of the first task named. An overdue task is included again the next day until it is done.
 - The same task instance is never notified to the same Member twice on one day, even if the due-check runs twice or at the same time. If a send fails it is not retried that day. Only the daily due-check may start the scan, and a call without the correct secret is refused (only when running locally with no push keys and no secret set can the job be run by hand, FR-22).
 - A push address the server stores must belong to a known push service, so the server never sends to an arbitrary address. A device the push service reports as gone is removed. A push a device does not receive within a day expires, and a new daily push replaces the previous Husly reminder in the notification tray. With no push keys configured, the due-check records what it would have sent instead of sending (FR-22).
 - A Member turns push on per device from Settings, which shows the browser's permission (granted, denied, not asked, unsupported). Each device is registered on its own, so a second device never replaces the first, and a Member has at most 10 registered devices (an 11th replaces the one registered longest ago). When permission is already granted, opening Settings registers the device without a new prompt. A device belongs to one Member at a time: signing out removes it on a best-effort basis, and otherwise it moves to the next Member who registers it, so a Member who closes the app without signing out may still have reminders reach that browser until then.
-- A Member who has blocked push sees one inline, dismissible note on Task Overview, only while a task is overdue or due soon, and not again once that Member has dismissed it on that device.
+- A Member who has blocked push sees one inline, dismissible note on the home screen, only while a task of the Home shown there is overdue or due soon, and not again once that Member has dismissed it on that device.
 
 #### FR-11: Fairness-based targeted notification
 When completion attribution (FR-7) shows a Member has not performed any of a recurring shared task's recent completions, the system targets a reminder specifically to that Member instead of the whole Home. Realizes UJ-3.
@@ -342,7 +345,7 @@ When a Landlord sets up a Landlord Home's tasks, the system generates an onboard
 - A Tenant of a Home whose tasks are set up can open a guide that names the Home and lists its active Must tasks with their frequencies, so two Homes with different tasks never get the same text.
 - The guide has two parts. The Home's name and its active Must tasks with their frequencies are read from the Home every time the guide is shown, so a task changed later is never missing or stale. The AI writes only a short general introduction to how the app works, once, when the Home's tasks are set up, and it is stored; it is not written again when the guide is viewed.
 - Only Landlord Homes get a guide, and a Home without tasks has none yet. If the Home has no Must tasks, the fixed text is used and no AI call is made. Generating it counts as one of the Landlord's 20 AI calls that day. Only the Must tasks' names, catalog types and frequencies are sent to the AI service, never the Home's name or any user data. If the AI fails, takes longer than 10 seconds or the Landlord has used the day's calls, a fixed Norwegian introduction is used instead, and setting up the Home is not affected. A Home set up before the guide existed shows that fixed text. The introduction is not written again in this version, so a Home that got the fixed text keeps it.
-- A Tenant sees the guide as a card at the top of the task overview until they dismiss it, so a new Tenant meets it on their first visit. It stays dismissed for that Tenant until they leave the Home and join again. The guide can always be read again from Settings, by the Tenant and by the Landlord. An AI-written introduction carries the AI disclaimer (FR-14), and the mock's text is marked as demo (FR-22).
+- A Tenant sees the guide as a card on the home screen until they dismiss it, so a new Tenant meets it on their first visit. It stays dismissed for that Tenant until they leave the Home and join again. The guide can always be read again from Settings, by the Tenant and by the Landlord. An AI-written introduction carries the AI disclaimer (FR-14), and the mock's text is marked as demo (FR-22).
 
 ### 4.6 Completion and Photo Evidence
 
@@ -433,12 +436,16 @@ A signed-out visitor sees what Husly is and can sign in or go to registration on
 - Sign-in, error messages, focus order and invite links behave as before.
 
 #### FR-27: Home screen
+*Where UJ-1 and UJ-2 say the user opens the app to the task list or the dashboard, they now open to this screen and go one step further (2026-11-30).*
+
 A signed-in Member lands on an overview of what needs attention. Realizes UJ-1, UJ-2, UJ-4.
 
 **Consequences (testable):**
 - The start page shows the home screen of the most recently used Home; a user without a Home is sent to Create Home.
 - Household Members and Tenants see the number of open Tasks that are overdue, the number due soon, the completions in the last 7 days (today and the six days before, UTC, counted by the server, for Tasks that are not archived), the number of Tasks and the number of current Members.
-- «Neste opp» lists at most two Tasks that are overdue or due soon, in Task Overview order (Must first), and they can be completed there under the same rules, including Photo Evidence.
+- «Neste opp» lists at most two Tasks that are overdue or due soon, in Task Overview order (Must first), and they can be completed there under the same rules, including Photo Evidence. After a Task is ticked there, the same Tasks stay in place, the ticked one shown as completed, until the page is left.
+- The counted completions include those of former Members, and each completion counts, also two of the same Task.
+- The view follows the Member's Role in the Home shown: a Landlord who also lives in another Home sees that Home's view when it is the one shown, with the Landlord Homes linked under it.
 - A Landlord sees every Landlord Home with its status and number of current Tenants. The status follows the Portfolio rule (FR-20), also with only one Home.
 - A user with no access to a Home gets nothing about it.
 

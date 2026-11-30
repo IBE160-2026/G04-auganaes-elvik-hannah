@@ -1,4 +1,5 @@
-// Story 2.2 (decision 13, UX-DR36): the main menu, «Oppgaver» and «Innstillinger». Rendered only
+// Story 2.2 (decision 13, UX-DR36): the main menu: «Hjem» (Story 7.2, the home screen at "/"),
+// «Oppgaver», «Portefølje» when the user has one, and «Innstillinger». Rendered only
 // with a session and a loaded Homes list with at least one Home, so it is absent when signed
 // out, on sign-in/register, while the Homes load or fail, and for a user without a Home.
 // AppShell wraps SessionGate, so this reads the session and Homes itself and never assumes them.
@@ -31,6 +32,14 @@ export function TabBar() {
   return (
     <nav className="tab-bar" aria-label="Hovedmeny">
       <ul className="tab-bar__list">
+        <li className="tab-bar__item">
+          <Link to="/" className="tab-bar__tab" aria-current={pathname === '/' ? 'page' : undefined}>
+            <Icon>
+              <path d="M3 11 12 3l9 8M5 10v10h14V10M10 20v-6h4v6" />
+            </Icon>
+            Hjem
+          </Link>
+        </li>
         <li className="tab-bar__item">
           <Link to={`/hjem/${home.id}`} className="tab-bar__tab" aria-current={inHome ? 'page' : undefined}>
             <Icon>

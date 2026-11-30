@@ -301,8 +301,8 @@ describe('Task Setup', () => {
     const foreign = '00000000-0000-4000-8000-0000000000ff';
     renderAt(`/hjem/${foreign}/oppgaveoppsett`);
 
-    expect(await screen.findByRole('heading', { name: OLAS_HOME.name })).toBeInTheDocument();
-    expect(window.location.pathname).toBe(`/hjem/${OLAS_HOME.id}`);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
     expect(server.requests.some((r) => r.url.includes(foreign))).toBe(false);
   });
 

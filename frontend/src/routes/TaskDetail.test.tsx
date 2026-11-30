@@ -80,8 +80,8 @@ describe('Task Detail', () => {
     const server = fakeApi(signedInWith());
     renderAt(`/hjem/${foreign}/oppgaver/${MUST.id}`);
 
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
-    expect(window.location.pathname).toBe(OVERVIEW);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hei, Ola' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
     expect(server.requests.some((r) => r.url.includes(foreign))).toBe(false);
   });
 
