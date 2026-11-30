@@ -41,7 +41,7 @@ Epic 1–7 (33 stories) i `epics.md` er ferdige, med retrospektiv for hver epic.
 
 Hostet demo: <https://g04husly.vercel.app> (ett Vercel-prosjekt `g04husly`, eid av Eirik, med Vercel Services, Neon og privat Vercel Blob). Lokal kjøring med Docker (FR-22, AD-15) er hovedveien.
 
-**Gjenstår:** cron-kjøringen 06:00 UTC er ikke bekreftet (B1; Eirik har valgt å ikke teste mer nå) og push-påliteligheten (B2), testdata i Neon (C2) og sjekk av preview-greiner i Neon, teksten til leietaker når alle oppgaver er arkivert, og refleksjonsrapporten (del 2). Push til iPhone er bekreftet (utleiermelding). Skjermlesersjekk er droppet og godtatt som kjent grense.
+**Gjenstår:** cron-kjøringen 06:00 UTC er ikke bekreftet (B1; Eirik har valgt å ikke teste mer nå) og push-påliteligheten (B2), testdata i Neon (C2) og sjekk av preview-greiner i Neon, prøving av hjemskjermen, filteret og menyen på fysisk telefon, leveringsdato og innleveringsmåte, og refleksjonsrapporten (del 2). Push til iPhone er bekreftet (utleiermelding). Skjermlesersjekk er droppet og godtatt som kjent grense.
 
 ### Regler koden bygger på
 

@@ -260,3 +260,11 @@ Every entry above was read against the code on 2026-11-21 and the ones that were
 - source_spec: `_bmad-output/implementation-artifacts/spec-7-2-home-screen.md`
   summary: The push-blocked note on the home screen looks only at the Home shown, so an urgent task in another Home does not raise it.
   evidence: Blind and Edge Case Hunter on Story 7.2. The note was per Home on Task Overview too; a user with several Homes now meets it in one place.
+
+- source_spec: `_bmad-output/implementation-artifacts/epic-7-retro-2026-11-30.md`
+  summary: Move the visually-hidden rule (written five times) and the empty live-region rule on the home screen and Task Overview (`display: none`) into `styles/pages.css`.
+  evidence: Epic 7 retrospective F2 and F3; reviewers on Story 7.3 for the live regions. Not checked with a screen reader.
+
+- source_spec: `_bmad-output/implementation-artifacts/epic-7-retro-2026-11-30.md`
+  summary: Two frontend tests timed out once on a loaded machine and passed on rerun.
+  evidence: Epic 7 retrospective F10, 2026-11-30 («sends a Tenant who opens the page back to the Home», «shows the photo with the server's description»). Not seen in CI.
