@@ -23,11 +23,11 @@ export function InvitePage() {
 function InvalidInvite({ homeType }: { homeType: InvitePreview['home_type'] }) {
   const session = useSession();
   return (
-    <div className="auth-page">
-      <h1 className="auth-page__title">Invitasjonen gjelder ikke lenger</h1>
-      <p className="invite-page__message">{invalidInviteMessage(homeType)}</p>
+    <div className="card">
+      <h1 className="page__title">Invitasjonen gjelder ikke lenger</h1>
+      <p className="page__lead">{invalidInviteMessage(homeType)}</p>
       {session && (
-        <Link to="/" className="invite-page__link">
+        <Link to="/" className="text-link">
           Gå til forsiden
         </Link>
       )}
@@ -47,7 +47,7 @@ function ValidTokenInvite({ token }: { token: string }) {
   if (invite.isPending) return <p role="status">Laster …</p>;
   if (!invite.data) {
     return (
-      <div className="auth-page">
+      <div className="card">
         <p className="auth-form__error" role="alert">
           {INVITE_MESSAGES.loadFailed}
         </p>
@@ -66,14 +66,14 @@ function ValidTokenInvite({ token }: { token: string }) {
 
   if (!session || !preview.viewer) {
     return (
-      <div className="auth-page">
-        <h1 className="auth-page__title">{title}</h1>
-        <p className="invite-page__message">
+      <div className="card">
+        <h1 className="page__title">{title}</h1>
+        <p className="page__lead">
           Du er invitert til «{homeName}» som {role}. Opprett en konto for å bli med, eller logg inn hvis du
           allerede har en.
         </p>
         <PrimaryButton onClick={() => navigate(`/registrer?invitasjon=${token}`)}>Opprett konto og bli med</PrimaryButton>
-        <Link to={`/logg-inn?invitasjon=${token}`} className="invite-page__link">
+        <Link to={`/logg-inn?invitasjon=${token}`} className="text-link">
           Logg inn
         </Link>
       </div>
@@ -82,10 +82,10 @@ function ValidTokenInvite({ token }: { token: string }) {
 
   if (preview.viewer === 'already_member' && justRegistered) {
     return (
-      <div className="auth-page">
-        <h1 className="auth-page__title">{homeName}</h1>
-        <p className="invite-page__message">Velkommen! Du er nå med i «{homeName}».</p>
-        <Link to="/" className="invite-page__link">
+      <div className="card">
+        <h1 className="page__title">{homeName}</h1>
+        <p className="page__lead">Velkommen! Du er nå med i «{homeName}».</p>
+        <Link to="/" className="text-link">
           Gå til hjemmet
         </Link>
       </div>
@@ -94,10 +94,10 @@ function ValidTokenInvite({ token }: { token: string }) {
 
   if (preview.viewer === 'already_member') {
     return (
-      <div className="auth-page">
-        <h1 className="auth-page__title">{homeName}</h1>
-        <p className="invite-page__message">Du er allerede med i «{homeName}».</p>
-        <Link to="/" className="invite-page__link">
+      <div className="card">
+        <h1 className="page__title">{homeName}</h1>
+        <p className="page__lead">Du er allerede med i «{homeName}».</p>
+        <Link to="/" className="text-link">
           Gå til forsiden
         </Link>
       </div>
@@ -106,13 +106,13 @@ function ValidTokenInvite({ token }: { token: string }) {
 
   if (preview.viewer === 'in_other_home') {
     return (
-      <div className="auth-page">
-        <h1 className="auth-page__title">Invitasjon til «{homeName}»</h1>
-        <p className="invite-page__message">
+      <div className="card">
+        <h1 className="page__title">Invitasjon til «{homeName}»</h1>
+        <p className="page__lead">
           Du er allerede med i «{preview.other_home_name}». Du kan bare være med i ett hjem om gangen.
         </p>
         {/* "/" opens the most recently used Home, which may not be the one named above (R7). */}
-        <Link to="/" className="invite-page__link">
+        <Link to="/" className="text-link">
           Gå til forsiden
         </Link>
       </div>
@@ -135,9 +135,9 @@ function ValidTokenInvite({ token }: { token: string }) {
   const joinError = accept.error instanceof ApiError ? accept.error.message : INVITE_MESSAGES.unknown;
 
   return (
-    <div className="auth-page">
-      <h1 className="auth-page__title">{title}</h1>
-      <p className="invite-page__message">
+    <div className="card">
+      <h1 className="page__title">{title}</h1>
+      <p className="page__lead">
         Du er invitert til «{homeName}» som {role}.
       </p>
       {accept.isError && (

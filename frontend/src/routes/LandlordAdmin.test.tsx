@@ -19,6 +19,7 @@ import {
   signedInWith,
   tasksPath,
 } from '../test-utils/fakeApi';
+import { findOverview } from '../test-utils/overview';
 
 const LANDLORD: Home = {
   ...OLAS_HOME,
@@ -67,7 +68,7 @@ describe('Landlord Home Admin', () => {
     fakeApi(signedInWith([TENANCY]));
     renderAt(`/hjem/${TENANCY.id}/utleier`);
 
-    expect(await screen.findByRole('heading', { level: 1, name: TENANCY.name })).toBeInTheDocument();
+    await findOverview(TENANCY.name);
     expect(window.location.pathname).toBe(`/hjem/${TENANCY.id}`);
   });
 

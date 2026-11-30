@@ -23,6 +23,7 @@ import {
   taskServer,
   tasksPath,
 } from '../test-utils/fakeApi';
+import { findOverview } from '../test-utils/overview';
 
 const OVERVIEW = `/hjem/${OLAS_HOME.id}`;
 const [MUST, OVERDUE] = OLAS_TASKS;
@@ -53,7 +54,7 @@ describe('Task Detail', () => {
     expect(screen.queryByText('Status')).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('link', { name: 'Tilbake til oppgavene' }));
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
+    await findOverview(OLAS_HOME.name);
     expect(window.location.pathname).toBe(OVERVIEW);
   });
 
@@ -71,7 +72,7 @@ describe('Task Detail', () => {
     fakeApi(signedInWith());
     renderAt(detailPath('00000000-0000-4000-8000-0000000000ff'));
 
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
+    await findOverview(OLAS_HOME.name);
     expect(window.location.pathname).toBe(OVERVIEW);
   });
 
@@ -333,7 +334,7 @@ describe('Adjust a Task (Story 2.3)', () => {
     await userEvent.click(screen.getByRole('radio', { name: 'Bør' }));
     await userEvent.click(saveButton());
 
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
+    await findOverview(OLAS_HOME.name);
     expect(window.location.pathname).toBe(OVERVIEW);
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
@@ -507,7 +508,7 @@ describe('Task Detail, remove (Story 2.6)', () => {
     await screen.findByRole('heading', { level: 1, name: /Medlemmer/ });
     const nav = screen.getByRole('navigation', { name: 'Hovedmeny' });
     await userEvent.click(within(nav).getByRole('link', { name: 'Oppgaver' }));
-    expect(await screen.findByRole('heading', { level: 1, name: OLAS_HOME.name })).toBeInTheDocument();
+    await findOverview(OLAS_HOME.name);
     expect(screen.queryByText('Fjernet «Rens sluket».')).not.toBeInTheDocument();
   });
 

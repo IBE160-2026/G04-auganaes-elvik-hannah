@@ -54,7 +54,7 @@ function AddPage({ home }: { home: Home }) {
   const failed = taskTypes.isError || tasks.isError;
   return (
     <div className="task-setup add-task">
-      <h1 ref={titleRef} tabIndex={-1} className="task-setup__title">
+      <h1 ref={titleRef} tabIndex={-1} className="page__title">
         Legg til oppgave
       </h1>
       {taskTypes.data && tasks.data ? (
@@ -81,7 +81,7 @@ function AddPage({ home }: { home: Home }) {
       ) : (
         <p className="task-setup__note">Henter forslag …</p>
       )}
-      <Link to={`/hjem/${home.id}`} className="task-setup__link">
+      <Link to={`/hjem/${home.id}`} className="text-link">
         Tilbake til oppgavene
       </Link>
     </div>
@@ -159,7 +159,7 @@ function AddForm({
   const formError = nameError ? null : error;
 
   return (
-    <form className="task-setup__form" onSubmit={handleSubmit} noValidate>
+    <form className="card task-setup__form" onSubmit={handleSubmit} noValidate>
       <fieldset className="add-task__group" aria-describedby={noChoice ? ids.error : undefined}>
         <legend className="add-task__legend">Velg oppgave</legend>
         {missing.map((t, index) => (

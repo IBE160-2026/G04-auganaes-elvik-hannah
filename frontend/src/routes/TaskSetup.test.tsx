@@ -18,6 +18,7 @@ import {
   signedInWith,
   tasksPath,
 } from '../test-utils/fakeApi';
+import { findOverview } from '../test-utils/overview';
 
 const NEW_HOME: Home = { ...OLAS_HOME, has_tasks: false };
 const PAGE = `/hjem/${NEW_HOME.id}/oppgaveoppsett`;
@@ -291,7 +292,7 @@ describe('Task Setup', () => {
     const server = fakeApi(signedInWith([home]));
     renderAt(PAGE);
 
-    expect(await screen.findByRole('heading', { level: 1, name: home.name })).toBeInTheDocument();
+    await findOverview(home.name);
     expect(window.location.pathname).toBe(OVERVIEW);
     expect(server.calls('GET', '/api/task-types')).toHaveLength(0);
   });

@@ -37,12 +37,14 @@ export function LandlordAdmin() {
 
   return (
     <div className="landlord-admin">
-      <h1 className="landlord-admin__title">Administrer hjemmet</h1>
-      <p className="landlord-admin__lead">{home.name}</p>
+      <div className="page__header">
+        <h1 className="page__title">Administrer hjemmet</h1>
+        <p className="page__lead">{home.name}</p>
+      </div>
       <Composer key={home.id} home={home} />
       {home.can_set_cadence && <CadenceSection key={home.id} home={home} />}
       {home.can_require_photo_evidence && <PhotoEvidenceSection key={home.id} home={home} />}
-      <Link to={`/hjem/${home.id}`} className="landlord-admin__link">
+      <Link to={`/hjem/${home.id}`} className="text-link">
         Tilbake til hjemmet
       </Link>
     </div>
@@ -84,8 +86,8 @@ function Composer({ home }: { home: Home }) {
   const failure = failureText(send.error);
 
   return (
-    <form className="landlord-admin__section" onSubmit={submit} noValidate>
-      <h2 ref={headingRef} tabIndex={-1} className="landlord-admin__subtitle">
+    <form className="card" onSubmit={submit} noValidate>
+      <h2 ref={headingRef} tabIndex={-1} className="page__subtitle">
         Send melding til leietakerne
       </h2>
       <label className="landlord-admin__label" htmlFor="broadcast-text">
@@ -118,7 +120,7 @@ function Composer({ home }: { home: Home }) {
           </p>
           {/* Nothing to retry when the Home has no Tenants (409): the message would be refused again. */}
           {!(send.error instanceof ApiError && send.error.status === 409) && (
-            <button type="button" className="landlord-admin__retry" onClick={attempt}>
+            <button type="button" className="button-secondary" onClick={attempt}>
               Prøv igjen
             </button>
           )}
@@ -147,13 +149,13 @@ function CadenceSection({ home }: { home: Home }) {
 
   return (
     <form
-      className="landlord-admin__section"
+      className="card"
       onSubmit={(event) => {
         event.preventDefault();
         attempt();
       }}
     >
-      <h2 className="landlord-admin__subtitle">Påminnelser til leietakerne</h2>
+      <h2 className="page__subtitle">Påminnelser til leietakerne</h2>
       <fieldset className="landlord-admin__fieldset">
         <legend className="landlord-admin__label">
           Hvor ofte skal leietakerne minnes på Må-oppgaver?
@@ -188,7 +190,7 @@ function CadenceSection({ home }: { home: Home }) {
           <p className="auth-form__error" role="alert">
             {failure}
           </p>
-          <button type="button" className="landlord-admin__retry" onClick={attempt}>
+          <button type="button" className="button-secondary" onClick={attempt}>
             Prøv igjen
           </button>
         </>
@@ -208,27 +210,27 @@ function PhotoEvidenceSection({ home }: { home: Home }) {
     [];
 
   return (
-    <section className="landlord-admin__section" aria-labelledby="landlord-admin-photo">
-      <h2 id="landlord-admin-photo" className="landlord-admin__subtitle">
+    <section className="card" aria-labelledby="landlord-admin-photo">
+      <h2 id="landlord-admin-photo" className="page__subtitle">
         Bildebevis
       </h2>
       <p className="landlord-admin__note">
         Du kan kreve bilde på Må-oppgaver der det går an å se at det er gjort, uten å vise noe
-        privat. Kravet lagres nå, men leietakeren stoppes først når opplasting av bilde er på plass.
+        privat. Leietakeren må da laste opp et bilde for å fullføre oppgaven.
       </p>
       {tasks.isError ? (
         <>
           <p className="auth-form__error" role="alert">
             Vi fikk ikke hentet oppgavene.
           </p>
-          <button type="button" className="landlord-admin__retry" onClick={() => void tasks.refetch()}>
+          <button type="button" className="button-secondary" onClick={() => void tasks.refetch()}>
             Prøv igjen
           </button>
         </>
       ) : !tasks.data ? (
         <p className="landlord-admin__note">Henter oppgaver …</p>
       ) : eligible.length === 0 ? (
-        <p className="landlord-admin__note">Ingen av oppgavene dine kan kreve bilde ennå.</p>
+        <p className="empty">Ingen av oppgavene dine kan kreve bilde ennå.</p>
       ) : (
         <ul className="landlord-admin__list">
           {eligible.map((task) => (
@@ -267,7 +269,7 @@ function PhotoEvidenceRow({ home, task }: { home: Home; task: Task }) {
           {!(set.error instanceof ApiError && set.error.status === 409) && (
             <button
               type="button"
-              className="landlord-admin__retry"
+              className="button-secondary"
               onClick={() => set.mutate({ taskId: task.id, required: !task.requires_photo_evidence })}
             >
               Prøv igjen

@@ -38,14 +38,16 @@ function Guide({ homeId }: { homeId: string }) {
           <p className="auth-form__error" role="alert">
             {GUIDE_MESSAGES.loadFailed}
           </p>
-          <button type="button" onClick={() => void guide.refetch()}>
+          <button type="button" className="button-secondary" onClick={() => void guide.refetch()}>
             Prøv igjen
           </button>
         </>
       ) : (
         <p role="status">Laster …</p>
       )}
-      <Link to={`/hjem/${homeId}`}>{GUIDE_MESSAGES.backToHome}</Link>
+      <Link to={`/hjem/${homeId}`} className="text-link">
+        {GUIDE_MESSAGES.backToHome}
+      </Link>
     </div>
   );
 }

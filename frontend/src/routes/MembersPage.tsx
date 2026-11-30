@@ -43,8 +43,10 @@ export function MembersPage() {
 
   return (
     <div className="members-page">
-      <h1 className="members-page__title">Medlemmer og invitasjon</h1>
-      <p className="members-page__lead">{home.name}</p>
+      <div className="page__header">
+        <h1 className="page__title">Medlemmer og invitasjon</h1>
+        <p className="page__lead">{home.name}</p>
+      </div>
       <MembersList key={home.id} home={home} />
       {home.can_invite ? (
         <InviteControl key={home.id} home={home} />
@@ -52,7 +54,7 @@ export function MembersPage() {
         <p className="members-page__note">Det er utleieren som inviterer nye leietakere.</p>
       )}
       {home.can_leave && <LeaveControl key={home.id} home={home} />}
-      <Link to={`/hjem/${home.id}`} className="members-page__link">
+      <Link to={`/hjem/${home.id}`} className="text-link">
         Tilbake til hjemmet
       </Link>
     </div>
@@ -79,13 +81,13 @@ function MembersList({ home }: { home: Home }) {
 
   return (
     <section className="members-page__section" aria-labelledby="members-page-members">
-      <h2 id="members-page-members" ref={headingRef} tabIndex={-1} className="members-page__subtitle">
+      <h2 id="members-page-members" ref={headingRef} tabIndex={-1} className="page__subtitle">
         Medlemmer
       </h2>
       {members.data ? (
         <ul className="members-page__list">
           {members.data.map((member) => (
-            <li key={member.user_id} className="members-page__member">
+            <li key={member.user_id} className="card members-page__member">
               <span className="members-page__person">
                 <span className="members-page__name">
                   {member.name}
@@ -112,7 +114,7 @@ function MembersList({ home }: { home: Home }) {
           </p>
           <button
             type="button"
-            className="members-page__secondary"
+            className="button-secondary"
             aria-label="Prøv å hente medlemmene igjen"
             onClick={() => void members.refetch()}
           >
@@ -181,7 +183,7 @@ function LeaveControl({ home }: { home: Home }) {
   const leave = useLeaveHome(home);
 
   return (
-    <div className="members-page__leave">
+    <div>
       <ConfirmAction
         label="Forlat hjemmet"
         explanation={`Du mister tilgangen til «${home.name}». Oppgavene du har gjort, blir stående.`}
@@ -237,8 +239,8 @@ function InviteControl({ home }: { home: Home }) {
   const who = home.type === 'household' ? 'noen du bor med' : 'en ny leietaker';
 
   return (
-    <section className="members-page__section" aria-labelledby="members-page-invite">
-      <h2 id="members-page-invite" className="members-page__subtitle">
+    <section className="card" aria-labelledby="members-page-invite">
+      <h2 id="members-page-invite" className="page__subtitle">
         Inviter
       </h2>
       <p className="members-page__note">Lag en lenke og send den til {who}.</p>
@@ -252,11 +254,11 @@ function InviteControl({ home }: { home: Home }) {
             Kan brukes én gang, gyldig til {EXPIRY_FORMAT.format(new Date(invite.expires_at))}.
           </p>
           {canShare && (
-            <button type="button" className="members-page__secondary" onClick={() => void share(url)}>
+            <button type="button" className="button-secondary" onClick={() => void share(url)}>
               Del lenke
             </button>
           )}
-          <button type="button" className="members-page__secondary" onClick={() => void copy(url)}>
+          <button type="button" className="button-secondary" onClick={() => void copy(url)}>
             Kopier lenke
           </button>
           <p className="members-page__note" role="status">

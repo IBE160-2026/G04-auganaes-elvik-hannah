@@ -5,20 +5,6 @@
   gap: var(--space-4);
 }
 
-.task-chat__title {
-  font-size: var(--font-size-display);
-  font-weight: var(--font-weight-display);
-  line-height: var(--line-height-display);
-}
-
-.task-chat__link {
-  align-self: flex-start;
-  min-height: var(--tap-min);
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-primary);
-}
-
 .task-chat__notes {
   display: flex;
   flex-direction: column;
@@ -27,7 +13,6 @@
 
 .task-chat__disclaimer,
 .task-chat__note,
-.task-chat__empty,
 .task-chat__unsure,
 .task-chat__text {
   margin: 0;
@@ -102,24 +87,6 @@
   font: inherit;
 }
 
-.task-chat__button {
-  min-height: var(--tap-min);
-  min-width: var(--tap-min);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-raised);
-  color: var(--color-primary);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-}
-
-.task-chat__button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
 .task-chat__retry {
   align-self: flex-start;
 }
@@ -152,4 +119,9 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Beside the input, as tall as it. */
+.task-chat__row .button-secondary {
+  align-self: stretch;
 }

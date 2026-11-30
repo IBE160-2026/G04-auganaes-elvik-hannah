@@ -39,8 +39,8 @@ export function PhotoUpload({ home, task }: { home: Home; task: TaskView }) {
   const retryable = !(upload.error instanceof ApiError && [409, 413, 415].includes(upload.error.status));
 
   return (
-    <section className="photo-upload" aria-labelledby={`photo-upload-${task.id}`}>
-      <h2 id={`photo-upload-${task.id}`} className="photo-upload__title">
+    <section className="card" aria-labelledby={`photo-upload-${task.id}`}>
+      <h2 id={`photo-upload-${task.id}`} className="page__subtitle">
         Bildebevis
       </h2>
       {!done && (
@@ -66,7 +66,7 @@ export function PhotoUpload({ home, task }: { home: Home; task: TaskView }) {
             {failure}
           </p>
           {retryable && chosen && (
-            <button type="button" className="photo-upload__retry" onClick={() => send(chosen)}>
+            <button type="button" className="button-secondary" onClick={() => send(chosen)}>
               Prøv igjen
             </button>
           )}

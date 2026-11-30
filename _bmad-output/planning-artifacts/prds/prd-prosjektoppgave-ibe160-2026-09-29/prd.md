@@ -42,6 +42,7 @@ Each change after the first final version, with the proposal that explains it. R
 | 2026-11-29 | Story 7.1 built: FR-26 says registration shows the heading text and explanation without the three points | `spec-7-1-welcome-page-with-sign-in.md` |
 | 2026-11-29 | Story 7.2 built: the onboarding card and push-blocked note are on the home screen (FR-10, FR-16); FR-27 says how «Neste opp» behaves after a tick, which completions count and which view shows | `spec-7-2-home-screen.md` |
 | 2026-11-30 | Story 7.2: a notification about several tasks opens the Task Overview of the first named task's Home (FR-10), since the start page is now the home screen | `spec-7-2-home-screen.md` |
+| 2026-11-30 | Story 7.3 built: FR-6 describes the Must/Should filter | `spec-7-3-filter-and-consistent-pages.md` |
 | 2026-11-30 | Note under FR-27 on how UJ-1 and UJ-2 now start on the home screen | `spec-7-2-home-screen.md` |
 
 # PRD: AI-Driven Household Task App
@@ -216,6 +217,7 @@ The task list displays Must tasks ahead of Should tasks. Realizes UJ-3.
 
 **Consequences (testable):**
 - Given a mixed list, all Must tasks render before any Should task regardless of due date.
+- The list can be narrowed to all, only Must or only Should tasks. Narrowing only hides tasks; the order is unchanged, and the choice is not saved.
 
 #### FR-7: Shared completion status with per-member attribution
 A Task instance in a Home has one shared completion status: any Member marking it complete resolves it for the whole Home. The system additionally records which Member performed each completion (attribution), independent of the shared status. Realizes UJ-1, UJ-3.

@@ -1,0 +1,83 @@
+/* Story 7.3 (FR-21): the looks every page shares, so headings, cards, empty states, secondary
+   buttons and links are alike. Imported before the pages in main.tsx, so a page may add to them.
+   styles/pages.test.ts guards that the headings use these. */
+
+/* The heading and the line under it. */
+.page__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.page__title {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-display);
+}
+
+.page__subtitle {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+  line-height: var(--line-height-title);
+}
+
+.page__lead {
+  color: var(--color-ink-secondary);
+}
+
+/* A white block on the canvas. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+}
+
+/* Nothing to show: a card on the canvas, a tinted box inside a card or the chat stream. */
+.empty {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.card .empty,
+.task-chat__stream .empty {
+  background: var(--color-surface-base);
+  box-shadow: none;
+}
+
+/* A second action next to the primary one: outlined, not filled. */
+.button-secondary {
+  align-self: flex-start;
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.button-secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* A plain link, but still a 44×44 tap target. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--tap-min);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}

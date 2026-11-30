@@ -75,12 +75,12 @@ function PortfolioPage({ landlordHomes }: { landlordHomes: readonly Home[] }) {
   return (
     <div className="portfolio">
       <header className="portfolio__header">
-        <h1 ref={titleRef} tabIndex={-1} className="portfolio__title">
+        <h1 ref={titleRef} tabIndex={-1} className="page__title">
           Portefølje
         </h1>
         <button
           type="button"
-          className="portfolio__secondary"
+          className="button-secondary"
           onClick={() => void refresh()}
           disabled={refreshing}
         >
@@ -121,7 +121,7 @@ function PortfolioPage({ landlordHomes }: { landlordHomes: readonly Home[] }) {
             <p className="auth-form__error" role="alert">
               {PORTFOLIO_MESSAGES.loadFailed}
             </p>
-            <button type="button" className="portfolio__secondary" onClick={() => void portfolio.refetch()}>
+            <button type="button" className="button-secondary" onClick={() => void portfolio.refetch()}>
               Prøv igjen
             </button>
           </div>
@@ -189,7 +189,7 @@ function Row({
 function Detail({ row }: { row: PortfolioHome }) {
   return (
     <section id="portfolio-detail" className="portfolio__detail" aria-labelledby="portfolio-detail-title">
-      <h2 id="portfolio-detail-title" className="portfolio__detail-title">
+      <h2 id="portfolio-detail-title" className="page__subtitle">
         {row.name}
       </h2>
       <StatusTag status={row.status} />
@@ -205,7 +205,7 @@ function Detail({ row }: { row: PortfolioHome }) {
         <p className="portfolio__meta">{PORTFOLIO_MESSAGES.noOverdue}</p>
       )}
       {row.due_soon_count > 0 && <p className="portfolio__meta">{dueSoonText(row.due_soon_count)}</p>}
-      <Link to={adminPath(row.home_id)} className="portfolio__link">
+      <Link to={adminPath(row.home_id)} className="text-link">
         Administrer hjemmet
       </Link>
     </section>

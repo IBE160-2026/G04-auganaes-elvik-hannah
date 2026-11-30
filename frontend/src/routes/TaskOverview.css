@@ -20,16 +20,6 @@
   gap: var(--space-1);
 }
 
-.task-overview__title {
-  font-size: var(--font-size-display);
-  font-weight: var(--font-weight-display);
-  line-height: var(--line-height-display);
-}
-
-.task-overview__meta {
-  color: var(--color-ink-secondary);
-}
-
 .task-overview__actions {
   display: flex;
   flex-wrap: wrap;
@@ -37,28 +27,9 @@
   gap: var(--space-1) var(--space-4);
 }
 
-/* A plain link, but still a 44×44 tap target. */
-.task-overview__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-min);
-  color: var(--color-primary);
-  font-weight: var(--font-weight-bold);
-}
-
-/* «Oppdater» and «Prøv igjen»: outlined, not filled. */
-.task-overview__secondary {
-  align-self: flex-start;
-  min-height: var(--tap-min);
-  min-width: var(--tap-min);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-raised);
-  color: var(--color-primary);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
+/* One row, so the links sit level with the button. */
+.task-overview__actions > * {
+  align-self: center;
 }
 
 .task-overview__tasks {
@@ -78,13 +49,6 @@
 
 .task-overview__pull--ready {
   display: block;
-}
-
-.task-overview__empty {
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow-card);
 }
 
 /* Story 2.6: the text and the «Legg til oppgave» link of an empty list. */

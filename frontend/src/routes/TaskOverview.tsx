@@ -24,9 +24,10 @@ import { ROLE_LABELS, type Home } from '../api/homes';
 import { recordLastHome } from '../api/lastHome';
 import { useHomes, useTasksWithPending, type TaskView } from '../api/queries';
 import { useSession } from '../api/session';
-import { TASK_MESSAGES } from '../api/tasks';
+import { CLASSIFICATION_LABELS, TASK_MESSAGES } from '../api/tasks';
 import { PendingNotice } from '../components/PendingNotice';
 import { TaskCard } from '../components/TaskCard';
+import { TaskFilter, type TaskFilterValue } from '../components/TaskFilter';
 import { HomesLoadError } from './HomesLoadError';
 import { useFocusOnMount } from './useFocusOnMount';
 import { usePullToRefresh } from './usePullToRefresh';
@@ -70,7 +71,7 @@ function Overview({ home, canSwitch }: { home: Home; canSwitch: boolean }) {
       ) : (
         <>
           <Header home={home} titleRef={titleRef} canSwitch={canSwitch} />
-          <p className="task-overview__meta">{TASK_MESSAGES.tenantWaiting}</p>
+          <p className="empty">{TASK_MESSAGES.tenantWaiting}</p>
         </>
       )}
     </div>
@@ -88,37 +89,42 @@ type HeaderProps = {
 };
 
 // Decision 11: Home name, the caller's Role, «Medlemmer og invitasjon», «Bytt hjem» with two or
-// more Homes, and «Oppdater» when there is a list to refresh.
+// more Homes, and «Oppdater» when there is a list to refresh. Story 7.3: the heading is
+// «Oppgaver», with the Home name and Role on the line below.
 function Header({ home, titleRef, canSwitch, canAdd, onRefresh, refreshing }: HeaderProps) {
   return (
     <div className="task-overview__header">
-      <h1 ref={titleRef} tabIndex={-1} className="task-overview__title">
-        {home.name}
-      </h1>
-      <p className="task-overview__meta">{ROLE_LABELS[home.role]}</p>
+      <div className="page__header">
+        <h1 ref={titleRef} tabIndex={-1} className="page__title">
+          {TASK_MESSAGES.overviewTitle}
+        </h1>
+        <p className="page__lead">
+          {home.name} · {ROLE_LABELS[home.role]}
+        </p>
+      </div>
       <div className="task-overview__actions">
-        <Link to={`/hjem/${home.id}/medlemmer`} className="task-overview__link">
+        <Link to={`/hjem/${home.id}/medlemmer`} className="text-link">
           Medlemmer og invitasjon
         </Link>
         {home.can_broadcast && (
-          <Link to={`/hjem/${home.id}/utleier`} className="task-overview__link">
+          <Link to={`/hjem/${home.id}/utleier`} className="text-link">
             Send melding til leietakerne
           </Link>
         )}
         {canAdd && (
-          <Link to={addTaskPath(home)} className="task-overview__link">
+          <Link to={addTaskPath(home)} className="text-link">
             Legg til oppgave
           </Link>
         )}
         {canSwitch && (
-          <Link to="/innstillinger#dine-hjem" className="task-overview__link">
+          <Link to="/innstillinger#dine-hjem" className="text-link">
             Bytt hjem
           </Link>
         )}
         {onRefresh && (
           <button
             type="button"
-            className="task-overview__secondary"
+            className="button-secondary"
             aria-busy={refreshing || undefined}
             onClick={onRefresh}
           >
@@ -140,6 +146,8 @@ function TaskSection({ home, titleRef, canSwitch }: Omit<HeaderProps, 'onRefresh
   const { tasks, views } = useTasksWithPending(home.id);
   const [announcement, setAnnouncement] = useState('');
   const [refreshing, setRefreshing] = useState(false);
+  // Story 7.3: not stored, so leaving the page or changing Home shows all again.
+  const [filter, setFilter] = useState<TaskFilterValue>('all');
   async function refresh() {
     if (refreshing) return;
     // Cleared first, so a second «Oppdatert» in a row is announced again.
@@ -183,7 +191,8 @@ function TaskSection({ home, titleRef, canSwitch }: Omit<HeaderProps, 'onRefresh
         <p className={`task-overview__pull${pulled ? ' task-overview__pull--ready' : ''}`} aria-hidden="true">
           Slipp for å oppdatere
         </p>
-        <TaskListBody home={home} tasks={tasks} views={views} />
+        {!!views?.length && <TaskFilter value={filter} onChange={setFilter} />}
+        <TaskListBody home={home} tasks={tasks} views={views} filter={filter} />
       </section>
     </>
   );
@@ -193,16 +202,17 @@ type TaskListBodyProps = {
   home: Home;
   tasks: ReturnType<typeof useTasksWithPending>['tasks'];
   views: TaskView[] | undefined;
+  filter: TaskFilterValue;
 };
 
-function TaskListBody({ home, tasks, views }: TaskListBodyProps) {
+function TaskListBody({ home, tasks, views, filter }: TaskListBodyProps) {
   if (views?.length === 0) {
     // Every Task archived: setup has run, so setup is not offered again (has_tasks).
     return (
-      <div className="task-overview__empty task-overview__empty--actions">
+      <div className="empty task-overview__empty--actions">
         <p>{home.can_adjust_tasks ? TASK_MESSAGES.noTasks : TASK_MESSAGES.tenantNoTasks}</p>
         {home.can_adjust_tasks && (
-          <Link to={addTaskPath(home)} className="task-overview__link">
+          <Link to={addTaskPath(home)} className="text-link">
             Legg til oppgave
           </Link>
         )}
@@ -210,22 +220,29 @@ function TaskListBody({ home, tasks, views }: TaskListBodyProps) {
     );
   }
   if (views) {
-    // A card ticked a moment ago is done, whatever its old due state.
+    // A card ticked a moment ago is done, whatever its old due state. Judged on every Task, so
+    // the filter never claims that nothing is due while it hides one that is.
     const nothingDue = views.every((task) => task.pending || task.due_status === 'later');
+    // Hides only: the server's order is kept (Må first, FR-6).
+    const shown = filter === 'all' ? views : views.filter((task) => task.classification === filter);
     return (
       <>
         {nothingDue && (
-          <p className="task-overview__empty">
+          <p className="empty">
             {home.role === 'landlord' ? TASK_MESSAGES.nothingDueLandlord : TASK_MESSAGES.nothingDueHousehold}
           </p>
         )}
-        <ul className="task-overview__list">
-          {views.map((task) => (
-            <li key={task.id}>
-              <TaskCard home={home} task={task} />
-            </li>
-          ))}
-        </ul>
+        {filter !== 'all' && shown.length === 0 ? (
+          <p className="empty">{TASK_MESSAGES.noneOfClass(CLASSIFICATION_LABELS[filter])}</p>
+        ) : (
+          <ul className="task-overview__list">
+            {shown.map((task) => (
+              <li key={task.id}>
+                <TaskCard home={home} task={task} />
+              </li>
+            ))}
+          </ul>
+        )}
       </>
     );
   }
@@ -239,7 +256,7 @@ function TaskListBody({ home, tasks, views }: TaskListBodyProps) {
         </p>
         <button
           type="button"
-          className="task-overview__secondary"
+          className="button-secondary"
           aria-label="Prøv å hente oppgavene igjen"
           onClick={() => void tasks.refetch()}
         >

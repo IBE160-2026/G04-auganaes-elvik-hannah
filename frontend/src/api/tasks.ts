@@ -23,6 +23,10 @@ export type DueStatus = Task['due_status'];
 export type Completion = components['schemas']['CompletionOut'];
 
 export const TASK_MESSAGES = {
+  filterName: 'Vis oppgaver',
+  filterAll: 'Alle',
+  noneOfClass: (label: string) => `Ingen ${label}-oppgaver.`,
+  overviewTitle: 'Oppgaver',
   loadFailed: 'Vi fikk ikke hentet oppgavene.',
   typesLoadFailed: 'Vi fikk ikke hentet oppgaveforslagene.',
   noneChosen: 'Velg minst én oppgave.',

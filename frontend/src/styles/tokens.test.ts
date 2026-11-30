@@ -12,7 +12,7 @@ const DESIGN_MD = join(
 
 /** Files allowed to use the pill radius (DESIGN.md Shapes: primary button, badges, status tags,
  * and the highlighted entry in the desktop menu). */
-const PILL_ALLOWED = /^(PrimaryButton|Badge|StatusTag|TabBar)[^/\\]*\.css$/;
+const PILL_ALLOWED = /^(PrimaryButton|Badge|StatusTag|TabBar|TaskFilter)[^/\\]*\.css$/;
 
 const COLOR_PROPERTIES = new Set([
   'color',

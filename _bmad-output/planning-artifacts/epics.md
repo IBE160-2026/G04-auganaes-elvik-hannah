@@ -1742,3 +1742,5 @@ So that the app is pleasant to use.
 - Icons are inline SVG without new libraries and hidden from screen readers, since text stands beside them.
 
 *Note 2026-11-29:* part A (house logo, menu icons, top menu on desktop and the form card on sign-in and registration) is built separately. The filter and consistent cards, headings, spacing and empty states remain.
+
+*Note 2026-11-30:* the rest is built (`spec-7-3-filter-and-consistent-pages.md`). Decision (Eirik): Task Overview's heading is «Oppgaver», with the Home name and Role below. With a filter that hides every Task, the list says «Ingen Må-oppgaver.» or «Ingen Bør-oppgaver.»

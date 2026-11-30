@@ -57,7 +57,7 @@ export function SignIn() {
     <div className="auth-welcome">
       <WelcomeIntro variant="full" />
       <div className="auth-page">
-        <h2 className="auth-page__title">Logg inn</h2>
+        <h2 className="page__title">Logg inn</h2>
         <form ref={formRef} className="auth-form" onSubmit={handleSubmit} noValidate>
           <TextField label="E-post" name="email" type="email" autoComplete="email" error={errors.email} />
           <TextField
