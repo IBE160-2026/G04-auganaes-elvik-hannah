@@ -25,3 +25,17 @@ Fullføre resten av Story 7.3 (issue #124), prøve hele appen, oppdatere status,
 - Eirik: si om `epic-2-retro-item-6` kan settes til done (teksten til leietaker er bygget; skjermleser er godtatt grense).
 - B2 push-pålitelighet er ikke avgjort (sprint-status, Epic 3-retro tiltak 22).
 - Hvis tid: flytt visually-hidden og tom live-region til `pages.css` (retro E2).
+
+## 2026-11-30 kl. 20:51 — Eirik
+
+### Oppgave
+Svare ja på de to spørsmålene om gamle retro-tiltak.
+
+### Plan
+- `sprint_status.py update --set-action-status`, egen PR siden direkte push til `main` er blokkert.
+
+### Resultat
+- `epic-2-retro-item-6` satt til done og `epic-3-retro-item-21` til in-progress. Punktet i `issues.md` er lukket.
+
+### Åpne punkter
+Ingen.
