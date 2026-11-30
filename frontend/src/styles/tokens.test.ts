@@ -10,8 +10,9 @@ const DESIGN_MD = join(
   '../../_bmad-output/planning-artifacts/ux-designs/ux-prosjektoppgave-ibe160-2026-09-29/DESIGN.md',
 );
 
-/** Files allowed to use the pill radius (DESIGN.md Shapes: primary button, badges, status tags). */
-const PILL_ALLOWED = /^(PrimaryButton|Badge|StatusTag)[^/\\]*\.css$/;
+/** Files allowed to use the pill radius (DESIGN.md Shapes: primary button, badges, status tags,
+ * and the highlighted entry in the desktop menu). */
+const PILL_ALLOWED = /^(PrimaryButton|Badge|StatusTag|TabBar)[^/\\]*\.css$/;
 
 const COLOR_PROPERTIES = new Set([
   'color',
@@ -230,10 +231,11 @@ describe('findViolations (the AD-13 checker itself)', () => {
     expect(findViolations(source, 'Card.tsx')).toEqual([]);
   });
 
-  it('allows --radius-full in PrimaryButton.css and badge files', () => {
+  it('allows --radius-full in PrimaryButton.css, badge files and the menu', () => {
     const source = 'border-radius: var(--radius-full);';
     expect(findViolations(source, 'PrimaryButton.css')).toEqual([]);
     expect(findViolations(source, 'BadgeMust.css')).toEqual([]);
+    expect(findViolations(source, 'TabBar.css')).toEqual([]);
   });
 });
 

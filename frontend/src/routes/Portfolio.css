@@ -1,8 +1,10 @@
 /* Story 6.1: the Portfolio. One column below the tablet width (37.5em, 600 CSS px, also at 320 px
-   and 400 % zoom), a list beside the selected Home's detail from there. The shell's main column
-   is 40rem wide; this page widens it to 64rem (1.6 times) while it is shown. */
+   and 400 % zoom), a list beside the selected Home's detail from there. The shell's column is
+   40rem wide; this page widens main to 64rem while it is shown, and the header follows, so «Husly»
+   stays aligned with the page. */
+.app-shell:has(.portfolio) .app-shell__header-inner,
 .app-shell__main:has(.portfolio) {
-  max-width: calc(var(--layout-max-width) * 1.6);
+  max-width: var(--layout-wide-max-width);
 }
 
 .portfolio {

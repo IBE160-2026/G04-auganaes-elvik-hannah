@@ -162,7 +162,7 @@ Minimal elevation. Cards and rows are distinguished from the canvas by the `surf
 
 ## Shapes
 
-Rounded, soft corners throughout, per the team's explicit direction ("Sbanken-aktig"). `{rounded.sm}` (8px) for inputs, small controls, and the invite-link and frequency/must-toggle containers. `{rounded.md}` (14px) for cards, task rows, and dialogs — the default corner. `{rounded.lg}` (20px) for larger surfaces and sheets. `{rounded.full}` (pill) for badges (Must/Should, portfolio status tags) and primary buttons — the pill shape is the strongest "friendly, not corporate" signal in the system and should stay reserved for those roles so it keeps its meaning.
+Rounded, soft corners throughout, per the team's explicit direction ("Sbanken-aktig"). `{rounded.sm}` (8px) for inputs, small controls, and the invite-link and frequency/must-toggle containers. `{rounded.md}` (14px) for cards, task rows, and dialogs — the default corner. `{rounded.lg}` (20px) for larger surfaces and sheets. `{rounded.full}` (pill) for badges (Must/Should, portfolio status tags), primary buttons, the Task filter and the highlighted entry in the desktop menu (the last two added 2026-11-29) — the pill shape is the strongest "friendly, not corporate" signal in the system and should stay reserved for those roles so it keeps its meaning.
 
 ## Components
 
@@ -188,7 +188,7 @@ Rounded, soft corners throughout, per the team's explicit direction ("Sbanken-ak
 
 | Do | Don't |
 |---|---|
-| Reserve `{rounded.full}` pills for badges, status tags, and primary buttons only | Use pill shapes for every container — it dilutes the signal |
+| Reserve `{rounded.full}` pills for badges, status tags, primary buttons, the Task filter and the highlighted desktop menu entry only | Use pill shapes for every container — it dilutes the signal |
 | Keep landlord/portfolio views denser and cooler-toned within the same palette | Introduce a visually separate "professional theme" — one token set, two moods |
 | Use Must/Should badges and the overdue/status-tag state consistently with a text label every time | Rely on color alone to distinguish Must from Should, or due-soon from overdue |
 | Use system font weights (500/700) and `rem` sizing to keep text legible and zoom-honoring | Introduce a custom webfont, a fixed-`px` type scale, or additional weights |
