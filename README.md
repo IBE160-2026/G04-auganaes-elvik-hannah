@@ -199,6 +199,10 @@ docker-compose.yml   lokal PostgreSQL 18 (AD-15)
 .env.example         alle miljøvariabler, uten hemmeligheter
 vercel.json          nettversjonen: frontend og backend som Vercel Services (Story 1.7)
 .github/workflows/   CI (tester, lint, migreringer, bygg) og sletting av Neon-grenen til en PR
+docs/                prosessdokumentasjon: KI-logg (docs/ki-logg), sensorveiledning, prøveoppskrifter
+_bmad-output/        planleggingsdokumentene (brief, PRD, UX, arkitektur, epics), spec-er, retrospektiver
+.logs/               gruppemedlemmenes sesjonslogger og åpne punkter (ikke del av appen)
+scripts/             hjelpeskript, bl.a. eksport av KI-øktene til docs/ki-logg
 backend/             FastAPI + SQLModel + Alembic (Python 3.12, uv)
   app/
     main.py          app-oppsett og ruter under /api (samme origin, ingen CORS)
