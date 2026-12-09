@@ -53,7 +53,7 @@ Ikke alt ble styrt like tett. I perioden 19.–21. november ga Eirik Claude mand
 - **Backend:** Python med FastAPI, SQLModel og Alembic, Argon2 for passord og JWT for innlogging
 - **Database:** PostgreSQL 18 (Docker lokalt, Neon i nettversjonen)
 - **Fillagring:** privat Vercel Blob i nettversjonen, lokal mappe ellers
-- **KI i utviklingen:** Claude Code (Claude Sonnet og Opus) [BEKREFT: andre KI-verktøy dere brukte]
+- **KI i utviklingen:** Claude Code (Claude Sonnet og Opus). Vi brukte ikke andre KI-verktøy til utvikling og koding.
 - **KI i appen:** Google Gemini, med en mock-modus når det ikke finnes nøkkel
 - **Testing:** pytest, Vitest, Testing Library, ruff, ESLint og GitHub Actions
 - **Andre verktøy:** BMAD, Git, GitHub, Docker Desktop, uv, Vercel (hosting og daglig cron-jobb)
