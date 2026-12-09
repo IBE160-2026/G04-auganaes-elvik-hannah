@@ -194,7 +194,7 @@ Den viktigste lærdommen: **KI alene fungerer ikke bra, men KI kombinert med men
 
 **Kvalitetssikring.** Vi sikret kvalitet med tester, flere reviewere, CI og manuell prøving. At KI gjennomgår KI-skrevet kode har en svakhet: forfatter og kontrollør kan dele de samme blinde flekkene. Blob-feilen er et eksempel. Menneskelig prøving og en ekte tjeneste i andre enden må til.
 
-**Opphavsrett.** Det er uklart hvem som eier kode en modell har generert, og modellen kan i prinsippet gjengi mønstre fra kode med lisens. Norsk opphavsrett forutsetter en menneskelig skapende innsats [FYLL INN: sjekk og oppgi kilde]. Vårt bidrag ligger i valg, regler og kontroll, men grensen er ikke avklart. I et kommersielt produkt ville vi sjekket avhengigheter og lisensvilkår nøyere. [BEKREFT]
+**Opphavsrett.** Det er uklart hvem som eier kode en modell har generert, og modellen kan i prinsippet gjengi mønstre fra kode med lisens. Vi har ikke undersøkt norsk rett nærmere og påstår derfor ikke hvordan den vurderer slik kode. Vårt bidrag ligger i valg, regler og kontroll, men grensen er ikke avklart. I et kommersielt produkt ville vi sjekket avhengigheter og lisensvilkår nøyere.
 
 ### 5.2 Transparens
 
@@ -222,7 +222,7 @@ Balansen vi vil anbefale: bruk KI til å komme videre, men stopp og forklar med 
 
 **Risikoer:** hemmeligheter kan havne hos leverandøren eller i logger, repoet er offentlig, en KI med tilgang til drift kan endre eller slette data, og tekst fra nettsider eller filer kan forsøke å gi KI-en instrukser.
 
-**Tiltak:** ingen hemmeligheter i repoet, `.env.example` uten verdier, et skript som fjerner stier, e-postadresser og nøkler fra loggene, testdata i stedet for ekte persondata, og krav om godkjenning før handlinger som er vanskelige å angre. Det ligger fortsatt en testbruker fra en røyktest i nettversjonens database. [OPPDATER hvis den slettes]
+**Tiltak:** ingen hemmeligheter i repoet, `.env.example` uten verdier, et skript som fjerner stier, e-postadresser og nøkler fra loggene, testdata i stedet for ekte persondata, og krav om godkjenning før handlinger som er vanskelige å angre. Det ligger fortsatt en testbruker fra en røyktest i nettversjonens database.
 
 ---
 
