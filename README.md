@@ -167,6 +167,8 @@ Seed-kommandoen lager disse eksempelbrukerne:
 | Innlogging avvises for en av testbrukerne | Seed er ikke kjørt, eller databasen er ny og tom | Kjør `uv run python -m app.seed` i `backend/`. Testbrukerne bruker passordet `husly-demo`. |
 | Siden åpner, men innlogging eller data feiler, og <http://localhost:5173/api/health> svarer ikke `{"status":"ok"}` | Backend kjører ikke på port 8000 | Start `uv run fastapi dev` i `backend/`, og se at porten ikke er brukt av noe annet. |
 | «Slå på varsler» sier at varsler ikke støttes | Service workeren registreres bare i produksjonsbygg, og på iPhone må appen åpnes fra Hjem-skjermen | Kjør `npm run build && npm run preview` i `frontend/` og åpne <http://localhost:4173>. På iPhone legger du appen på Hjem-skjermen og åpner den derfra, ikke fra Safari. |
+| `Failed to spawn: pytest` med «En programkontrollpolicy har blokkert denne filen» (os error 4551) på Windows | Smart App Control blokkerer `.venv/Scripts/pytest.exe`, fordi filen er usignert. `ruff.exe` er signert og går gjennom | Bruk `uv run python -m pytest`, som README gjør: det starter pytest gjennom Python i stedet for `pytest.exe`. Det gir de samme testene og tallene (målt på Windows 11: 1060 bestått, 88 hoppet over). |
+| `ø`, `æ` eller `å` vises som `�` i meldingene fra backend i Git Bash | Python skriver Windows-tegnsettet i stedet for UTF-8. Det er kosmetisk | Sett `PYTHONUTF8=1` foran kommandoen, for eksempel `PYTHONUTF8=1 uv run fastapi dev`. Uten den virker alt som før. |
 | Du vil begynne på nytt med tom database | | `docker compose down -v`, deretter `docker compose up -d --wait` og `uv run python -m app.seed`. |
 
 ### Tester og lint
@@ -175,15 +177,15 @@ Testene trenger verken Docker, nettverk eller nøkler; de stopper enhver nettver
 
 ```bash
 cd backend
-uv run pytest
+uv run python -m pytest
 uv run ruff check . && uv run ruff format --check .
 ```
 
-Samtidighetstestene i `backend/tests/postgres/` (radlåsene i `create_home`, `invites.accept`, `add_member`, `set_up_tasks`, `adjust_task`, bildeopplasting, kontosletting og migreringslåsen) trenger en ekte Postgres, siden SQLite ignorerer `FOR UPDATE`. De hoppes over uten `HUSLY_POSTGRES_TEST_URL`, så `uv run pytest` er uendret. CI kjører dem mot Postgres 18. Lokalt: `docker compose up -d --wait`, så
+Samtidighetstestene i `backend/tests/postgres/` (radlåsene i `create_home`, `invites.accept`, `add_member`, `set_up_tasks`, `adjust_task`, bildeopplasting, kontosletting og migreringslåsen) trenger en ekte Postgres, siden SQLite ignorerer `FOR UPDATE`. De hoppes over uten `HUSLY_POSTGRES_TEST_URL`, så `uv run python -m pytest` er uendret. CI kjører dem mot Postgres 18. Lokalt: `docker compose up -d --wait`, så
 
 ```bash
 cd backend
-HUSLY_POSTGRES_TEST_URL=postgresql+psycopg://husly:husly@localhost:5433/postgres uv run pytest tests/postgres -v
+HUSLY_POSTGRES_TEST_URL=postgresql+psycopg://husly:husly@localhost:5433/postgres uv run python -m pytest tests/postgres -v
 ```
 
 Hver testmodul lager og migrerer sin egen database (`husly_conc_…`) på serveren og sletter den etterpå; `husly`-databasen røres ikke.
