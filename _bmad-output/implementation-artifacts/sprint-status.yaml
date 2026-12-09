@@ -253,7 +253,7 @@ action_items:
       in Production, send a Landlord message, and read Cron Jobs after the first 06:00
       UTC run (B1)"
     owner: "Eirik"
-    status: in-progress
+    status: done
     ref: "_bmad-output/implementation-artifacts/epic-3-retro-2026-11-20.md"
   - id: "epic-3-retro-item-22-decide-which-push-reliability-items-to-b"
     epic: 3
