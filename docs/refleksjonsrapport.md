@@ -266,10 +266,9 @@ Forslag må valideres mot offisiell dokumentasjon, mot versjonene man faktisk br
 
 ### 7.2 Hva ville dere gjort annerledes?
 
-[BEKREFT]
-- **Tekniske valg:** valgt hosting og database tidligere, og testet mot ekte eksterne tjenester fra første story de brukes. Push-varsler burde vært prøvd på ekte enheter langt før slutten.
-- **Bruk av KI:** holdt instruksfilen kort fra start, krevd bevis for diagnoser, og vært mer tilbakeholdne med å la KI bygge flere stories uten at vi gikk gjennom hver enkelt underveis.
-- **Samarbeid og organisering:** satt opp maskinene slik at begge committet under eget navn, eller brukt `Co-authored-by` for hverandre. Aldri lagt prosjektet i en skysynkronisert mappe.
+- **Tekniske valg:** valgt hosting og database tidligere, og testet mot ekte eksterne tjenester fra første story de brukes. Push-varsler burde vært prøvd på ekte enheter langt før slutten. Vi ville heller aldri lagt prosjektet i en skysynkronisert mappe.
+- **Bruk av KI:** bruken kunne vært effektivisert. Reglene vi satte, fungerte derimot bra.
+- **Samarbeid og organisering:** vi ville ikke nødvendigvis endret på samarbeidet. Det hadde vært fint å bruke `Co-authored-by` for å vise begge sine bidrag i historikken, men vi kjente ikke til den funksjonen.
 
 ### 7.3 Anbefalinger
 
