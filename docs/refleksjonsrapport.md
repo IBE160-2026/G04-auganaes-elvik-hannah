@@ -279,7 +279,7 @@ Vi tror utvikling i økende grad blir å beskrive, avgrense og kontrollere, med 
 ### 7.4 Personlig refleksjon (individuelt)
 
 **Eirik Auganæs:**
-[SKRIV SELV. Hjelpespørsmål: Hva kan du nå som du ikke kunne i september? Hvilket valg er du mest fornøyd med? Når stolte du for mye på KI?]
+Jeg kan nå bruke KI bedre og har lært hvordan riktig prompting fungerer og påvirker resultatet. Jeg kan utvikle en nettside ved hjelp av BMAD og bruke ulike verktøy for hosting med mer. Jeg er mest fornøyd med KI-integrasjonen og hostingen. Det var perioder der vi lot KI bestemme en hel story selv og heller testet i etterkant. Det er mulig vi stolte for mye på KI da, men i retrospekt har det fungert svært bra, og jeg lot KI vibekode selv på enkelte stories.
 
 **Steffen Elvik:**
 [SKRIV SELV. Hjelpespørsmål: Hva lærte du av kursendringen og Windows-testen? Hvordan var parprogrammeringen? Hva vil du øve mer på uten KI?]
