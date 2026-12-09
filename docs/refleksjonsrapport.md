@@ -212,7 +212,7 @@ Balansen vi vil anbefale: bruk KI til å komme videre, men stopp og forklar med 
 
 ### 5.4 Arbeidsmarkedet
 
-Rutinearbeid som oppsett, enkle endringer og standardkode vil kreve færre timer. Det kan gjøre det vanskeligere å komme inn som nyutdannet, fordi det er slike oppgaver man tradisjonelt har lært på. Viktigere blir de som forstår behovet, setter krav, vurderer arkitektur og sikkerhet, og kan si når KI tar feil. For vår del tror vi at kombinasjonen av fagforståelse og teknisk forståelse blir viktigere enn ren koding. [FYLL INN: deres studieretning og tanker om egen karriere]
+Rutinearbeid som oppsett, enkle endringer og standardkode vil kreve færre timer. Det kan gjøre det vanskeligere å komme inn som nyutdannet, fordi det er slike oppgaver man tradisjonelt har lært på. Viktigere blir de som forstår behovet, setter krav, vurderer arkitektur og sikkerhet, og kan si når KI tar feil. For vår del tror vi at kombinasjonen av fagforståelse og teknisk forståelse blir viktigere enn ren koding. Vi går begge årsstudiet i IT. Eirik knytter studiet til jobb i en mer digitalisert verden. Steffen er i samme bransje og tar studiet for å utvide kompetansen og holde seg relevant.
 
 ### 5.5 Datasikkerhet og personvern
 
