@@ -172,7 +172,7 @@ Noe var lenge ikke bekreftet. Vercel Hobby-planen beholder ikke loggene, så vi 
 
 ### 4.3 Sammenligning: Med og uten KI
 
-Uten KI [BEKREFT] ville vi trolig levert omtrent Trinn 1: hjem, invitasjon, roller, oppgaver og avkrysning. Push-varsler, bildelagring og KI-chat ville sannsynligvis blitt kuttet. Dokumentasjonen ville vært langt tynnere, og vi ville hatt færre tester. Til gjengjeld ville vi forstått mer av hver linje vi leverte.
+Uten KI ville vi levert omtrent Trinn 1: hjem, invitasjon, roller, oppgaver og avkrysning. Push-varsler, bildelagring og KI-chat ville sannsynligvis blitt kuttet. Dokumentasjonen ville vært langt tynnere, og vi ville hatt færre tester. Vi måtte ha lært oss grunnleggende koding først, siden vi ikke kan skrive denne koden selv. Til gjengjeld ville vi forstått mer av hver linje vi leverte.
 
 Lettere uten KI: å forklare koden muntlig og å holde omfanget lite. Vanskeligere uten KI: oppsett, feilsøking i ukjente bibliotek og å holde krav, kode og tester samlet.
 
