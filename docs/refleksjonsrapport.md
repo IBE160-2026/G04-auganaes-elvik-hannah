@@ -16,7 +16,7 @@
 - Steffen Elvik
 - Hannah Linnea Elvestad Mattsson (har avsluttet studiet)
 
-**Dato:** [FYLL INN: DD.MM.ÅÅÅÅ, leveringsdato]
+**Dato:** 15.12.2026
 
 ---
 
