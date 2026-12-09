@@ -180,9 +180,9 @@ Sluttresultatet ville etter vår vurdering vært mindre og enklere, ikke nødven
 
 ### 4.4 Samlet vurdering
 
-[BEKREFT] KI var netto positivt for prosjektet. Det ga oss en app med større omfang og bedre testdekning enn vi kunne laget alene. Det forutsatte at noen bestemte hva som var riktig, og kontrollerte at det ble slik.
+Vi er helt enige i at KI var netto positivt for prosjektet. Det ga oss en app med større omfang og bedre testdekning enn vi kunne laget alene. Det forutsatte at noen bestemte hva som var riktig, og kontrollerte at det ble slik.
 
-Den viktigste lærdommen: **KI flytter arbeidet fra å skrive til å bestemme og kontrollere.** Kvaliteten ble best der reglene var presise før koden ble skrevet.
+Den viktigste lærdommen: **KI alene fungerer ikke bra, men KI kombinert med menneskelig medvirkning er svært effektivt.** Man må likevel være kritisk og stille spørsmål underveis. Arbeidet flyttes fra å skrive til å bestemme og kontrollere, og kvaliteten ble best der reglene var presise før koden ble skrevet.
 
 ---
 
@@ -257,12 +257,12 @@ Forslag må valideres mot offisiell dokumentasjon, mot versjonene man faktisk br
 
 ### 7.1 Viktigste lærdommer
 
-[BEKREFT]
-1. **Presise regler gir bedre kode.** Forfallsregelen og rollereglene ble bygget riktig fordi vi hadde bestemt dem først.
-2. **Grønne tester er ikke bevis.** En test må kunne feile av riktig grunn.
-3. **Noen må se på appen.** Layoutfeil, iPhone-varsler og installasjon på en ny maskin ble først funnet av mennesker som prøvde.
-4. **En plan skal oppdateres, ikke erstattes.** Daterte endringsforslag gjorde det mulig å forklare hvorfor appen ble som den ble.
-5. **Vær skeptisk til sikre forklaringer.** Node-diagnosen hørtes riktig ut og var feil.
+1. **KI alene fungerer ikke bra.** KI kombinert med menneskelig medvirkning er svært effektivt, men man må være kritisk og stille spørsmål underveis.
+2. **Presise regler gir bedre kode.** Forfallsregelen og rollereglene ble bygget riktig fordi vi hadde bestemt dem først.
+3. **Grønne tester er ikke bevis.** En test må kunne feile av riktig grunn.
+4. **Noen må se på appen.** Layoutfeil, iPhone-varsler og installasjon på en ny maskin ble først funnet av mennesker som prøvde.
+5. **En plan skal oppdateres, ikke erstattes.** Daterte endringsforslag gjorde det mulig å forklare hvorfor appen ble som den ble.
+6. **Vær skeptisk til sikre forklaringer.** Node-diagnosen hørtes riktig ut og var feil.
 
 ### 7.2 Hva ville dere gjort annerledes?
 
