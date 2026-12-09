@@ -45,8 +45,6 @@ Samarbeidet mellom Mac og Windows krevde noen faste regler: alle kommandoer skul
 3. **Menneskelige beslutningspunkter**, der KI-en måtte legge fram valg og vente på svar før den gikk videre.
 4. **Sporbarhet:** alle prompts ble eksportert automatisk til `docs/ki-logg/`, og feil og avviste forslag ble ført i `korrigeringer.md`.
 
-Ikke alt ble styrt like tett. I perioden 19.–21. november ga Eirik Claude mandat til å bygge flere stories og ta egne valg innenfor reglene, med merkede tilbakerullingspunkter i git. Det drøfter vi i kapittel 4 og 5.
-
 ### 2.3 Teknologi og verktøy
 
 - **Frontend:** React med TypeScript og Vite, TanStack Query, React Router, egen CSS med designtokens, service worker og PWA-manifest
@@ -166,7 +164,7 @@ Gevinsten var ikke gratis. Tid spart på skriving gikk delvis med til å lese, s
 
 Noe var lenge ikke bekreftet. Vercel Hobby-planen beholder ikke loggene, så vi kunne ikke se at den daglige varslingsjobben hadde kjørt. [BEKREFT med dato] Eirik har siden fått daglig varsel på telefonen om forsinkede oppgaver i 10 dager, så jobben og push-varslene virker. Appen er ikke prøvd med skjermleser. Det fører vi som en kjent begrensning i stedet for å påstå at det virker.
 
-**Avhengighet og forståelse.** [BEKREFT – vær ærlige her] Ja, vi ble avhengige. Vi kunne ikke skrevet store deler av denne koden selv på samme tid, og det er deler vi forstår på regelnivå, men ikke linje for linje. Det gjelder særlig service worker, tokenfornying og databaselåser. Risikoen var størst i mandatperioden, da KI bygde flere stories i rekkefølge og vi i hovedsak kontrollerte resultatet i etterkant.
+**Avhengighet og forståelse.** Ja, vi ble avhengige. Vi har ikke lært mye om selve kodingen i faget, og vi kan ærlig talt ikke skrive denne koden selv eller forstå den linje for linje. Det betyr at kode flere ganger er godkjent uten at vi forsto den. Vi har likevel ikke godkjent noe funksjonelt som vi ikke forsto: vi har bestemt reglene og kontrollert at appen gjør det den skal. Kunnskapen vår ligger på regelnivå og krav, ikke på implementasjonen. Det gjelder særlig deler som service worker, tokenfornying og databaselåser. [BEKREFT: Steffens syn, og et konkret øyeblikk dere godkjente noe uten å forstå det]
 
 **Hvem bestemmer hva som er «rettferdig»?** Appen sender en egen påminnelse til den som ikke har gjort noen av de tre siste utførelsene av en delt oppgave, og den erstatter den vanlige påminnelsen den dagen. [FYLL INN: Faglærer spurte hvordan dere ville sjekket at en KI-foreslått terskel gir riktig oppførsel, og hvem som avgjør hva «rettferdig» betyr. Svar med egne ord.]
 
@@ -282,7 +280,7 @@ Forslag må valideres mot offisiell dokumentasjon, mot versjonene man faktisk br
 ### 7.4 Personlig refleksjon (individuelt)
 
 **Eirik Auganæs:**
-[SKRIV SELV. Hjelpespørsmål: Hva kan du nå som du ikke kunne i september? Hvilket valg er du mest fornøyd med? Når stolte du for mye på KI? Hvordan opplevde du å gi KI mandat til å bygge på egen hånd?]
+[SKRIV SELV. Hjelpespørsmål: Hva kan du nå som du ikke kunne i september? Hvilket valg er du mest fornøyd med? Når stolte du for mye på KI?]
 
 **Steffen Elvik:**
 [SKRIV SELV. Hjelpespørsmål: Hva lærte du av kursendringen og Windows-testen? Hvordan var parprogrammeringen? Hva vil du øve mer på uten KI?]
