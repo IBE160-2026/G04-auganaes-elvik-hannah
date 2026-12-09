@@ -204,7 +204,7 @@ Ja, KI-bruk bør være synlig. Vi dokumenterte den på tre måter: alle prompts 
 
 Å skjule KI-bruk ville gjort det umulig for sensor å vurdere hva vi kan, og for senere utviklere å vite hvor nøye koden bør leses. I arbeidslivet ville det kunne bryte tillit og avtaler.
 
-[BEKREFT, anbefales beholdt] Også denne rapporten er utarbeidet med et førsteutkast fra Claude, basert på prosjektets dokumentasjon, og deretter bearbeidet av oss.
+Også denne rapporten er utarbeidet med et førsteutkast fra Claude, basert på prosjektets dokumentasjon, og deretter bearbeidet av oss. Oppgaveteksten sier ikke noe om KI-bruk i rapporten, og vi har fylt ut erklæringen i Wiseflow.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
