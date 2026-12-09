@@ -126,7 +126,7 @@ Alle prompts er lagret ordrett i `docs/ki-logg/okter/`, med en oversiktstabell i
 
 - **Et medlem sluttet.** Hannah var med i planleggingsfasen i begynnelsen og avsluttet siden studiet. Omfanget ble ikke endret, og Eirik og Steffen fordelte ansvaret seg imellom. Hun sluttet i oktober, og det gikk uten merkbar forskjell for fremdriften.
 - **Ferie midt i en story.** Steffen var borte da Story 1.6 skulle testes på Windows. Vi merget med en begrunnelse i PR-en og flyttet testen til en egen issue. Den ble gjort 22.11 og fant en feil i hvordan æøå ble vist i Windows-konsollen.
-- **Felles maskin.** Parprogrammering fra én maskin ga god felles forståelse [BEKREFT], men commit-historikken viser ikke Steffens bidrag riktig.
+- **Felles maskin.** Selve utviklingen og kodingen var enklere å gjøre fra Eiriks Mac, og Steffen fulgte godt med når vi satt sammen. Ved testing var det en fordel at vi hadde både Windows og Mac. Commit-historikken viser likevel ikke Steffens bidrag riktig, siden mye ble committet under Eirik. Neste gang vil vi prøve å bruke begge maskinene samtidig, for å spare tid og tokens. [BEKREFT: Steffens eget syn, f.eks. om han forsto like godt som Eirik]
 - **Mac og Windows.** Vi løste det med felles kommandoregler, CI på begge systemer og en egen Windows-test.
 - **Møter og kommunikasjon.** Én til to samlinger i uken, og Teams og telefon når vi jobbet hjemmefra. [BEKREFT: hva fungerte og fungerte ikke med oppfølging på avstand?]
 
