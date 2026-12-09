@@ -289,7 +289,7 @@ Det viktigste jeg lærte, er at det lønner seg å endre kurs tidlig. Å oppdate
 Byttet til lokal Postgres i Docker med mock-modus for KI og push lærte meg at noen andre enn oss selv må kunne kjøre appen uten kontoer eller nøkler. Vi hadde utviklet det meste på Mac, så 22.11 gikk vi gjennom det samme oppsettet på Windows for å sjekke at alt fungerte der også. Det lærte meg at det ikke holder at appen fungerer på våre egne maskiner. Sensor kan bruke et annet operativsystem, så vi må teste på andre plattformer tidlig, og ikke bare rett før innlevering.
 
 **Hannah Linnea Elvestad Mattsson:**
-[Har avsluttet studiet. Avklar med faglærer, og fjern eventuelt overskriften.]
+Har avsluttet studiet og har ikke bidratt til denne refleksjonen.
 
 ---
 
