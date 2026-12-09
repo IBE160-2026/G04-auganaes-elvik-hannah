@@ -282,7 +282,11 @@ Vi tror utvikling i økende grad blir å beskrive, avgrense og kontrollere, med 
 Jeg kan nå bruke KI bedre og har lært hvordan riktig prompting fungerer og påvirker resultatet. Jeg kan utvikle en nettside ved hjelp av BMAD og bruke ulike verktøy for hosting med mer. Jeg er mest fornøyd med KI-integrasjonen og hostingen. Det var perioder der vi lot KI bestemme en hel story selv og heller testet i etterkant. Det er mulig vi stolte for mye på KI da, men i retrospekt har det fungert svært bra, og jeg lot KI vibekode selv på enkelte stories.
 
 **Steffen Elvik:**
-[SKRIV SELV. Hjelpespørsmål: Hva lærte du av kursendringen og Windows-testen? Hvordan var parprogrammeringen? Hva vil du øve mer på uten KI?]
+Tilbakemeldingen fra faglærer fikk oss til å innse at vi hadde planlagt for stort. 20 user stories var for mye for tre nybegynnere, suksesskriteriene kunne ikke testes, og sensor kunne ikke kjøre appen. Vi valgte derfor å snevre inn prosjektet og dele det i to trinn. Vi gjorde også husstanden til primærbruker, slik at vi fikk et tydeligere fokus.
+
+Det viktigste jeg lærte, er at det lønner seg å endre kurs tidlig. Å oppdatere brief, PRD, arkitektur og epics tok tid, men det hadde blitt mye dyrere å gjøre det senere, når koden allerede var skrevet. Jeg lærte også hvor viktig det er å ha en oppdatert visjon for hvor vi vil ende opp, og å stille kritiske spørsmål underveis. Et eksempel er readiness-sjekken, som ga CONCERNS. Vi rettet fire hull før vi laget sprint-status.yaml, i stedet for å gå videre og håpe det gikk bra.
+
+Byttet til lokal Postgres i Docker med mock-modus for KI og push lærte meg at noen andre enn oss selv må kunne kjøre appen uten kontoer eller nøkler. Vi hadde utviklet det meste på Mac, så 22.11 gikk vi gjennom det samme oppsettet på Windows for å sjekke at alt fungerte der også. Det lærte meg at det ikke holder at appen fungerer på våre egne maskiner. Sensor kan bruke et annet operativsystem, så vi må teste på andre plattformer tidlig, og ikke bare rett før innlevering.
 
 **Hannah Linnea Elvestad Mattsson:**
 [Har avsluttet studiet. Avklar med faglærer, og fjern eventuelt overskriften.]
