@@ -170,7 +170,7 @@ Noe var lenge ikke bekreftet. Vercel Hobby-planen beholder ikke loggene, så vi 
 
 **Hvem bestemmer hva som er «rettferdig»?** Appen sender en egen påminnelse til den som ikke har gjort noen av de tre siste utførelsene av en delt oppgave, og den erstatter den vanlige påminnelsen den dagen. [FYLL INN: Faglærer spurte hvordan dere ville sjekket at en KI-foreslått terskel gir riktig oppførsel, og hvem som avgjør hva «rettferdig» betyr. Svar med egne ord.]
 
-**Kreativitet og problemløsning.** [BEKREFT] KI foreslår ofte det vanlige. De første fargepalettene var ikke det vi så for oss. Når KI legger fram tre alternativer med en anbefaling, er det lett å velge anbefalingen uten å tenke ut et fjerde. Vi gikk likevel imot den noen ganger, for eksempel da vi ville ha en lagreknapp i stedet for at endringer ble lagret straks. Ideene til selve produktet, som rollene i et utleieforhold, kom fra oss og fra samtalene.
+**Kreativitet og problemløsning.** [BEKREFT] KI foreslår ofte det vanlige. De første fargepalettene var ikke det vi så for oss. Når KI legger fram tre alternativer med en anbefaling, er det lett å velge anbefalingen uten å tenke ut et fjerde. Vi gikk likevel imot den noen ganger. I Story 2.3 (11.11) anbefalte KI-en at endringer i Må/Bør og hyppighet lagres straks. Vi valgte en egen lagreknapp, slik at brukeren kan angre seg og selv velger når noe lagres. Det ble ført i `docs/ki-logg/README.md` som et valg mot KI-ens anbefaling. Ideene til selve produktet, som rollene i et utleieforhold, kom fra oss og fra samtalene.
 
 ### 4.3 Sammenligning: Med og uten KI
 
