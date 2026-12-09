@@ -195,7 +195,7 @@ Ja, KI-bruk bør være synlig. Vi dokumenterte den på tre måter: alle prompts 
 
 Å skjule KI-bruk ville gjort det umulig for sensor å vurdere hva vi kan, og for senere utviklere å vite hvor nøye koden bør leses. I arbeidslivet ville det kunne bryte tillit og avtaler.
 
-Også denne rapporten er utarbeidet med et førsteutkast fra Claude, basert på prosjektets dokumentasjon, og deretter bearbeidet av oss. Oppgaveteksten sier ikke noe om KI-bruk i rapporten, og vi har fylt ut erklæringen i Wiseflow.
+Også denne rapporten er utarbeidet med et førsteutkast fra Claude, basert på prosjektets dokumentasjon, og deretter bearbeidet av oss. Faglærer har opplyst (09.12) at det er lov å bruke KI til rapporten, men at det viktigste er at vi har skrevet den med egne ord, siden KI ikke er god til å skrive personlige rapporter. Vi har fylt ut erklæringen i Wiseflow.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
@@ -293,16 +293,13 @@ Har avsluttet studiet og har ikke bidratt til denne refleksjonen.
 - KI-logg: `docs/ki-logg/README.md` og `docs/ki-logg/korrigeringer.md`
 - Planleggingsdokumenter: `_bmad-output/planning-artifacts/`
 - Retrospektiver: `_bmad-output/implementation-artifacts/`
-- Skjermbilder av appen (kjørt lokalt med seed-data, hodeløs Chrome):
-
-| | |
-|---|---|
-| Hjemskjerm for Mari (mobil, 390 px) | ![Hjemskjerm](rapport-vedlegg/1-hjemskjerm-mobil.png) |
-| Oppgaveoversikt med filteret «Må» (mobil) | ![Oppgaver med filter](rapport-vedlegg/2-oppgaver-filter-mobil.png) |
-| Oppgavedetaljer for «Rens sluket» (mobil) | ![Oppgavedetaljer](rapport-vedlegg/3-oppgavedetalj-mobil.png) |
-| KI-chat om «Rens sluket» (mobil). Svaret er et ferdigskrevet demo-svar, siden lokal kjøring ikke har Gemini-nøkkel; appen sier det selv i teksten over samtalen | ![KI-chat](rapport-vedlegg/4-ki-chat-mobil.png) |
-| Portefølje for utleier Kari med to hjem (PC, 1280 px) | ![Portefølje](rapport-vedlegg/5-portefolje-pc.png) |
-| Oppgaveoversikt (PC, 1280 px) | ![Oppgaver PC](rapport-vedlegg/6-oppgaver-pc.png) |
+- Skjermbilder av appen (kjørt lokalt med seed-data, hodeløs Chrome). Bildene ligger i repoet:
+  - Hjemskjerm for Mari (mobil, 390 px): <https://github.com/IBE160-2026/G04-auganaes-elvik-hannah/blob/main/docs/rapport-vedlegg/1-hjemskjerm-mobil.png>
+  - Oppgaveoversikt med filteret «Må» (mobil): <https://github.com/IBE160-2026/G04-auganaes-elvik-hannah/blob/main/docs/rapport-vedlegg/2-oppgaver-filter-mobil.png>
+  - Oppgavedetaljer for «Rens sluket» (mobil): <https://github.com/IBE160-2026/G04-auganaes-elvik-hannah/blob/main/docs/rapport-vedlegg/3-oppgavedetalj-mobil.png>
+  - KI-chat om «Rens sluket» (mobil). Svaret er et ferdigskrevet demo-svar, siden lokal kjøring ikke har Gemini-nøkkel; appen sier det selv i teksten over samtalen: <https://github.com/IBE160-2026/G04-auganaes-elvik-hannah/blob/main/docs/rapport-vedlegg/4-ki-chat-mobil.png>
+  - Portefølje for utleier Kari med to hjem (PC, 1280 px): <https://github.com/IBE160-2026/G04-auganaes-elvik-hannah/blob/main/docs/rapport-vedlegg/5-portefolje-pc.png>
+  - Oppgaveoversikt (PC, 1280 px): <https://github.com/IBE160-2026/G04-auganaes-elvik-hannah/blob/main/docs/rapport-vedlegg/6-oppgaver-pc.png>
 
 ---
 
