@@ -37,11 +37,11 @@ Gruppa jobber på både Mac (Eirik, Hannah) og Windows (Steffen, med Git Bash).
 
 ## Status
 
-Epic 1–7 (33 stories) i `epics.md` er ferdige, med retrospektiv for hver epic. Det er ingen planlagte stories igjen; leveringen er 15.12.2026 via Wiseflow. Tiltakene står i `_bmad-output/implementation-artifacts/sprint-status.yaml`, utsatt arbeid i `deferred-work.md` i samme mappe, og åpne punkter i `.logs/<bruker>/issues.md`. Historikken ligger i PR-ene, spec-ene, `.logs/` og [`docs/ki-logg/`](docs/ki-logg/README.md). Planendringer står i `_bmad-output/planning-artifacts/sprint-change-proposal-*.md`.
+Epic 1–7 (33 stories) i `epics.md` er ferdige, med retrospektiv for hver epic. Det er ingen planlagte stories igjen; leveringen er 15.12.2026: faglærer tar en tag av repoet (koden skal bare ligge på GitHub), og refleksjonsrapporten leveres som en `.md`-fil i WISEflow. Tiltakene står i `_bmad-output/implementation-artifacts/sprint-status.yaml`, utsatt arbeid i `deferred-work.md` i samme mappe, og åpne punkter i `.logs/<bruker>/issues.md`. Historikken ligger i PR-ene, spec-ene, `.logs/` og [`docs/ki-logg/`](docs/ki-logg/README.md). Planendringer står i `_bmad-output/planning-artifacts/sprint-change-proposal-*.md`.
 
 Hostet demo: <https://g04husly.vercel.app> (ett Vercel-prosjekt `g04husly`, eid av Eirik, med Vercel Services, Neon og privat Vercel Blob). Lokal kjøring med Docker (FR-22, AD-15) er hovedveien.
 
-**Gjenstår:** testdata i Neon (C2) og sjekk av preview-greiner i Neon, prøving av hjemskjermen, filteret og menyen på fysisk telefon, og at gruppen leser gjennom refleksjonsrapporten (`docs/refleksjonsrapport.md`, PR #134) før den leveres. Valgfritt: push-påliteligheten (B2, ikke avgjort). Leveringen er 15.12.2026 via Wiseflow. Cron-kjøringen 06:00 UTC og push er bekreftet (B1): Eirik har fått daglig varsel om forsinkede oppgaver på en iPhone siden ca. 29.11, i 10 dager til 9.12. Skjermlesersjekk er droppet og godtatt som kjent grense.
+**Gjenstår:** testdata i Neon (C2) og sjekk av preview-greiner i Neon, prøving av hjemskjermen, filteret og menyen på fysisk telefon, og at gruppen leser gjennom refleksjonsrapporten (`docs/refleksjonsrapport.md`, PR #134) før den leveres. Valgfritt: push-påliteligheten (B2, ikke avgjort). Alt som skal med må være merget til `main` før taggen 15.12. Nettversjonen trenger ikke publiseres; sensor lager egne API-nøkler (tabellen i README). Cron-kjøringen 06:00 UTC og push er bekreftet (B1): Eirik har fått daglig varsel om forsinkede oppgaver på en iPhone siden ca. 29.11, i 10 dager til 9.12. Skjermlesersjekk er droppet og godtatt som kjent grense.
 
 ### Regler koden bygger på
 

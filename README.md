@@ -232,6 +232,23 @@ frontend/            React 19 + TypeScript + Vite
 
 ## Konfigurasjon og drift
 
+### API-nøkler du kan lage selv
+
+**Ingen nøkler er nødvendige for å kjøre eller teste appen.** Uten nøkler bruker appen mock-modus (se under). Vil du prøve med ekte tjenester, lager du dine egne nøkler. Ingen nøkler ligger i repoet.
+
+| Variabel | Hva den gjør | Nødvendig? | Slik får du den |
+|---|---|---|---|
+| `GEMINI_API_KEY` | Ekte KI-svar og chat i stedet for demo-svar | Nei | Lag en nøkkel i Google AI Studio (<https://aistudio.google.com/apikey>, gratisnivå) |
+| `GEMINI_MODEL` | Modellen som brukes med nøkkelen | Nei | La stå tom (standard i `backend/app/config.py`), eller bruk en Gemini 3- eller 4-modell |
+| `VAPID_PUBLIC_KEY` og `VAPID_PRIVATE_KEY` | Ekte push-varsler | Nei | `npx web-push generate-vapid-keys` lager et par. Begge må settes |
+| `VAPID_SUBJECT` | Kontaktadresse i push-oppsettet | Nei | `mailto:du@example.com`, eller la stå tom |
+| `JWT_SECRET` | Signerer innloggingen | Nei lokalt | `python3 -c "import secrets; print(secrets.token_urlsafe(48))"` (`python` på Windows) |
+| `CRON_SECRET` | Beskytter forfallsjobben | Nei lokalt | En tilfeldig streng du lager selv |
+| `BLOB_READ_WRITE_TOKEN` | Lagring av bildebevis i Vercel Blob | Nei | Bare for nettversjonen. Lokalt lagres bildene i en mappe |
+| `DATABASE_URL` | Databasen | Nei | Standardverdien passer med `docker-compose.yml` |
+
+Legg verdiene i en `.env` i rotmappen (kopier [`.env.example`](.env.example)) og start backend med `uv run --env-file ../.env fastapi dev` fra `backend/`. `.env` er ignorert av git og skal aldri committes. Detaljene for hver nøkkel står under og i `.env.example`.
+
 ### Mock-modus og ekte nøkler
 
 - **Mock-modus uten nøkler.** Uten nøkler svarer appen med mock, og hvert punkt under kan prøves lokalt:
