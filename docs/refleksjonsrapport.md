@@ -124,7 +124,7 @@ Alle prompts er lagret ordrett i `docs/ki-logg/okter/`, med en oversiktstabell i
 
 ### 3.2 Samarbeidsutfordringer
 
-- **Et medlem sluttet.** Hannah avsluttet studiet underveis, så arbeidet ble fordelt på to. [FYLL INN: hva det betydde for dere]
+- **Et medlem sluttet.** Hannah var med i planleggingsfasen i begynnelsen og avsluttet siden studiet. Omfanget ble ikke endret, og Eirik og Steffen fordelte ansvaret seg imellom. [BEKREFT: ca. når hun sluttet, og hva det kostet dere]
 - **Ferie midt i en story.** Steffen var borte da Story 1.6 skulle testes på Windows. Vi merget med en begrunnelse i PR-en og flyttet testen til en egen issue. Den ble gjort 22.11 og fant en feil i hvordan æøå ble vist i Windows-konsollen.
 - **Felles maskin.** Parprogrammering fra én maskin ga god felles forståelse [BEKREFT], men commit-historikken viser ikke Steffens bidrag riktig.
 - **Mac og Windows.** Vi løste det med felles kommandoregler, CI på begge systemer og en egen Windows-test.
