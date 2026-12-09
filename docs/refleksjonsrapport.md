@@ -34,7 +34,7 @@ I tillegg har appen push-varsler, utleiermeldinger, en påminnelse som går til 
 
 **Fordeling av oppgaver.** Vi startet som tre. Hannah deltok i den tidlige planleggingen, blant annet arkitekturøkten 4. oktober, og har siden avsluttet studiet. Eirik og Steffen har programmert sammen fra Eiriks maskin på ukentlige samlinger. Derfor står mange av commitene til begge under Eirik, og git-historikken gir ikke et riktig bilde av hvem som bidro. Steffen kjørte blant annet kursendringen etter faglærers tilbakemelding (11.10), testen på Windows (22.11), del A av Story 7.3 (29.11) og en ny gjennomgang av README på en ren Windows-maskin (09.12). Under eget navn har han 25 commits. [FYLL INN: hvordan dere ellers fordelte ansvaret]
 
-**Samarbeidsverktøy.** Vi brukte Git og GitHub med én branch og én pull request per story, issues for det som skulle gjøres, og GitHub Actions som kjørte testene på både Ubuntu og Windows. Direkte push til `main` ble etter hvert blokkert, så alt måtte gå via PR. [FYLL INN: Teams eller andre kanaler, og hvordan det fungerte]
+**Samarbeidsverktøy.** Vi brukte Git og GitHub med én branch og én pull request per story, issues for det som skulle gjøres, og GitHub Actions som kjørte testene på både Ubuntu og Windows. Direkte push til `main` ble etter hvert blokkert, så alt måtte gå via PR. Vi møttes i hovedsak en til to ganger i uken for å ta valg og jobbe med faget. I perioder jobbet vi hjemmefra og fulgte hverandre opp i Teams og på telefon.
 
 Samarbeidet mellom Mac og Windows krevde noen faste regler: alle kommandoer skulle virke i både zsh og Git Bash, linjeskift ble styrt av `.gitattributes`, og to personer skulle ikke redigere samme planleggingsdokument samtidig.
 
@@ -128,7 +128,7 @@ Alle prompts er lagret ordrett i `docs/ki-logg/okter/`, med en oversiktstabell i
 - **Ferie midt i en story.** Steffen var borte da Story 1.6 skulle testes på Windows. Vi merget med en begrunnelse i PR-en og flyttet testen til en egen issue. Den ble gjort 22.11 og fant en feil i hvordan æøå ble vist i Windows-konsollen.
 - **Felles maskin.** Parprogrammering fra én maskin ga god felles forståelse [BEKREFT], men commit-historikken viser ikke Steffens bidrag riktig.
 - **Mac og Windows.** Vi løste det med felles kommandoregler, CI på begge systemer og en egen Windows-test.
-- [FYLL INN: kommunikasjon, møter, tidsbruk]
+- **Møter og kommunikasjon.** Én til to samlinger i uken, og Teams og telefon når vi jobbet hjemmefra. [BEKREFT: hva fungerte og fungerte ikke med oppfølging på avstand?]
 
 ### 3.3 KI-spesifikke utfordringer
 
