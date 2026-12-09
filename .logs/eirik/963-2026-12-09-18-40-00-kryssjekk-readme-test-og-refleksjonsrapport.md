@@ -26,3 +26,21 @@ Eirik ville nærme seg mål: kryssjekke arbeidet mot sensorveiledningen, prøve 
 - Winget- og brew-kommandoene i README «Forutsetninger» er fortsatt ikke kjørt på en maskin uten verktøyene.
 - Test hjemskjermen, filteret og menyen på fysisk telefon og PC på hostet demo (retro E1).
 - Levere rapporten og lenke til repoet i Wiseflow 15.12.
+
+## 2026-12-09 kl. 18:55 — Eirik (fri-flyt-eksperiment, forkastet)
+
+### Oppgave
+Eirik limte inn en designtilbakemelding på Hjem, Oppgaver og Innstillinger og ba om en test med fri flyt på en egen gren, med et tilbakerullingspunkt.
+
+### Plan
+- Tagg `rollback/for-ui-fri-flyt` på `main` (38b255c) og gren `eksperiment/ui-fri-flyt`.
+- Sammenligne tilbakemeldingen med dagens app, bygge det som fortsatt stemte, og la ting som bryter tidligere beslutninger ligge.
+
+### Resultat
+- Eksperimentet ga commit `d32e099`: knapper i stedet for lenker, ny token `card-border`, ikoner i lys firkant, pil på utleierrader, «Ingen leietakere ennå», initialer som profilmerke, forklaring av Må/Bør og fjernet Oppdater-knapp med automatisk oppdatering. 701 frontend-tester grønne, ingen sidelengs scrolling ved 320 px.
+- Bevisst ikke gjort: gruppering etter tid (bryter Må først og beslutningen 30.11), rød Må-merking, sidemeny på PC og redigering av navn og e-post.
+- **Eirik valgte å forkaste eksperimentet og beholde appen som den er.** Ingenting er merget. Grenen og taggen ligger igjen på GitHub; arbeidskopien er tilbake på `main`.
+
+### Åpne punkter
+- Eirik: slett grenen `eksperiment/ui-fri-flyt` og taggen `rollback/for-ui-fri-flyt` på GitHub hvis de ikke trengs.
+
