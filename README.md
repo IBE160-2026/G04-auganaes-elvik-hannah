@@ -93,6 +93,8 @@ cd frontend && npm ci && npm run dev
 
 Åpne <http://localhost:5173> og logg inn som `mari@example.com` med passordet `husly-demo`. Går noe galt, se [Hvis noe feiler](#hvis-noe-feiler). Stegene under forklarer hver kommando, og testene står under [Tester og lint](#tester-og-lint).
 
+**Egne API-nøkler (valgfritt):** appen trenger ingen nøkler. Vil du teste ekte KI-svar (Gemini) eller ekte push-varsler (VAPID), lager du dine egne nøkler. Se [«API-nøkler du kan lage selv»](#api-nøkler-du-kan-lage-selv).
+
 ### 1. Database
 
 Fra rotmappen:
@@ -152,6 +154,8 @@ Seed-kommandoen lager disse eksempelbrukerne:
 5. **Logg ut** (på **Innstillinger**, eller på **Opprett hjemmet ditt** for en bruker uten hjem) sender deg tilbake til innloggingen.
 
 **Prøv resten:** Oppskrifter for hver funksjon (invitasjon, oppgaver, avkrysning, portefølje, slett konto og flere) står i [`docs/prov-appen.md`](docs/prov-appen.md).
+
+**Egne API-nøkler (valgfritt):** appen trenger ingen nøkler. Vil du teste ekte KI-svar (Gemini) eller ekte push-varsler (VAPID), lager du dine egne nøkler. Se [«API-nøkler du kan lage selv»](#api-nøkler-du-kan-lage-selv).
 
 ### Hvis noe feiler
 
