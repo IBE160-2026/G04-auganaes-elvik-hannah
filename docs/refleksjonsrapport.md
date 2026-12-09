@@ -1,12 +1,5 @@
 # Refleksjonsrapport - Programmering med KI
 
-> **UTKAST – ikke lever slik det står.** Slett denne boksen før levering.
-> - `[FYLL INN]` er opplysninger bare dere har.
-> - `[BEKREFT]` er en vurdering skrevet på deres vegne. Behold, endre eller stryk den, så den sier det dere faktisk mener.
-> - Faktaopplysningene er hentet fra repoet 29.11 og oppdatert 09.12 (commits, PR-er, `docs/ki-logg/`, retrospektiver). Stikkprøv dem.
-> - Kapittel 7.4 må hver av dere skrive selv.
-> - Sjekk emnets regler for KI-bruk i selve rapporten.
-
 ## 1. Gruppeinformasjon
 
 **Gruppenavn:** G04 – G04-auganaes-elvik-hannah
@@ -300,8 +293,17 @@ Har avsluttet studiet og har ikke bidratt til denne refleksjonen.
 - KI-logg: `docs/ki-logg/README.md` og `docs/ki-logg/korrigeringer.md`
 - Planleggingsdokumenter: `_bmad-output/planning-artifacts/`
 - Retrospektiver: `_bmad-output/implementation-artifacts/`
-- [FYLL INN: skjermbilder av oversikten, oppgavedetaljer, KI-chatten og porteføljen]
+- Skjermbilder av appen (kjørt lokalt med seed-data, hodeløs Chrome):
+
+| | |
+|---|---|
+| Hjemskjerm for Mari (mobil, 390 px) | ![Hjemskjerm](rapport-vedlegg/1-hjemskjerm-mobil.png) |
+| Oppgaveoversikt med filteret «Må» (mobil) | ![Oppgaver med filter](rapport-vedlegg/2-oppgaver-filter-mobil.png) |
+| Oppgavedetaljer for «Rens sluket» (mobil) | ![Oppgavedetaljer](rapport-vedlegg/3-oppgavedetalj-mobil.png) |
+| KI-chat om «Rens sluket» (mobil). Svaret er et ferdigskrevet demo-svar, siden lokal kjøring ikke har Gemini-nøkkel; appen sier det selv i teksten over samtalen | ![KI-chat](rapport-vedlegg/4-ki-chat-mobil.png) |
+| Portefølje for utleier Kari med to hjem (PC, 1280 px) | ![Portefølje](rapport-vedlegg/5-portefolje-pc.png) |
+| Oppgaveoversikt (PC, 1280 px) | ![Oppgaver PC](rapport-vedlegg/6-oppgaver-pc.png) |
 
 ---
 
-**Ordantall:** [FYLL INN etter redigering]
+**Ordantall:** ca. 4890 (kapittel 1–7)
