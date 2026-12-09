@@ -154,7 +154,7 @@ Alle prompts er lagret ordrett i `docs/ki-logg/okter/`, med en oversiktstabell i
 
 Gevinsten var ikke gratis. Tid spart på skriving gikk delvis med til å lese, spørre og kontrollere.
 
-**Læring og forståelse.** [BEKREFT og utfyll] Vi har lært mest om det vi måtte ta stilling til: forskjellen på å skjule en knapp og å håndheve en rettighet på serveren, hvorfor en samtidighetstest må kjøres mot en ekte database, og hvorfor en grønn test ikke er det samme som at noe virker. Når vi ba om fordeler og ulemper før et valg, som mellom pip og uv, fungerte KI-en som en veileder. Når vi bare godkjente en anbefaling, lærte vi lite.
+**Læring og forståelse.** Vi har lært mest om det vi måtte ta stilling til: forskjellen på å skjule en knapp og å håndheve en rettighet på serveren, hvorfor en samtidighetstest må kjøres mot en ekte database, og hvorfor en grønn test ikke er det samme som at noe virker. Når vi ba om fordeler og ulemper før et valg, som mellom pip og uv, fungerte KI-en som en veileder. Når vi bare godkjente en anbefaling, lærte vi lite.
 
 **Kvalitet på koden.** KI hevet nivået på noe vi trolig ikke ville gjort selv: tester for roller og forfall, tester for samtidige handlinger mot Postgres, beskyttelse mot at serveren kan lures til å kalle interne adresser, og at kontosletting dekker alle tabeller, med en test som feiler hvis en ny tabell blir glemt. Samtidighetstestene fant en reell feil i hvordan invitasjoner ble godtatt.
 
@@ -168,7 +168,7 @@ Noe var lenge ikke bekreftet. Vercel Hobby-planen beholder ikke loggene, så vi 
 
 **Hvem bestemmer hva som er «rettferdig»?** Appen sender en egen påminnelse til den som ikke har gjort noen av de tre siste utførelsene av en delt oppgave, og den erstatter den vanlige påminnelsen den dagen. Slik appen er laget nå, er det appen som avgjør hva som er rettferdig, med en fast regel i koden. Vi sjekket oppførselen med automatiske tester og med en demo i seed-dataene (Mari har gjort en oppgave tre ganger, og Jonas får påminnelsen). Gjennomgangen endret den første versjonen: utleier mister ikke den vanlige påminnelsen, og et nytt medlem som ikke har hatt sjansen, blir ikke pekt ut. [BEKREFT: er det en begrensning at beboerne ikke kan justere terskelen selv?]
 
-**Kreativitet og problemløsning.** [BEKREFT] KI foreslår ofte det vanlige. De første fargepalettene var ikke det vi så for oss. Når KI legger fram tre alternativer med en anbefaling, er det lett å velge anbefalingen uten å tenke ut et fjerde. Vi gikk likevel imot den noen ganger. I Story 2.3 (11.11) anbefalte KI-en at endringer i Må/Bør og hyppighet lagres straks. Vi valgte en egen lagreknapp, slik at brukeren kan angre seg og selv velger når noe lagres. Det ble ført i `docs/ki-logg/README.md` som et valg mot KI-ens anbefaling. Ideene til selve produktet, som rollene i et utleieforhold, kom fra oss og fra samtalene.
+**Kreativitet og problemløsning.** KI foreslår ofte det vanlige. De første fargepalettene var ikke det vi så for oss. Når KI legger fram tre alternativer med en anbefaling, er det lett å velge anbefalingen uten å tenke ut et fjerde. Vi gikk likevel imot den noen ganger. I Story 2.3 (11.11) anbefalte KI-en at endringer i Må/Bør og hyppighet lagres straks. Vi valgte en egen lagreknapp, slik at brukeren kan angre seg og selv velger når noe lagres. Det ble ført i `docs/ki-logg/README.md` som et valg mot KI-ens anbefaling. Ideene til selve produktet, som rollene i et utleieforhold, kom fra oss og fra samtalene.
 
 ### 4.3 Sammenligning: Med og uten KI
 
@@ -206,13 +206,13 @@ Også denne rapporten er utarbeidet med et førsteutkast fra Claude, basert på 
 
 ### 5.3 Påvirkning på læring og kompetanse
 
-[BEKREFT] Vi risikerer å ikke lære å feilsøke fra bunnen, å lese dokumentasjon og å skrive kode uten en ferdig start. Det er ferdigheter man trenger nettopp når KI tar feil. Samtidig fikk vi øvd på noe studenter ellers får lite av: å skrive krav, lese gjennom andres kode og vurdere om en løsning holder.
+Vi risikerer å ikke lære å feilsøke fra bunnen, å lese dokumentasjon og å skrive kode uten en ferdig start. Det er ferdigheter man trenger nettopp når KI tar feil. Samtidig fikk vi øvd på noe studenter ellers får lite av: å skrive krav, lese gjennom andres kode og vurdere om en løsning holder.
 
 Balansen vi vil anbefale: bruk KI til å komme videre, men stopp og forklar med egne ord før dere går videre. Det gjorde vi ikke alltid.
 
 ### 5.4 Arbeidsmarkedet
 
-[BEKREFT] Rutinearbeid som oppsett, enkle endringer og standardkode vil kreve færre timer. Det kan gjøre det vanskeligere å komme inn som nyutdannet, fordi det er slike oppgaver man tradisjonelt har lært på. Viktigere blir de som forstår behovet, setter krav, vurderer arkitektur og sikkerhet, og kan si når KI tar feil. For vår del tror vi at kombinasjonen av fagforståelse og teknisk forståelse blir viktigere enn ren koding. [FYLL INN: deres studieretning og tanker om egen karriere]
+Rutinearbeid som oppsett, enkle endringer og standardkode vil kreve færre timer. Det kan gjøre det vanskeligere å komme inn som nyutdannet, fordi det er slike oppgaver man tradisjonelt har lært på. Viktigere blir de som forstår behovet, setter krav, vurderer arkitektur og sikkerhet, og kan si når KI tar feil. For vår del tror vi at kombinasjonen av fagforståelse og teknisk forståelse blir viktigere enn ren koding. [FYLL INN: deres studieretning og tanker om egen karriere]
 
 ### 5.5 Datasikkerhet og personvern
 
@@ -247,7 +247,7 @@ Forslag må valideres mot offisiell dokumentasjon, mot versjonene man faktisk br
 
 ### 6.3 Fremtidig utvikling
 
-[BEKREFT] Vi tror utvikling i økende grad blir å beskrive, avgrense og kontrollere, med KI-agenter som gjør større sammenhengende oppgaver. Ferdighetene som blir viktigere, er kravforståelse, arkitektur, testdesign, sikkerhet og kritisk lesing.
+Vi tror utvikling i økende grad blir å beskrive, avgrense og kontrollere, med KI-agenter som gjør større sammenhengende oppgaver. Ferdighetene som blir viktigere, er kravforståelse, arkitektur, testdesign, sikkerhet og kritisk lesing.
 
 **Anbefalinger:** skriv reglene før koden, hold endringene små, krev tester som kan feile, la noen andre enn forfatteren se gjennom, prøv produktet selv, og dokumenter det dere avviser.
 
