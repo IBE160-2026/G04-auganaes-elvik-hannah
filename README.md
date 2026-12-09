@@ -72,7 +72,7 @@ Hva de er til, og hva du gjør uten pakkehåndterer:
 
 - **Docker Desktop** kjører databasen. Det må være startet før du kjører kommandoene. Last ned fra <https://www.docker.com/products/docker-desktop/>. På Windows må WSL2 og virtualisering være på; se «Hvis noe feiler» hvis Docker ikke starter.
 - **uv** er Python-pakkehåndtereren. Den henter selv riktig Python (3.12), så du trenger ikke installere Python. Uten winget eller brew: `curl -LsSf https://astral.sh/uv/install.sh | sh` (macOS/Linux) eller `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` (Windows).
-- **Node.js 24 LTS** (22.22.2+, 24.15+ og 26+ godtas av avhengighetene, men `frontend/.nvmrc` og CI bruker 24, så 24 anbefales). Uten winget eller brew: last ned LTS-installasjonsfilen fra <https://nodejs.org>. Feil versjon og `npm test` som henger står under «Hvis noe feiler».
+- **Node.js 24 LTS** (22.22.2+, 24.15+ og 26+ godtas av avhengighetene, men `frontend/.nvmrc` og CI bruker 24, så 24 anbefales). Testet: Node 24 i CI, og 26.7 på Mac og Windows 11. `npm ci` skriver en `npm audit`-melding om sårbarheter i utviklingsverktøyene; det er forventet og stopper ikke installasjonen). Uten winget eller brew: last ned LTS-installasjonsfilen fra <https://nodejs.org>. Feil versjon og `npm test` som henger står under «Hvis noe feiler».
 
 ### Rask start
 
@@ -115,6 +115,8 @@ uv run fastapi dev
 ```
 
 `uv run python -m app.seed` er én kommando for både migreringer og eksempeldata (Story 1.6): den kjører `alembic upgrade head` og lager eksempelbrukerne under, eksempelhjemmene de bor i (Story 1.3 og 1.4) og åtte oppgaver i hvert av hjemmene (Story 2.1). Oppgavene settes opp som om det skjedde for noen uker siden, så noen er forfalt og noen forfaller snart. Den kan kjøres så mange ganger du vil, og sletter eller overskriver aldri noe; finnes en bruker fra før, skriver den «finnes allerede». Kjøres den før databasen er startet, avslutter den med en melding om å kjøre `docker compose up -d --wait`. Kjør den fra `backend/`.
+
+Backenden kan bruke opptil ca. 30 sekunder på å bli klar etter `uv run fastapi dev` (målt på Windows). Frontenden skriver `http proxy error … ECONNREFUSED` til terminalen til den er det; det er normalt, og går over av seg selv.
 
 API-et kjører på <http://localhost:8000>. Sjekk at det svarer: <http://localhost:8000/api/health> skal gi `{"status":"ok"}`, og <http://localhost:8000/api/health/db> skal gi `{"database":"ok"}` når databasen kjører. API-dokumentasjon ligger på <http://localhost:8000/docs>.
 
