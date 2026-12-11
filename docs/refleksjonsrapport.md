@@ -100,7 +100,7 @@ Den 29. november ba Eirik om et penere uttrykk, en velkomstside og en hjemskjerm
 8. Pull request, CI på to operativsystemer og merge.
 9. Retrospektiv etter hver epic, med tiltak.
 
-**Omfang i tall (09.12):** 578 commits, 92 mergede pull requests, 38 lagrede KI-økter, 1060 backend-testtilfeller (og 88 Postgres-tester som kjøres når en database er tilgjengelig) og 694 frontend-testtilfeller. Planen har åtte daterte endringsforslag, 8 retrospektiver og 153 rader i `korrigeringer.md`.
+**Omfang i tall (11.12):** 622 commits, 98 mergede pull requests, 38 lagrede KI-økter, 1060 backend-testtilfeller (og 88 Postgres-tester som kjøres når en database er tilgjengelig) og 694 frontend-testtilfeller. Planen har åtte daterte endringsforslag, 8 retrospektiver og 153 rader i `korrigeringer.md`.
 
 #### Fase 3: Ferdigstilling (30. november – levering)
 
